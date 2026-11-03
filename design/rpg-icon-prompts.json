@@ -1,0 +1,695 @@
+{
+  "generator": "Built-in imagegen",
+  "styleReference": "public/brand-mark.png",
+  "previousArtworkArchive": "design/archive/rpg-v1/",
+  "style": "Match the actual Salt & Light lighthouse logo: simple broad flat shapes, sparse detail, ochre and cream with sage accents. Jobs are gold identity crests; skills are cream abstract glyphs on sage circular tiles; equipment consists of unframed object silhouettes. Avoid realistic materials, engraving and filigree.",
+  "categories": {
+    "jobs": "Gold shield-shaped identity crests containing one cream pictogram.",
+    "skills": "Opaque sage square PNG tiles with simple cream abstract glyphs, clipped to circles by RpgIcon and the preview catalog.",
+    "equipment": "Unframed physical object silhouettes using a few broad flat fills."
+  },
+  "icons": [
+    {
+      "category": "jobs",
+      "id": "seeker",
+      "subject": "Seeker: one small two-leaf sprout glyph, 3 cream shapes, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "warrior",
+      "subject": "Warrior: two short crossed sword glyphs with plain straight guards, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "scholar",
+      "subject": "Scholar: a simple open book glyph made of two cream page shapes and one central gap, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "devotee",
+      "subject": "Devotee: one simple ivory dove glyph, one wing, one body and a tiny head, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "knight",
+      "subject": "Knight: a simple cream helmet glyph with one T-shaped ochre visor gap, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "berserker",
+      "subject": "Berserker: one broad double-headed axe glyph with a straight shaft, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "sage",
+      "subject": "Sage: a single cream diamond floating above a broad shallow arc, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "scribe",
+      "subject": "Scribe: one bold cream quill glyph with a single central gap, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "priest",
+      "subject": "Pastor: one rounded chapel arch with a small plain cross above it, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "paladin",
+      "subject": "Paladin: one upright cream cross with two short wing-like geometric sides, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "legend",
+      "subject": "Legend: one bold eight-point cream guiding star, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "oracle",
+      "subject": "Oracle: one bold almond eye glyph and one central round dot, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "prophet",
+      "subject": "Prophet: one simple rising sun over a straight horizon line, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "dark_knight",
+      "subject": "Watchman: a broad cream crescent and one short upright line, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "blood_mage",
+      "subject": "Martyr: one simple three-part flame glyph, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "arch_sage",
+      "subject": "Arch Sage: three cream diamonds arranged in a triangle, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "sanctifier",
+      "subject": "Sanctifier: a tall cream sanctuary arch with a small cross-shaped opening, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "shadow_lord",
+      "subject": "Night Sentinel: one four-point cream star above a small crescent, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "blood_lord",
+      "subject": "Covenant King: a simple three-point cream crown glyph with a central diamond gap, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "mystic",
+      "subject": "Mystic: three small bold four-point cream stars on an ascending curve, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "ascended",
+      "subject": "Ascended: a simple cream winged cross glyph using 5 large filled shapes, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "void_master",
+      "subject": "Eternal Keeper: a simple hourglass glyph of two opposing cream triangles and one dot, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "crimson_king",
+      "subject": "Redeemed King: one plain cream three-point crown with a small cross above it, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "cosmic_sage",
+      "subject": "Heaven Seer: one cream four-point shooting star with a short tapered trail, inside the gold job crest."
+    },
+    {
+      "category": "jobs",
+      "id": "divine_sovereign",
+      "subject": "Divine Sovereign: three plain cream pillars joined by one top bar and a small cross, inside the gold job crest."
+    },
+    {
+      "category": "skills",
+      "id": "sk_focus",
+      "subject": "Inner Focus: one cream central dot surrounded by three separated thick cream arcs."
+    },
+    {
+      "category": "skills",
+      "id": "sk_resolve",
+      "subject": "Resolve: one strong upright cream bar above a wide horizontal base, flanked by two small curved brackets."
+    },
+    {
+      "category": "skills",
+      "id": "sk_roots",
+      "subject": "Deep Roots: one abstract branching Y-shaped cream glyph with three short root-like lower branches. No realistic tree."
+    },
+    {
+      "category": "skills",
+      "id": "sk_battle_cry",
+      "subject": "Battle Cry: three broad cream wedges radiating outward from one central dot. No horn object."
+    },
+    {
+      "category": "skills",
+      "id": "sk_endurance",
+      "subject": "Endurance: three stacked thick cream horizontal bars joined by one short upright at the center."
+    },
+    {
+      "category": "skills",
+      "id": "sk_wrath",
+      "subject": "Holy Wrath: a single bold cream zigzag lightning glyph, three broad segments."
+    },
+    {
+      "category": "skills",
+      "id": "sk_insight",
+      "subject": "Insight: a cream open diamond enclosing one central cream dot, thick geometric shapes."
+    },
+    {
+      "category": "skills",
+      "id": "sk_memory",
+      "subject": "Photographic Memory: four thick cream corner brackets enclosing three small dots in a row. No physical page or envelope."
+    },
+    {
+      "category": "skills",
+      "id": "sk_wisdom",
+      "subject": "Ancient Wisdom: one small central cream circle with three broad rays rising above it. No book object."
+    },
+    {
+      "category": "skills",
+      "id": "sk_prayer",
+      "subject": "Morning Prayer: a cream half-circle rising above a horizontal bar with three short upper rays. No praying hands."
+    },
+    {
+      "category": "skills",
+      "id": "sk_communion",
+      "subject": "Communion: two interlocking thick cream loops joined at the center. No chalice or bread."
+    },
+    {
+      "category": "skills",
+      "id": "sk_anointed",
+      "subject": "Anointed: one simple cream teardrop suspended above a short stem and a shallow arc. No oil flask or candle."
+    },
+    {
+      "category": "skills",
+      "id": "sk_guard",
+      "subject": "Guardian: one broad cream protective upper arch over one central dot. No shield object."
+    },
+    {
+      "category": "skills",
+      "id": "sk_valor",
+      "subject": "Valor: one upward cream chevron topped by a small four-point star. No trophy."
+    },
+    {
+      "category": "skills",
+      "id": "sk_fortress",
+      "subject": "Fortress: three thick upright cream bars joined by one low horizontal foundation line. Abstract geometry, not a tower."
+    },
+    {
+      "category": "skills",
+      "id": "sk_fury",
+      "subject": "Fury: one bold abstract cream flame with a single forest central cutout, only two large shapes."
+    },
+    {
+      "category": "skills",
+      "id": "sk_rampage",
+      "subject": "Rampage: three bold angled cream slashes converging toward one lower central point. No weapons."
+    },
+    {
+      "category": "skills",
+      "id": "sk_clarity",
+      "subject": "Clarity: four cream triangles making one open diamond around a tiny sage gap, no realistic crystal."
+    },
+    {
+      "category": "skills",
+      "id": "sk_mastery",
+      "subject": "Mastery: one large cream diamond flanked by two short parallel rays on each side. No wreath, book or cap."
+    },
+    {
+      "category": "skills",
+      "id": "sk_journal",
+      "subject": "Daily Journal: two thick cream horizontal strokes and one square point below, an abstract record glyph, no book."
+    },
+    {
+      "category": "skills",
+      "id": "sk_chronicle",
+      "subject": "Chronicle: three staggered cream horizontal strokes wrapping around one cream dot. No parchment or quill."
+    },
+    {
+      "category": "skills",
+      "id": "sk_intercession",
+      "subject": "Intercession: two broad cream curved paths meeting above one central dot. No human hands."
+    },
+    {
+      "category": "skills",
+      "id": "sk_revival",
+      "subject": "Revival: a cream point rising out of a thick U-shaped arc, with two short upright outer rays."
+    },
+    {
+      "category": "skills",
+      "id": "sk_holy_strike",
+      "subject": "Holy Strike: one vertical cream beam through a simple four-point star, no sword object."
+    },
+    {
+      "category": "skills",
+      "id": "sk_shield_faith",
+      "subject": "Shield of Faith: two nested cream upper arches protecting a small central cross, no physical shield."
+    },
+    {
+      "category": "skills",
+      "id": "sk_ascend",
+      "subject": "Ascendance: three bold stacked upward cream chevrons with generous gaps."
+    },
+    {
+      "category": "skills",
+      "id": "sk_foresight",
+      "subject": "Foresight: one open angular cream upper arc over a central dot, with a single small right-pointing triangle. No telescope."
+    },
+    {
+      "category": "skills",
+      "id": "sk_revelation",
+      "subject": "Revelation: one cream circle with three equally spaced broad outward triangles, an abstract awakening glyph."
+    },
+    {
+      "category": "skills",
+      "id": "sk_shadow_strike",
+      "subject": "Shadow Strike: a broad diagonal cream slash with one offset dark forest slash beside it. No dagger."
+    },
+    {
+      "category": "skills",
+      "id": "sk_duality",
+      "subject": "Duality: two opposing broad curved cream and forest segments making a balanced flowing yin-yang-like glyph."
+    },
+    {
+      "category": "skills",
+      "id": "sk_blood_pact",
+      "subject": "Blood Pact: two thick interlocking cream right angles forming a single open diamond. No scroll."
+    },
+    {
+      "category": "skills",
+      "id": "sk_sacrifice",
+      "subject": "Sacrifice: one large cream teardrop held between two short upward-curved cream arcs. No hands or candle."
+    },
+    {
+      "category": "skills",
+      "id": "sk_omniscience",
+      "subject": "Omniscience: a bold cream eye-shaped open oval enclosing one central forest point. No decorative frame."
+    },
+    {
+      "category": "skills",
+      "id": "sk_cosmic_truth",
+      "subject": "Cosmic Truth: three small cream diamonds connected by two thick straight cream lines, a clear constellation glyph."
+    },
+    {
+      "category": "skills",
+      "id": "sk_divine_grace",
+      "subject": "Divine Grace: one broad downward cream chevron over one small four-point star. No bird or hands."
+    },
+    {
+      "category": "skills",
+      "id": "sk_apotheosis",
+      "subject": "Apotheosis: one wide rising cream ray held between two upward cream arcs. No building."
+    },
+    {
+      "category": "skills",
+      "id": "sk_eclipse",
+      "subject": "Eclipse: one broad cream crescent beside a small forest disc, abstract celestial geometry."
+    },
+    {
+      "category": "skills",
+      "id": "sk_void_walk",
+      "subject": "Void Walk: three ascending cream dots following one short broad curved path. No stones or scenery."
+    },
+    {
+      "category": "skills",
+      "id": "sk_crimson_tide",
+      "subject": "Crimson Tide: two thick flowing cream wave strokes, with a large readable gap."
+    },
+    {
+      "category": "skills",
+      "id": "sk_dominion",
+      "subject": "Dominion: one cream diamond above three broad short horizontal bars. No crown object."
+    },
+    {
+      "category": "skills",
+      "id": "sk_transcendence",
+      "subject": "Transcendence: a simple cream four-point star above a broken open inner ring."
+    },
+    {
+      "category": "skills",
+      "id": "sk_infinite_mind",
+      "subject": "Infinite Mind: one broad flowing cream infinity symbol, generous open loops."
+    },
+    {
+      "category": "skills",
+      "id": "sk_divine_light",
+      "subject": "Divine Light: a small cream central disc with four broad triangular rays, a simple abstract sun."
+    },
+    {
+      "category": "skills",
+      "id": "sk_salvation",
+      "subject": "Salvation: two open cream arcs surrounding one central four-point star, no dove."
+    },
+    {
+      "category": "skills",
+      "id": "sk_void_stride",
+      "subject": "Void Stride: two strong forward-pointing cream chevrons with one small cream dot behind them. No sandal."
+    },
+    {
+      "category": "skills",
+      "id": "sk_nihility",
+      "subject": "Nihility: a tiny cream central point within one thin but readable cream inner ring, plenty of sage negative space."
+    },
+    {
+      "category": "skills",
+      "id": "sk_blood_crown",
+      "subject": "Blood Crown: three bold upward cream teardrops forming an abstract three-part flame, no crown object."
+    },
+    {
+      "category": "skills",
+      "id": "sk_reign",
+      "subject": "Reign: three short upright cream prongs above one wide horizontal cream bar, abstract authority glyph, not a crown illustration."
+    },
+    {
+      "category": "skills",
+      "id": "sk_cosmic_unity",
+      "subject": "Cosmic Unity: three thick overlapping cream circular arcs arranged in a compact triangular knot."
+    },
+    {
+      "category": "skills",
+      "id": "sk_universal_law",
+      "subject": "Universal Law: one bold cream horizontal balance bar with two equal cream end dots and a short centered stem. No scales object."
+    },
+    {
+      "category": "skills",
+      "id": "sk_absolute_faith",
+      "subject": "Absolute Faith: one large plain cream cross centered in the sage disc, thick balanced arms."
+    },
+    {
+      "category": "skills",
+      "id": "sk_divine_ascent",
+      "subject": "Divine Ascent: one upward cream arrow ending in a small four-point star, with two separate short side rays."
+    },
+    {
+      "category": "equipment",
+      "id": "wooden_sword",
+      "subject": "Wooden Sword: a plain short wooden practice sword with a brown blade, ochre straight guard and cream wrapped grip, slightly diagonal. 5 broad shapes."
+    },
+    {
+      "category": "equipment",
+      "id": "leather_cap",
+      "subject": "Leather Cap: one soft sage cap with a short brim and one cream band. 5 broad shapes."
+    },
+    {
+      "category": "equipment",
+      "id": "cloth_cape",
+      "subject": "Cloth Cape: one simple sage triangular cape with a cream collar, one small ochre clasp and a single broad fold."
+    },
+    {
+      "category": "equipment",
+      "id": "iron_shield",
+      "subject": "Iron Shield: one plain round cream metal shield, a small ochre central boss and a sage back edge. Slightly tilted as an object, not a gold class badge."
+    },
+    {
+      "category": "equipment",
+      "id": "seeker_staff",
+      "subject": "Seeker's Staff: one plain brown walking staff with a hooked cream tip and two small sage leaves, slightly diagonal."
+    },
+    {
+      "category": "equipment",
+      "id": "novice_tome",
+      "subject": "Novice Tome: one closed sage book with a cream page block and a plain ochre bookmark strip. No patterns or lettering."
+    },
+    {
+      "category": "equipment",
+      "id": "devotee_rosary",
+      "subject": "Devotional Journal: one closed cream notebook with a sage spine and a single ochre ribbon bookmark. No embroidery."
+    },
+    {
+      "category": "equipment",
+      "id": "warrior_gauntlets",
+      "subject": "Warrior Gauntlets: one pair of cream mitt-like armored gloves with plain ochre cuff bands. No engraved details."
+    },
+    {
+      "category": "equipment",
+      "id": "iron_boots",
+      "subject": "Iron Boots: one pair of short cream metal boots with one sage strap per boot, simple solid silhouettes."
+    },
+    {
+      "category": "equipment",
+      "id": "prayer_beads",
+      "subject": "Prayer Beads: one loop of 8 large sage and cream circular beads with one plain ochre oval pendant."
+    },
+    {
+      "category": "equipment",
+      "id": "steel_blade",
+      "subject": "Steel Blade: one plain cream sword with a straight ochre guard and sage grip, diagonal orientation, 5 broad shapes."
+    },
+    {
+      "category": "equipment",
+      "id": "knight_helm",
+      "subject": "Knight Helm: one simple cream helmet with a sage T-shaped visor and a plain ochre top ridge, not inside a badge."
+    },
+    {
+      "category": "equipment",
+      "id": "magic_ring",
+      "subject": "Ring of Focus: one plain ochre ring with a single large flat sage diamond, no setting detail or engraving."
+    },
+    {
+      "category": "equipment",
+      "id": "holy_tome",
+      "subject": "Holy Bible: one closed cream book with sage spine and a large plain ochre cross on the cover. No lettering."
+    },
+    {
+      "category": "equipment",
+      "id": "silver_boots",
+      "subject": "Silver Boots: one pair of tall cream boots with turned sage cuffs and tiny plain ochre buckles."
+    },
+    {
+      "category": "equipment",
+      "id": "sage_crystal",
+      "subject": "Sage Crystal: one simple pointed sage crystal with a single cream side facet and a small ochre flat base. No shine."
+    },
+    {
+      "category": "equipment",
+      "id": "pilgrim_robe",
+      "subject": "Pilgrim's Cloak: a plain forest-sage hooded cloak with cream lining and one small ochre neck clasp. Three main folds only."
+    },
+    {
+      "category": "equipment",
+      "id": "berserker_axe",
+      "subject": "Berserker Axe: one broad cream single-headed axe with an ochre socket and brown handle, slightly diagonal. Plain shapes."
+    },
+    {
+      "category": "equipment",
+      "id": "truth_lantern",
+      "subject": "Lantern of Truth: a plain ochre hanging lantern with two upright bars, cream window and one simple sage flame-shaped opening. No ornate frame."
+    },
+    {
+      "category": "equipment",
+      "id": "dragon_sword",
+      "subject": "Dragon Blade: a plain cream sword with a large sage angular wing-shaped guard and ochre grip, diagonal. No tiny dragon details."
+    },
+    {
+      "category": "equipment",
+      "id": "enchanted_armor",
+      "subject": "Enchanted Armor: a plain cream breastplate with sage side panels and a small ochre diamond at the chest. 6 broad pieces."
+    },
+    {
+      "category": "equipment",
+      "id": "mana_crystal",
+      "subject": "Mana Crystal: one rounded sage gem with two simple cream facets and a plain ochre cap. No glows or reflections."
+    },
+    {
+      "category": "equipment",
+      "id": "crown_seeker",
+      "subject": "Seeker Crown: a very simple open ochre circlet with three broad sage leaf-shaped points, unframed object."
+    },
+    {
+      "category": "equipment",
+      "id": "angelic_wings",
+      "subject": "Angelic Wings: a pair of broad cream angel wings with just THREE large feather lobes per wing and sage undersides. No fine feather detail."
+    },
+    {
+      "category": "equipment",
+      "id": "rune_gauntlets",
+      "subject": "Rune Gauntlets: one pair of sage gloves with a single large cream diamond on each cuff and plain ochre palms. No runes or engraving."
+    },
+    {
+      "category": "equipment",
+      "id": "sanctuary_amulet",
+      "subject": "Covenant Emblem: a plain ochre chain holding one cream cross pendant, only a simple curved chain line. No enclosing ornamental oval."
+    },
+    {
+      "category": "equipment",
+      "id": "phoenix_cape",
+      "subject": "Phoenix Cape: one flowing sage cape with a three-point ochre lower hem and plain cream lining. No realistic feathers."
+    },
+    {
+      "category": "equipment",
+      "id": "knight_shield",
+      "subject": "Knight's Shield: a plain cream kite shield with one sage diagonal stripe and a small ochre grip edge, slightly tilted as an equipment object, not a gold job crest."
+    },
+    {
+      "category": "equipment",
+      "id": "oracle_lens",
+      "subject": "Oracle's Lens: one round pale sage lens in a plain ochre rim with a short cream handle, no glints or engraved stars."
+    },
+    {
+      "category": "equipment",
+      "id": "prophet_mantle",
+      "subject": "Prophet's Mantle: one broad cream shoulder mantle with a sage hem and a plain ochre round clasp. 5 broad shapes."
+    },
+    {
+      "category": "equipment",
+      "id": "celestial_blade",
+      "subject": "Celestial Blade: one cream sword with a crescent-shaped ochre guard and a sage star pommel, slightly diagonal. No engraving."
+    },
+    {
+      "category": "equipment",
+      "id": "legendary_boots",
+      "subject": "Legendary Boots: one pair of sage tall boots, each with one broad cream wing-shaped side tab and an ochre cuff band."
+    },
+    {
+      "category": "equipment",
+      "id": "seraph_blade",
+      "subject": "Seraph Blade: one cream sword with two broad ochre wing-shaped guard pieces and sage grip, diagonal. No fine feathers."
+    },
+    {
+      "category": "equipment",
+      "id": "infinity_gem",
+      "subject": "Infinity Gem: one simple cream diamond gemstone with sage center and a single plain ochre infinity loop around its middle. Flat facets."
+    },
+    {
+      "category": "equipment",
+      "id": "sacred_scripture",
+      "subject": "Sacred Scripture: one open cream parchment scroll with two plain sage roller ends and one ochre ribbon. No writing."
+    },
+    {
+      "category": "equipment",
+      "id": "warlord_armor",
+      "subject": "Warlord Armor: one solid sage breastplate with cream shoulders and a plain ochre circle at the center. No floral detail."
+    },
+    {
+      "category": "equipment",
+      "id": "divine_crown",
+      "subject": "Divine Crown: one simple ochre crown with five large cream pointed tips and a single sage oval center jewel. No filigree."
+    },
+    {
+      "category": "equipment",
+      "id": "archangel_wings",
+      "subject": "Archangel Wings: a pair of broad cream wings, each with three flat feather lobes, joined by one simple ochre star. No tiny feathers."
+    },
+    {
+      "category": "equipment",
+      "id": "timeless_relic",
+      "subject": "Timeless Relic: a plain ochre hourglass with sage glass and two simple cream sand triangles. Only 6 large shapes."
+    },
+    {
+      "category": "equipment",
+      "id": "genesis_blade",
+      "subject": "Genesis Blade: one broad cream sword with an ochre circular guard and a plain sage central stripe, slightly diagonal."
+    },
+    {
+      "category": "equipment",
+      "id": "eternity_ring",
+      "subject": "Ring of Eternity: one plain ochre ring with a large sage stone and a single cream four-point star above its side. No tiny settings."
+    },
+    {
+      "category": "equipment",
+      "id": "omega_robe",
+      "subject": "Omega Robe: one plain cream robe with a sage vertical front panel and two ochre sleeve bands. Only 5 large folds."
+    },
+    {
+      "category": "equipment",
+      "id": "shadow_cloak",
+      "subject": "Shadow Cloak: one simple deep sage hooded cloak with cream interior and a small ochre crescent clasp. No decorative trim."
+    },
+    {
+      "category": "equipment",
+      "id": "void_crown",
+      "subject": "Void Crown: one dark sage crown with three broad cream crescent-shaped points and a plain ochre lower band. No engraving."
+    },
+    {
+      "category": "equipment",
+      "id": "blood_chalice",
+      "subject": "Blood Chalice: one simple ochre cup with a sage stem and a plain muted terracotta liquid oval. 5 solid shapes."
+    },
+    {
+      "category": "equipment",
+      "id": "crimson_crown",
+      "subject": "Crimson Crown: one low ochre crown with three broad cream points and a single muted terracotta diamond in the center. No leaves."
+    },
+    {
+      "category": "equipment",
+      "id": "cosmic_orb",
+      "subject": "Cosmic Orb: one solid sage orb crossed by one plain ochre diagonal ring, and one small cream star. No nebula texture."
+    },
+    {
+      "category": "equipment",
+      "id": "infinite_scroll",
+      "subject": "Infinite Scroll: one closed cream parchment roll with sage ends and a plain ochre band bearing a thick cream infinity mark."
+    },
+    {
+      "category": "equipment",
+      "id": "divine_circlet",
+      "subject": "Divine Circlet: one plain open ochre circlet with a large cream sun disc at the center and two short sage side bands."
+    },
+    {
+      "category": "equipment",
+      "id": "sovereign_scepter",
+      "subject": "Sovereign Scepter: one simple ochre staff topped by a sage orb and three cream crown points, slightly diagonal. No engraving."
+    }
+  ],
+  "categoryReferences": {
+    "jobs": "public/rpg/v2/jobs/knight.png",
+    "skills": "public/rpg/v2/skills/sk_focus.png",
+    "equipment": "public/rpg/v2/equipment/wooden_sword.png"
+  },
+  "transferInstruction": "Image 3 supplies the selected category treatment: match its graphic simplicity, palette, and framing while drawing the requested different subject. The lighthouse logo in image 2 is the primary style guide. The SUBJECT instruction overrides the old objects from image 1; skill icons are abstract symbols rather than physical objects.",
+  "version": 2,
+  "recipes": {
+    "jobs": {
+      "promptPrefix": "Use case: style-transfer.\nInput image 1 is the old RPG asset: use it ONLY to identify the subject. Input image 2 is the actual Salt & Light lighthouse logo: it is the STRICT VISUAL STYLE REFERENCE.\nRedraw image 1 completely in the exact simple graphic style of the lighthouse logo. Flat vector-like cut-paper artwork, broad solid shapes and very sparse interior detail, slightly softened geometric contours. At most THREE solid colors in the subject. Clean plain fills, no gradients, no texture, no grain, NO realistic material, NO 3D, NO bevels, NO metallic shine, NO engraved ornament, NO filigree, NO leaf decoration unless the subject itself is a plant, NO delicate outline detail. This must look like a small app icon drawn by the same artist as the lighthouse logo, readable at 24px. A fundamentally simpler icon, not a detailed illustration made smaller.\nCanvas: square, genuinely transparent outside the icon, centered, complete silhouette with generous 12% transparent margin on every side, no clipped edges. No text, no letters, no numbers, no watermark, no cast shadows.\nCATEGORY: JOB IDENTITY CREST. An upright flat ochre shield-shaped badge with a single bold cream pictogram cutout inside. This is a graphic class badge, not a realistic piece of equipment. Badge silhouette must be consistent across all jobs. Palette only warm ochre #dfbe78, cream #f5e9c7, dark ochre #a78646. NO green circular frame. No objects floating outside the crest.\nImage 3 is the selected category treatment: match its graphic simplicity, palette, and framing while drawing the different requested subject. Keep the lighthouse logo in image 2 as the primary style guide.\nSUBJECT: ",
+      "references": [
+        "design/archive/rpg-v1/jobs/{id}.png",
+        "public/brand-mark.png",
+        "public/rpg/v2/jobs/knight.png"
+      ],
+      "transparentBackground": true
+    },
+    "skills": {
+      "promptPrefix": "Use case: precise-object-edit.\nImage 1 is the skill tile template. Image 2 is the app lighthouse logo, the visual style reference. Preserve the template's completely OPAQUE SAGE GREEN #91a88c background covering the ENTIRE square, edge to edge. Replace ONLY its cream symbol with the different abstract ability glyph described below. The app clips this square into a circle, so keep all cream shapes within the central 64% of the square. Use only solid cream #f5e9c7 and the uniform sage background; a small forest #294c3b cutout is allowed only when explicitly needed. Clean simple filled geometric shapes with the lighthouse logo's broad graphic simplicity. NO gradients, texture, realistic materials, lighting, shadows, decorative framing, words, numbers, background disc edge or transparency. No physical objects: this is an abstract ability symbol. Ensure the whole square background is opaque and smooth with no holes or shaded patches.\nSUBJECT: ",
+      "references": ["public/rpg/v2/skills/sk_focus.png", "public/brand-mark.png"],
+      "transparentBackground": false
+    },
+    "equipment": {
+      "promptPrefix": "Use case: precise-object-edit.\nImage 1 is a simple flat equipment icon template. Image 2 is the actual app lighthouse logo and the STRICT VISUAL STYLE REFERENCE. Replace the sword in image 1 completely with the requested DIFFERENT equipment object below. Match the lighthouse logo's very simple flat cut-paper-like geometry: 4–7 broad filled shapes, few interior details, clean silhouette. At most 3 solid colors from ochre #dfbe78, cream #f5e9c7, muted brown #9c7b42 or sage #91a88c. NO 3D, realistic material, gradients, textures, glows, filigree, engraving, ornamental leaves, decorative borders, shadows, tiny details or lettering. One unframed physical object silhouette, no job crest and no skill circle. Square transparent canvas, complete object centered within 76% of the canvas with generous clear margins. Genuinely transparent background outside the object. Do not retain the sword unless the requested subject is a sword.\nSUBJECT: ",
+      "references": ["public/rpg/v2/equipment/wooden_sword.png", "public/brand-mark.png"],
+      "transparentBackground": true
+    }
+  },
+  "foundations": {
+    "knight": "Use case: style-transfer.\nInput image 1 is the old RPG asset: use it ONLY to identify the subject. Input image 2 is the actual Salt & Light lighthouse logo: it is the STRICT VISUAL STYLE REFERENCE.\nRedraw image 1 completely in the exact simple graphic style of the lighthouse logo. Flat vector-like cut-paper artwork, broad solid shapes and very sparse interior detail, slightly softened geometric contours. At most THREE solid colors in the subject. Clean plain fills, no gradients, no texture, no grain, NO realistic material, NO 3D, NO bevels, NO metallic shine, NO engraved ornament, NO filigree, NO leaf decoration unless the subject itself is a plant, NO delicate outline detail. This must look like a small app icon drawn by the same artist as the lighthouse logo, readable at 24px. A fundamentally simpler icon, not a detailed illustration made smaller.\nCanvas: square, genuinely transparent outside the icon, centered, complete silhouette with generous 12% transparent margin on every side, no clipped edges. No text, no letters, no numbers, no watermark, no cast shadows.\nCATEGORY: JOB IDENTITY CREST. An upright flat ochre shield-shaped badge with a single bold cream pictogram cutout inside. This is a graphic class badge, not a realistic piece of equipment. Badge silhouette must be consistent across all jobs. Palette only warm ochre #dfbe78, cream #f5e9c7, dark ochre #a78646. NO green circular frame. No objects floating outside the crest.\nSUBJECT: Knight class: the crest contains a very simple cream knight helmet glyph with a single ochre T-shaped visor gap. Maximum 6 geometric pieces total, including the shield.",
+    "sk_focus": "Use case: precise-object-edit.\nCreate a FLAT TWO-COLOR APP SKILL TILE in the simple graphic style of the reference lighthouse logo. Replace the lighthouse completely with the Focus ability symbol: exactly four solid cream #f5e9c7 shapes, a central circular dot and three separated thick circular arcs around it. Use an ENTIRELY OPAQUE, UNIFORM SOLID SAGE GREEN #91a88c BACKGROUND FILL COVERING THE ENTIRE SQUARE CANVAS, right to all four edges. Do not generate transparency. The app will clip this square tile into a circle. Keep the whole cream glyph within the central 64% of the square, large clear margins so circular clipping cannot cut it. A flat two-color vector-like symbol, no lighting, no shadow, no texture, no noise, no gradient, no realistic material, no borders, no decorative elements, no words, no letters, no numbers. The background must be smooth, solid and opaque everywhere. The cream glyph must have smooth, solid fills.",
+    "wooden_sword": "Use case: style-transfer.\nInput image 1 is the old RPG asset: use it ONLY to identify the subject. Input image 2 is the actual Salt & Light lighthouse logo: it is the STRICT VISUAL STYLE REFERENCE.\nRedraw image 1 completely in the exact simple graphic style of the lighthouse logo. Flat vector-like cut-paper artwork, broad solid shapes and very sparse interior detail, slightly softened geometric contours. At most THREE solid colors in the subject. Clean plain fills, no gradients, no texture, no grain, NO realistic material, NO 3D, NO bevels, NO metallic shine, NO engraved ornament, NO filigree, NO leaf decoration unless the subject itself is a plant, NO delicate outline detail. This must look like a small app icon drawn by the same artist as the lighthouse logo, readable at 24px. A fundamentally simpler icon, not a detailed illustration made smaller.\nCanvas: square, genuinely transparent outside the icon, centered, complete silhouette with generous 12% transparent margin on every side, no clipped edges. No text, no letters, no numbers, no watermark, no cast shadows.\nCATEGORY: EQUIPMENT OBJECT. A single unframed flat physical object silhouette, like the lighthouse logo itself. No disc, shield badge, wreath, ornamental border or enclosing frame. Palette only warm ochre #dfbe78, cream #f5e9c7, muted brown #9c7b42; sage may replace the brown if needed for fabric. Minimal object construction, just 4–7 broad filled shapes, no tiny decorations.\nSUBJECT: Wooden Sword item: one simple short wooden practice sword, front view and angled slightly diagonally, a plain warm brown blade, an ochre crossguard and cream wrapped grip. 5 broad shapes, no texture or engraving."
+  },
+  "corrections": {
+    "cloth_cape": "Use case: style-transfer.\nImage 1 is the Salt & Light lighthouse logo, the strict style and color reference. Image 2 is a cape to redraw from scratch in that style.\nDraw one extremely simple flat cloth cape: a broad WARM OCHRE #dfbe78 trapezoid body, a cream #f5e9c7 collar and a small ochre clasp, with one flat darker ochre side panel. Use ONLY these 3 warm flat colors. No green, gray, black, shadows, gradients, shading, blurred spots, textures, folds inside the main body, holes, metallic surfaces, engraving or tiny details. The cape's main body must be one complete, solid, opaque warm ochre shape with no holes or dark patches. Transparent outside the cape only. No frame, no disc, no shield, no text. Center the complete simple cape in 76% of a square canvas. Match the lighthouse logo's clean filled geometric construction.",
+    "novice_tome": "Use case: precise-object-edit.\nReplace the lighthouse in the reference completely with the requested different object, keeping its extremely simple flat graphic style. A closed beginner book as a simple unframed flat object: one solid warm ochre #dfbe78 cover with no holes or markings, one broad cream #f5e9c7 page block, one brown #9c7b42 spine and a plain cream bookmark. Slightly diagonal. No green. The entire cover must be one clean opaque solid fill without dark spots.\nUse only 2 or 3 broad flat color fills. NO gradients, texture, realistic material, engraving, ornamental details, shadows, blurred spots, residual pixels or noise. NO frame, badge or background circle. Transparent outside the single object. Center the complete silhouette within 76% of a square canvas with generous clear margins. The result should look like an icon made by the same artist as the lighthouse logo, readable at 24px. No text.",
+    "seeker_staff": "Use case: precise-object-edit.\nReplace the lighthouse in the reference completely with the requested different object, keeping its extremely simple flat graphic style. A plain straight wooden walking staff, slightly diagonal, with a solid cream diamond-shaped tip and two small flat ochre leaves near the top. A brown #9c7b42 shaft. Only 5 broad filled shapes. No crook, no loops, no green, no hollow areas, no textured edges.\nUse only 2 or 3 broad flat color fills. NO gradients, texture, realistic material, engraving, ornamental details, shadows, blurred spots, residual pixels or noise. NO frame, badge or background circle. Transparent outside the single object. Center the complete silhouette within 76% of a square canvas with generous clear margins. The result should look like an icon made by the same artist as the lighthouse logo, readable at 24px. No text.",
+    "magic_ring": "Use case: precise-object-edit.\nReplace the lighthouse in the reference completely with the requested different object, keeping its extremely simple flat graphic style. A plain ochre gold finger ring with one large solid cream diamond-shaped stone at its top. Front view, one thick smooth flat band with a perfectly clean transparent oval center, simple broad shapes, only ochre #dfbe78 and cream #f5e9c7. No green, no tiny glints, no bevels, no shading, no colored speckles or fragments inside the opening.\nUse only 2 or 3 broad flat color fills. NO gradients, texture, realistic material, engraving, ornamental details, shadows, blurred spots, residual pixels or noise. NO frame, badge or background circle. Transparent outside the single object. Center the complete silhouette within 76% of a square canvas with generous clear margins. The result should look like an icon made by the same artist as the lighthouse logo, readable at 24px. No text.",
+    "oracle_lens": "Use case: precise-object-edit.\nReplace the lighthouse in the reference with the following different equipment object, matching its simple flat graphic style and muted ochre, cream and sage palette. One simple flat magnifying lens: a plain OCHRE circular outer rim, a completely solid CREAM circular lens filling the entire inner circle with no holes or dark patches, and one short BROWN diagonal handle. Only three broad solid shapes. No green, no shine, no shadows, no blurred spots.\nAn unframed physical object silhouette, not a shield badge or ability circle. At most 3 flat colors and 4–7 broad geometric filled shapes. No realistic materials, bevels, textures, gradients, filigree, engraving, residual pixels or decorative detail. Transparent outside the single complete object only. Center it in 76% of a square canvas. No lettering.",
+    "crown_seeker": "Use case: precise-object-edit.\nReplace the lighthouse in the reference with the following different equipment object, matching its simple flat graphic style and muted ochre, cream and sage palette. One simple flat crown seen straight from the front: a completely SOLID WARM OCHRE rectangular lower band with THREE broad SAGE leaf-shaped points attached above it. The headband is a solid straight strip, NOT an open oval loop. No hollow opening, no negative space inside the band, no shadows, no fragments, no patterns.\nAn unframed physical object silhouette, not a shield badge or ability circle. At most 3 flat colors and 4–7 broad geometric filled shapes. No realistic materials, bevels, textures, gradients, filigree, engraving, residual pixels or decorative detail. Transparent outside the single complete object only. Center it in 76% of a square canvas. No lettering.",
+    "divine_crown": "Use case: precise-object-edit.\nReplace the lighthouse in the reference with this different equipment object, keeping the lighthouse's very simple flat graphic style. A simple royal crown made from ONE CONNECTED SOLID OCHRE silhouette with five broad triangular points rising directly from a thick straight band, with one large solid cream diamond on the center of the band. No separate floating jewels or cream tip pieces, no inner openings, no oval loops. All gaps between the points are wide and completely empty transparent space.\nUse at most three flat muted ochre, cream and sage fills. Clean broad geometric silhouettes. No realistic material, engraved detail, 3D, gradients, texture, shading, halos, shadows, speckles, residual white pixels or background fragments. The transparent canvas must be completely clear outside the object and in all empty spaces. No shield badge or circular frame, no text. Center the complete object in 76% of a square transparent canvas.",
+    "void_crown": "Use case: precise-object-edit.\nReplace the lighthouse in the reference with this different equipment object, keeping the lighthouse's very simple flat graphic style. A simple dark sage crown made from ONE CONNECTED SOLID silhouette: three broad blunt triangular points rising directly from a thick straight sage band, one flat ochre strip across the bottom, and one solid cream circle on the center. No crescents, no holes inside the crown, no oval loops, no floating pieces.\nUse at most three flat muted ochre, cream and sage fills. Clean broad geometric silhouettes. No realistic material, engraved detail, 3D, gradients, texture, shading, halos, shadows, speckles, residual white pixels or background fragments. The transparent canvas must be completely clear outside the object and in all empty spaces. No shield badge or circular frame, no text. Center the complete object in 76% of a square transparent canvas.",
+    "angelic_wings": "Use case: precise-object-edit.\nReplace the lighthouse in the reference with this different equipment object, keeping the lighthouse's very simple flat graphic style. A simple symmetrical pair of cream angel wings joined directly together by one solid ochre round center clasp. Each wing has just three large feather lobes and one broad sage underside. ONE CONNECTED outer silhouette with no gap or detached pixels between the wings.\nUse at most three flat muted ochre, cream and sage fills. Clean broad geometric silhouettes. No realistic material, engraved detail, 3D, gradients, texture, shading, halos, shadows, speckles, residual white pixels or background fragments. The transparent canvas must be completely clear outside the object and in all empty spaces. No shield badge or circular frame, no text. Center the complete object in 76% of a square transparent canvas.",
+    "legendary_boots": "Use case: precise-object-edit.\nReplace the lighthouse in the reference with this different equipment object, keeping the lighthouse's very simple flat graphic style. Two simple sage tall boots OVERLAPPING each other into ONE CONNECTED object silhouette: a full front boot partly covering a back boot. One broad cream wing-shaped side tab and one ochre cuff band on each boot. No open transparent gap between the boots, no tiny feathers, no loose fragments.\nUse at most three flat muted ochre, cream and sage fills. Clean broad geometric silhouettes. No realistic material, engraved detail, 3D, gradients, texture, shading, halos, shadows, speckles, residual white pixels or background fragments. The transparent canvas must be completely clear outside the object and in all empty spaces. No shield badge or circular frame, no text. Center the complete object in 76% of a square transparent canvas.",
+    "sanctuary_amulet": "Use case: precise-object-edit.\nReplace the lighthouse in the reference with this different equipment object, keeping the lighthouse's very simple flat graphic style. A simple cream cross pendant connected DIRECTLY to a broad ochre U-shaped necklace chain. The arc and cross form ONE CONNECTED silhouette. No jump ring, no little loop, no detached bits. Just two broad flat colors, with a clean empty background around it.\nUse at most three flat muted ochre, cream and sage fills. Clean broad geometric silhouettes. No realistic material, engraved detail, 3D, gradients, texture, shading, halos, shadows, speckles, residual white pixels or background fragments. The transparent canvas must be completely clear outside the object and in all empty spaces. No shield badge or circular frame, no text. Center the complete object in 76% of a square transparent canvas.",
+    "dragon_sword": "Use case: precise-object-edit.\nReplace the lighthouse in the reference with this different equipment object, keeping the lighthouse's very simple flat graphic style. A plain cream sword with ONE SOLID SAGE V-shaped broad guard and a brown grip, slightly diagonal. The guard, blade and grip are fully connected and contain no holes or notches, no dragon head details, no tiny ornaments. Just five large flat polygon shapes.\nUse at most three flat muted ochre, cream and sage fills. Clean broad geometric silhouettes. No realistic material, engraved detail, 3D, gradients, texture, shading, halos, shadows, speckles, residual white pixels or background fragments. The transparent canvas must be completely clear outside the object and in all empty spaces. No shield badge or circular frame, no text. Center the complete object in 76% of a square transparent canvas."
+  }
+}

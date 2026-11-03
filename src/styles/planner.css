@@ -1,0 +1,563 @@
+.planner-rhythm {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 1.1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 7px 0 22px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.14);
+}
+.planner-rhythm > div {
+  padding-left: 17px;
+  border-left: 1px solid hsl(var(--primary) / 0.2);
+}
+.planner-rhythm > div:first-child {
+  border-left: 2px solid hsl(var(--accent));
+}
+.planner-rhythm > div > span {
+  display: block;
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.planner-rhythm strong {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+  font: 500 36px/1 var(--font-editorial);
+}
+.planner-rhythm small {
+  font: 400 10px var(--font-body);
+  color: hsl(var(--muted-foreground));
+}
+.planner-rhythm > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+  font-size: 11px;
+  color: hsl(var(--primary));
+}
+.planner-rhythm > a > span:last-child {
+  font-size: 20px;
+}
+.planner-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 255px;
+  gap: 27px;
+  align-items: start;
+}
+.planner-desk {
+  min-width: 0;
+}
+.planner-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 2px solid hsl(var(--primary) / 0.23);
+}
+.planner-view {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 9px;
+}
+.planner-view > button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 31px;
+  color: hsl(var(--muted-foreground));
+  border-radius: 6px;
+}
+.planner-view > button[aria-pressed="true"] {
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+}
+.planner-tools {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 0;
+}
+.planner-tools .folio-search {
+  flex: 1;
+}
+.planner-tools > select {
+  font-size: 10px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  max-width: 115px;
+}
+.planner-select-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: hsl(var(--primary));
+  min-height: 35px;
+}
+.planner-list-layout {
+  min-width: 0;
+}
+.task-select {
+  width: 17px;
+  height: 17px;
+  margin: 0 7px;
+  accent-color: hsl(var(--primary));
+}
+.archive-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+}
+.planner-receipt {
+  display: grid;
+  gap: 9px;
+  padding: 8px 15px 16px 44px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.12);
+}
+.planner-receipt > p {
+  font-size: 9px;
+  line-height: 1.6;
+  color: hsl(var(--muted-foreground));
+}
+.goal-composer {
+  position: relative;
+  scroll-margin-top: 110px;
+  padding: 23px;
+  border: 1px solid hsl(var(--primary) / 0.27);
+  border-top: 3px solid hsl(var(--primary) / 0.6);
+  border-radius: 6px 24px 6px 6px;
+  display: grid;
+  gap: 15px;
+  background: linear-gradient(120deg, hsl(var(--primary) / 0.04), transparent), hsl(var(--card));
+  animation: atelier-arrive 0.35s both;
+}
+.composer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 26px var(--font-editorial);
+  margin-bottom: 5px;
+}
+.composer-heading > button {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: hsl(var(--muted-foreground));
+}
+.composer-scopes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.composer-scopes > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 58px;
+  border: 1px solid hsl(var(--primary) / 0.12);
+  border-radius: 9px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+.composer-scopes small {
+  display: block;
+  font-size: 8px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.composer-scopes > button[aria-pressed="true"] {
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.4);
+  background: hsl(var(--primary) / 0.065);
+}
+.composer-scopes > button:hover {
+  transform: translateY(-2px);
+}
+.composer-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: end;
+}
+.composer-bottom .folio-field > span {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.composer-reward {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  color: hsl(var(--accent));
+  font-size: 10px;
+}
+.composer-reward > strong {
+  font: 750 24px var(--font-display);
+}
+.composer-reward small {
+  flex-basis: 100%;
+  text-align: right;
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.composer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid hsl(var(--primary) / 0.14);
+  padding-top: 15px;
+}
+.planner-copy-drawer {
+  padding: 16px 0 20px 43px;
+  display: grid;
+  gap: 12px;
+  animation: atelier-arrive 0.3s both;
+}
+.planner-copy-drawer > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: hsl(var(--primary));
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.planner-copy-drawer > div:first-child > span {
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+}
+.planner-copy-drawer > div:last-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.planner-copy-drawer .atelier-button {
+  min-height: 32px;
+  font-size: 9px;
+  padding: 6px 10px;
+}
+.planner-copy-drawer .date-picker {
+  max-width: 210px;
+}
+.planner-delete {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  border-left: 2px solid hsl(var(--destructive));
+  background: hsl(var(--destructive) / 0.04);
+  margin-bottom: 10px;
+}
+.planner-delete > svg {
+  color: hsl(var(--destructive));
+}
+.planner-delete > p {
+  flex: 1;
+  min-width: 150px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.planner-bulk {
+  position: sticky;
+  top: 99px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid hsl(var(--primary) / 0.25);
+  border-radius: 9px;
+  background: hsl(var(--card));
+  box-shadow: 0 9px 25px -15px #0d281f66;
+}
+.planner-bulk .atelier-button {
+  font-size: 9px;
+  min-height: 30px;
+  padding: 5px 9px;
+}
+.bulk-select-all {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+  color: hsl(var(--primary));
+  margin-right: auto;
+}
+.bulk-confirm {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid hsl(var(--primary) / 0.15);
+}
+.bulk-confirm > p {
+  flex: 1;
+  font-size: 10px;
+}
+.planner-calendar-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 23px;
+}
+.planner-calendar {
+  padding: 17px;
+  border: 1px solid hsl(var(--primary) / 0.14);
+  border-radius: 7px 22px 7px 7px;
+  align-self: start;
+  background: hsl(var(--card) / 0.5);
+}
+.calendar-open-goals {
+  margin-top: 14px;
+  border-top: 1px solid hsl(var(--primary) / 0.13);
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.calendar-open-goals button {
+  color: hsl(var(--primary));
+}
+.planner-day-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+.planner-day-heading .atelier-eyebrow {
+  font-size: 7px;
+  margin-bottom: 6px;
+}
+.planner-day-heading h2 {
+  font: 500 21px var(--font-editorial);
+}
+.planner-day-heading > button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary));
+  border-radius: 50%;
+}
+.quick-preset-studio {
+  position: relative;
+  padding: 23px 20px 17px;
+  border-top: 2px solid hsl(var(--accent) / 0.5);
+  background: linear-gradient(165deg, hsl(var(--accent) / 0.06), transparent 90%);
+  border-radius: 3px 25px 3px 3px;
+}
+.quick-preset-studio .folio-heading {
+  align-items: flex-end;
+}
+.quick-preset-studio .folio-heading > div {
+  flex: 1;
+}
+.quick-preset-studio .atelier-eyebrow {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+.quick-preset-studio .folio-heading button {
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--primary) / 0.2);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.preset-intro,
+.preset-footnote {
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  line-height: 1.7;
+}
+.preset-footnote {
+  font-size: 8px;
+  margin-top: 18px;
+}
+.preset-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 17px;
+}
+.preset-item {
+  position: relative;
+  border-bottom: 1px solid hsl(var(--primary) / 0.1);
+  padding-bottom: 20px;
+}
+.preset-add {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  width: 100%;
+  min-height: 65px;
+  padding: 8px 0;
+}
+.preset-add > span {
+  display: grid;
+  place-items: center;
+  color: hsl(var(--primary));
+  width: 28px;
+  flex: 0 0 28px;
+}
+.preset-add > div {
+  flex: 1;
+}
+.preset-add strong {
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+.preset-add small {
+  display: block;
+  margin-top: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 8px;
+}
+.preset-add > svg {
+  color: hsl(var(--primary));
+  transition: transform 0.3s;
+}
+.preset-add:hover > svg {
+  transform: scale(1.25);
+}
+.preset-tools {
+  position: absolute;
+  right: 7px;
+  bottom: 5px;
+  display: flex;
+  gap: 2px;
+}
+.preset-tools button {
+  color: hsl(var(--muted-foreground));
+  padding: 3px;
+}
+.preset-tools button:hover {
+  color: hsl(var(--primary));
+}
+.preset-editor {
+  display: grid;
+  gap: 11px;
+  border-top: 1px solid hsl(var(--primary) / 0.2);
+  margin-top: 15px;
+  padding-top: 15px;
+  animation: atelier-arrive 0.3s both;
+}
+.preset-editor > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: hsl(var(--primary));
+}
+.preset-editor .atelier-button {
+  justify-self: end;
+}
+@media (max-height: 800px) {
+  .planner-page .quick-preset-studio {
+    position: static;
+  }
+}
+@media (max-width: 1250px) {
+  .planner-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quick-preset-studio {
+    padding: 20px;
+  }
+  .preset-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .planner-calendar-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .planner-rhythm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .planner-rhythm > a {
+    grid-column: 1/-1;
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+  .planner-rhythm strong {
+    font-size: 30px;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .planner-rhythm small {
+    font-size: 9px;
+  }
+  .planner-calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner-calendar {
+    max-width: 360px;
+    justify-self: center;
+    width: 100%;
+  }
+  .planner-controls {
+    flex-wrap: wrap;
+  }
+  .planner-controls .folio-tabs > button {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+  .composer-scopes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .preset-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .goal-composer {
+    padding: 17px;
+  }
+  .composer-heading {
+    font-size: 23px;
+  }
+  .planner-receipt,
+  .planner-copy-drawer {
+    padding-left: 9px;
+  }
+  .planner-tools {
+    gap: 7px;
+  }
+  .planner-tools > select {
+    font-size: 9px;
+    max-width: 86px;
+  }
+  .planner-bulk {
+    top: 74px;
+  }
+}

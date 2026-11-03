@@ -1,0 +1,146 @@
+.reward-equation {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+  min-width: 0;
+  color: hsl(var(--foreground));
+  border-left: 2px solid hsl(var(--accent) / 0.4);
+  padding: 10px 0 10px 13px;
+}
+.reward-equation-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 60px;
+  color: hsl(var(--accent));
+}
+.reward-equation-summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 650;
+}
+.reward-equation-summary > strong {
+  font: 750 28px/1 var(--font-display);
+  letter-spacing: -1px;
+}
+.reward-equation-summary > strong > small {
+  display: block;
+  margin-top: 4px;
+  color: hsl(var(--muted-foreground));
+  font: 500 8px var(--font-body);
+  letter-spacing: 0.3px;
+}
+.reward-equation-detail {
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  min-width: 0;
+}
+.reward-equation-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  min-width: 0;
+}
+.reward-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 29px;
+  font-size: 9px;
+}
+.reward-term > i {
+  font-style: normal;
+  color: hsl(var(--muted-foreground));
+  opacity: 0.7;
+}
+.reward-term > span {
+  line-height: 1.3;
+  color: hsl(var(--muted-foreground));
+}
+.reward-term > strong {
+  font: 700 12px var(--font-display);
+  color: hsl(var(--foreground));
+}
+.reward-term small {
+  display: block;
+  font-size: 7px;
+  opacity: 0.65;
+  margin-top: 2px;
+}
+.reward-term-base {
+  padding-right: 12px;
+  border-right: 1px solid hsl(var(--primary) / 0.2);
+}
+.reward-equation-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: hsl(var(--muted-foreground));
+  white-space: nowrap;
+  font-size: 11px;
+}
+.reward-equation-result > b {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  border-bottom: 1px solid hsl(var(--accent) / 0.5);
+  padding: 4px 2px;
+  color: hsl(var(--accent));
+  font: 750 14px var(--font-display);
+}
+.reward-equation-result small {
+  font-size: 8px;
+  font-weight: 550;
+}
+.reward-rounding {
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+  line-height: 1.6;
+}
+.reward-equation[data-unit="Faith"] {
+  border-color: hsl(var(--primary) / 0.4);
+}
+.reward-equation[data-unit="Faith"] .reward-equation-summary,
+.reward-equation[data-unit="Faith"] .reward-equation-result > b {
+  color: hsl(var(--primary));
+}
+.activity-event-equations .reward-equation {
+  padding-block: 3px;
+  gap: 8px;
+}
+.activity-event-equations .reward-equation-summary {
+  flex-basis: 37px;
+}
+.activity-event-equations .reward-equation-summary strong {
+  font-size: 20px;
+}
+.activity-event-equations .reward-equation-summary strong small {
+  display: none;
+}
+.activity-event-equations .reward-term .rpg-icon {
+  display: none;
+}
+@media (max-width: 620px) {
+  .reward-equation {
+    gap: 10px;
+    padding-left: 10px;
+  }
+  .reward-equation-summary {
+    flex-basis: 45px;
+  }
+  .reward-equation-summary strong {
+    font-size: 24px;
+  }
+  .reward-equation-terms {
+    gap: 5px 10px;
+  }
+  .reward-term {
+    gap: 4px;
+    font-size: 9px;
+  }
+}

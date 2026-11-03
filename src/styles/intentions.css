@@ -1,0 +1,885 @@
+.agenda-card {
+  position: relative;
+  grid-area: 4/1;
+  min-width: 0;
+  scroll-margin-top: 112px;
+  animation: today-reveal 0.85s 0.44s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.intention-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 6px 17px;
+}
+.intention-heading-copy {
+  min-width: 0;
+}
+.intention-heading h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(27px, 2.8vw, 35px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.9px;
+}
+.intention-heading-copy > p {
+  margin-top: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+}
+.intention-tally {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  flex: 0 0 61px;
+  width: 61px;
+  height: 65px;
+  margin: -9px 0 0 -6px;
+  border-radius: 22px 25px 23px 7px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  transform: rotate(-5deg);
+  box-shadow: 4px 4px 0 hsl(var(--accent) / 0.2);
+}
+.intention-tally strong {
+  font-family: var(--font-display);
+  font-size: 31px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  transform: rotate(5deg);
+}
+.intention-tally > span {
+  margin-top: 3px;
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transform: rotate(5deg);
+}
+.intention-tally i {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid hsl(var(--card));
+  border-radius: 50%;
+  background: hsl(var(--accent));
+}
+.intention-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  min-height: 39px;
+  padding: 4px 15px 4px 5px;
+  border: 1px solid hsl(var(--primary) / 0.23);
+  border-radius: 99px;
+  color: hsl(var(--primary));
+  background: hsl(var(--card));
+  font-size: 11px;
+  font-weight: 650;
+  transition:
+    transform 0.25s,
+    background-color 0.25s;
+  white-space: nowrap;
+}
+.intention-add > span {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+}
+.intention-add:hover {
+  transform: translateY(-2px);
+  background: hsl(var(--primary) / 0.05);
+}
+.intention-workspace {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 15px 10px 0;
+  border: 1px solid hsl(var(--primary) / 0.19);
+  border-top: 3px solid hsl(var(--primary) / 0.45);
+  border-radius: 8px 27px 8px 8px;
+  background:
+    linear-gradient(125deg, hsl(var(--primary) / 0.045), transparent 48%), hsl(var(--card) / 0.65);
+}
+.intention-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(145px, 0.45fr);
+  align-items: center;
+  gap: 20px;
+  padding: 0 10px 11px;
+}
+.intention-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 36px;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 1px solid hsl(var(--primary) / 0.17);
+}
+.intention-search > svg {
+  flex-shrink: 0;
+}
+.intention-search input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: hsl(var(--foreground));
+  font-size: 11px;
+}
+.intention-search input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+.intention-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.intention-search button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 25px;
+  border-radius: 5px;
+}
+.intention-context {
+  padding: 6px 11px 10px;
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+}
+.intention-row {
+  position: relative;
+}
+.intention-row__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 69px;
+  padding: 11px 10px;
+  border: 1px solid hsl(var(--primary) / 0.09);
+  border-radius: 10px;
+  transition: background-color 0.25s;
+}
+.intention-row .spring-check {
+  flex-basis: 36px;
+  width: 36px;
+  margin: -4px 0 -4px -4px;
+}
+.intention-row .spring-check__box {
+  width: 23px;
+  height: 23px;
+  border-radius: 7px;
+}
+.intention-copy {
+  min-width: 0;
+  flex: 1;
+  padding-top: 0;
+}
+.intention-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 9px;
+}
+.intention-copy h3 {
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.intention-copy > p {
+  margin-top: 2px;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.intention-kind {
+  color: hsl(var(--primary));
+  font-size: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.intention-kind[data-kind="weekly"],
+.intention-kind[data-kind="boss_fight"] {
+  color: hsl(var(--accent));
+}
+.intention-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: hsl(var(--muted-foreground));
+  font-size: 8px;
+}
+.intention-saving {
+  display: inline-block;
+  margin-left: 8px;
+  color: hsl(var(--primary));
+  font-size: 8px;
+}
+.intention-reward-button {
+  display: grid;
+  justify-items: end;
+  align-self: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 4px 5px;
+  border-radius: 7px;
+  color: hsl(var(--accent));
+  transition: background-color 0.2s;
+}
+.intention-reward-button > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+.intention-reward-button strong {
+  font-weight: 800;
+}
+.intention-reward-button small {
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 500;
+}
+.intention-reward-button > small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 7px;
+}
+.intention-reward-button > small i {
+  font-style: normal;
+  opacity: 0.5;
+}
+.intention-reward-button:hover,
+.intention-reward-button[aria-expanded="true"] {
+  background: hsl(var(--accent) / 0.07);
+}
+.intention-reward-button > span > svg:last-child {
+  transition: transform 0.25s;
+}
+.intention-reward-button[aria-expanded="true"] > span > svg:last-child {
+  transform: rotate(180deg);
+}
+.intention-actions-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 31px;
+  width: 31px;
+  height: 32px;
+  align-self: center;
+  border: 1px solid hsl(var(--primary) / 0.14);
+  border-radius: 9px 9px 4px 9px;
+  background: hsl(var(--primary) / 0.035);
+  color: hsl(var(--primary));
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+.intention-actions-toggle:hover,
+.intention-actions-toggle[aria-expanded="true"] {
+  background: hsl(var(--primary) / 0.11);
+}
+.intention-actions-toggle:hover {
+  transform: translateX(-2px);
+}
+.intention-row[data-completed="true"] .intention-copy h3 {
+  color: hsl(var(--muted-foreground));
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.intention-row[data-completed="true"] .intention-reward-button {
+  color: hsl(var(--primary));
+}
+.intention-row[data-editing="true"] .intention-row__body {
+  opacity: 0.65;
+}
+.intention-row .swipe-row {
+  border-radius: 10px;
+}
+.intention-row .swipe-row[data-open="true"] .intention-row__body {
+  border-radius: 0;
+}
+.intention-row .swipe-row__surface {
+  border-radius: 0;
+}
+.intention-row .swipe-row__action {
+  font-size: 9px;
+  gap: 5px;
+}
+.intention-row .swipe-row__action:first-of-type {
+  background: hsl(var(--primary));
+}
+.intention-row .swipe-row__action:focus-visible {
+  outline-color: hsl(var(--primary-foreground));
+}
+.intention-breakdown-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s,
+    visibility 0s 0.3s;
+}
+.intention-breakdown-reveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.3s,
+    visibility 0s;
+}
+.intention-breakdown-reveal > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.intention-breakdown {
+  display: grid;
+  gap: 9px;
+  padding: 10px 15px 13px 47px;
+  margin: 0 4px;
+  border-left: 2px solid hsl(var(--accent) / 0.35);
+  background: hsl(var(--accent) / 0.025);
+}
+.intention-breakdown-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: hsl(var(--muted-foreground));
+  font-size: 8px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+.intention-breakdown-heading button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+.intention-breakdown > p,
+.intention-retained-note {
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+  line-height: 1.55;
+}
+.intention-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 13px 12px;
+  margin-top: 5px;
+  border-top: 1px solid hsl(var(--primary) / 0.13);
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+}
+.intention-footer > span {
+  line-height: 1.6;
+}
+.intention-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 30px;
+  color: hsl(var(--primary));
+  font-size: 10px;
+  font-weight: 650;
+}
+.intention-footer a:hover svg {
+  transform: translate(2px, -2px);
+}
+.intention-empty {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 28px 16px;
+  min-height: 160px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  text-align: center;
+}
+.intention-empty > svg {
+  color: hsl(var(--primary));
+}
+.intention-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 7px 7px 0;
+  border-top: 1px solid hsl(var(--primary) / 0.18);
+  border-bottom: 1px solid hsl(var(--primary) / 0.18);
+  background: linear-gradient(90deg, hsl(var(--primary) / 0.06), transparent);
+  animation: verse-change 0.3s ease backwards;
+}
+.intention-feedback-mark {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+}
+.intention-feedback > div {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+.intention-feedback strong {
+  font-size: 10px;
+  font-weight: 750;
+  color: hsl(var(--primary));
+}
+.intention-feedback > div > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+}
+.intention-feedback-earned {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: hsl(var(--primary));
+  font-size: 10px;
+  font-weight: 650;
+}
+.intention-feedback > button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 26px;
+  color: hsl(var(--muted-foreground));
+}
+.intention-error {
+  margin: 5px 10px;
+  padding: 8px 11px;
+  border-left: 2px solid hsl(var(--destructive));
+  color: hsl(var(--destructive));
+  font-size: 10px;
+  line-height: 1.5;
+}
+.intention-editing-context {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px 10px;
+  color: hsl(var(--primary));
+  font-size: 9px;
+}
+.intention-editing-context button {
+  margin-left: auto;
+  min-height: 28px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.intention-editor {
+  padding: 14px 17px 17px;
+  margin: 5px 2px 2px;
+  border-top: 2px solid hsl(var(--primary) / 0.3);
+  background: hsl(var(--primary) / 0.035);
+  scroll-margin-top: 112px;
+  animation: verse-change 0.3s ease backwards;
+}
+.intention-editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: hsl(var(--primary));
+  font-size: 12px;
+  font-weight: 750;
+}
+.intention-editor-heading button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+.intention-editor fieldset {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+.intention-editor label {
+  display: grid;
+  gap: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+  font-weight: 550;
+  min-width: 0;
+}
+.intention-editor input,
+.intention-editor textarea,
+.intention-editor select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 9px 10px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 7px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font: inherit;
+  font-size: 12px;
+}
+.intention-editor textarea {
+  resize: vertical;
+  min-height: 61px;
+}
+.intention-editor-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.intention-editor-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+.intention-editor-footer > span {
+  flex: 1;
+  min-width: 130px;
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+  line-height: 1.5;
+}
+.intention-editor-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 35px;
+  padding: 8px 13px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 7px;
+  color: hsl(var(--primary));
+  font-size: 10px;
+  font-weight: 650;
+}
+.intention-editor-footer button[type="submit"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.intention-delete-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-top: 4px;
+  background: hsl(var(--destructive) / 0.04);
+  border-left: 2px solid hsl(var(--destructive) / 0.6);
+  color: hsl(var(--destructive));
+  font-size: 10px;
+}
+.intention-delete-confirm > span {
+  margin-right: auto;
+}
+.intention-delete-confirm button {
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 5px;
+  color: hsl(var(--primary));
+  font-size: 9px;
+  font-weight: 650;
+}
+.intention-delete-confirm button:last-child {
+  background: hsl(var(--destructive));
+  color: #fff;
+  border-color: transparent;
+}
+.intention-workspace .animated-task-list {
+  max-height: 420px;
+  padding: 3px 5px 8px;
+}
+.intention-workspace .animated-task-list[data-expanded="true"] {
+  max-height: none;
+  overflow: visible;
+}
+.intention-workspace .animated-task-list__track {
+  gap: 5px;
+}
+.intention-workspace .animated-task-list__item {
+  border-radius: 10px;
+}
+@media (max-width: 1180px) {
+  .intention-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .intention-search {
+    height: 32px;
+  }
+}
+@media (max-width: 620px) {
+  .intention-heading {
+    gap: 12px;
+    padding: 0 2px 15px;
+  }
+  .intention-tally {
+    width: 50px;
+    height: 56px;
+    flex-basis: 50px;
+    margin-left: 0;
+    border-radius: 19px 21px 19px 5px;
+  }
+  .intention-tally strong {
+    font-size: 28px;
+  }
+  .intention-heading h2 {
+    font-size: 27px;
+  }
+  .intention-heading-copy > p {
+    font-size: 8px;
+  }
+  .intention-add {
+    padding: 0;
+    min-height: 34px;
+    width: 34px;
+    border: 0;
+    background: none;
+    font-size: 0;
+    gap: 0;
+  }
+  .intention-add > span {
+    width: 32px;
+    height: 32px;
+  }
+  .intention-workspace {
+    padding: 12px 4px 0;
+    border-radius: 7px 22px 7px 7px;
+  }
+  .intention-toolbar {
+    padding: 0 9px 9px;
+  }
+  .intention-row__body {
+    gap: 6px;
+    padding: 10px 8px;
+    min-height: 75px;
+  }
+  .intention-row .spring-check {
+    width: 29px;
+    flex-basis: 29px;
+    margin-left: -3px;
+  }
+  .intention-copy h3 {
+    font-size: 12px;
+  }
+  .intention-copy > p {
+    font-size: 9px;
+    line-height: 1.55;
+  }
+  .intention-kind {
+    font-size: 6px;
+    letter-spacing: 0.3px;
+  }
+  .intention-title-line {
+    gap: 2px 6px;
+  }
+  .intention-reward-button {
+    max-width: 77px;
+    padding: 3px;
+  }
+  .intention-reward-button > small {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+    font-size: 6.5px;
+  }
+  .intention-reward-button > span {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .intention-actions-toggle {
+    width: 27px;
+    height: 29px;
+    flex-basis: 27px;
+  }
+  .intention-breakdown {
+    padding-left: 13px;
+    padding-right: 10px;
+  }
+  .intention-feedback {
+    gap: 7px;
+    margin-left: 4px;
+    margin-right: 4px;
+    padding: 9px 7px;
+  }
+  .intention-feedback-earned {
+    max-width: 90px;
+    font-size: 9px;
+    gap: 3px;
+  }
+  .intention-editor {
+    padding: 12px;
+  }
+  .intention-footer {
+    padding: 9px 9px 10px;
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intentions-board *,
+  .intentions-board *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.intention-toolbar {
+  display: block;
+  padding: 0 7px 13px;
+}
+.intention-toolbar .rubber-segment {
+  width: 100%;
+}
+.intention-source-preview {
+  align-self: center;
+  flex: 0 1 32%;
+  min-width: 0;
+  padding: 0 8px;
+}
+.intention-source-preview > span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: hsl(var(--muted-foreground));
+  opacity: 0.75;
+}
+.intention-source-preview > div {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.intention-source-preview > div > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: hsl(var(--foreground) / 0.8);
+}
+.intention-source-preview small {
+  display: block;
+  color: hsl(var(--muted-foreground));
+  font-size: 8px;
+  margin-top: 2px;
+}
+.intention-source-preview .intention-no-bonus {
+  display: block;
+}
+.intention-breakdown-receipts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+.intention-breakdown-receipts[data-single="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.intention-breakdown {
+  padding: 11px 17px 14px;
+  border-left: 0;
+  border-bottom: 1px solid hsl(var(--primary) / 0.13);
+  background: hsl(var(--primary) / 0.025);
+  margin: 0 6px;
+}
+.intention-breakdown-heading {
+  text-transform: none;
+  font-size: 10px;
+  letter-spacing: 0;
+  font-weight: 650;
+}
+.intention-row .swipe-row__rail {
+  background: hsl(var(--primary) / 0.07);
+  align-items: center;
+  padding: 6px 0;
+}
+.intention-row .swipe-row__commit-wash {
+  background: transparent;
+}
+.intention-row .swipe-row__action {
+  height: calc(100% - 2px);
+  background: transparent !important;
+  color: hsl(var(--primary));
+  border: 0;
+  border-left: 1px solid hsl(var(--primary) / 0.12);
+  gap: 4px;
+  font-size: 8px;
+}
+.intention-row .swipe-row__action > svg {
+  padding: 6px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.08);
+}
+.intention-row .swipe-row__action[data-action="delete"] {
+  color: hsl(var(--destructive));
+}
+.intention-row .swipe-row__action[data-action="delete"] > svg {
+  background: hsl(var(--destructive) / 0.07);
+}
+.intention-row[data-pending="true"] .spring-check__box {
+  animation: intention-working 1s ease infinite alternate;
+}
+@keyframes intention-working {
+  to {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+}
+@media (max-width: 1180px) {
+  .intention-source-preview {
+    flex-basis: 27%;
+  }
+  .intention-source-preview > div > span:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .intention-source-preview {
+    display: none;
+  }
+  .intention-breakdown-receipts {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+}
+@media (max-width: 390px) {
+  .intention-toolbar .rubber-segment b {
+    display: none;
+  }
+  .intention-toolbar .rubber-segment svg {
+    width: 12px;
+    height: 12px;
+  }
+}

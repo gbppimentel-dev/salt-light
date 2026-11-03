@@ -1,0 +1,394 @@
+.community-opening {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 12px 0 28px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.16);
+}
+.community-opening h2 {
+  font: 450 36px/1.15 var(--font-editorial);
+  letter-spacing: -0.8px;
+}
+.community-opening h2 em {
+  color: hsl(var(--primary));
+  font-weight: 400;
+}
+.community-opening > div:last-child > p:last-child {
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+.community-orbits {
+  position: relative;
+  width: 170px;
+  height: 150px;
+  flex: 0 0 170px;
+}
+.community-orbits i {
+  position: absolute;
+  top: 20px;
+  left: 4px;
+  width: 100px;
+  height: 100px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.035);
+}
+.community-orbits i:nth-child(2) {
+  left: 60px;
+  top: 20px;
+  border-color: hsl(var(--accent) / 0.45);
+  background: hsl(var(--accent) / 0.035);
+}
+.community-orbits i:nth-child(3) {
+  top: 68px;
+  left: 36px;
+  width: 60px;
+  height: 60px;
+  border-style: dashed;
+}
+.community-orbits > span {
+  position: absolute;
+  left: 79px;
+  top: 61px;
+  color: hsl(var(--accent));
+  font-size: 29px;
+  animation: community-glow 4s infinite alternate ease-in-out;
+}
+.community-workspace {
+  display: grid;
+  gap: 25px;
+}
+.connection-desk {
+  position: relative;
+  padding: 25px 27px;
+  background:
+    linear-gradient(125deg, hsl(var(--primary) / 0.05), transparent), hsl(var(--card) / 0.65);
+  border: 1px solid hsl(var(--primary) / 0.17);
+  border-top: 2px solid hsl(var(--primary) / 0.4);
+  border-radius: 5px 30px 5px 5px;
+}
+.connection-id {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.connection-id .atelier-eyebrow {
+  font-size: 7px;
+  margin-bottom: 8px;
+}
+.connection-id h2 {
+  font: 450 28px var(--font-editorial);
+}
+.connection-id > div:first-child > p:last-child {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 7px;
+}
+.connection-id > div:last-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.connection-id > div:last-child > span {
+  flex-basis: 100%;
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+}
+.connection-id code {
+  color: hsl(var(--primary));
+  font-size: 14px;
+  letter-spacing: 1.2px;
+}
+.connection-id > div:last-child > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 27px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 5px;
+  color: hsl(var(--primary));
+}
+.connection-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 7px 6px 15px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 9px;
+  color: hsl(var(--primary));
+}
+.atelier-page .connection-search > input {
+  flex: 1;
+  border: 0;
+  background: none;
+  padding-left: 0;
+  letter-spacing: 1px;
+}
+.connection-search .atelier-button {
+  min-height: 35px;
+}
+.connection-desk .atelier-note {
+  margin-top: 15px;
+}
+.connection-desk .traveller-card {
+  margin-top: 18px;
+}
+.connections-collection > .folio-tabs {
+  padding: 0 0 16px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.18);
+  margin-bottom: 19px;
+}
+.traveller-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.traveller-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 19px 0 20px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.2);
+  min-width: 0;
+}
+.traveller-portrait {
+  position: relative;
+  width: 67px;
+  height: 75px;
+  flex: 0 0 67px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, hsl(var(--accent) / 0.1), hsl(var(--primary) / 0.04));
+  border-radius: 50% 50% 15px 15px;
+}
+.traveller-portrait > span {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: hsl(var(--card));
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--accent) / 0.4);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 750;
+}
+.traveller-identity {
+  flex: 1;
+  min-width: 0;
+}
+.traveller-identity > span {
+  font-size: 7px;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.7;
+}
+.traveller-identity > h3 {
+  font: 450 28px var(--font-editorial);
+  letter-spacing: -0.5px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.traveller-identity > p {
+  color: hsl(var(--primary));
+  font-size: 10px;
+  margin-top: 5px;
+  line-height: 1.7;
+}
+.traveller-gear {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+.traveller-gear > small {
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+  margin-left: 4px;
+}
+.traveller-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.traveller-actions .atelier-button {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 9px;
+}
+.connection-decline {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 50%;
+  color: hsl(var(--muted-foreground));
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.connection-decline:hover {
+  color: hsl(var(--destructive));
+  background: hsl(var(--destructive) / 0.05);
+}
+.connection-remove {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 0;
+}
+.connection-remove > p {
+  flex: 1;
+  min-width: 150px;
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.6;
+}
+.connection-remove .atelier-button {
+  font-size: 9px;
+  min-height: 32px;
+}
+.connections-compact-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+  padding-bottom: 8px;
+}
+.connections-compact-heading > a {
+  color: hsl(var(--primary));
+}
+.community-workspace--compact {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+.community-workspace--compact .connection-id {
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.community-workspace--compact .connection-id > div:last-child > span {
+  flex-basis: auto;
+}
+.community-workspace--compact .traveller-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.community-workspace--compact .traveller-identity > h3 {
+  font-size: 24px;
+}
+@keyframes community-glow {
+  to {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+@media (max-width: 760px) {
+  .community-opening {
+    gap: 20px;
+  }
+  .community-orbits {
+    width: 95px;
+    flex-basis: 95px;
+    height: 120px;
+  }
+  .community-orbits i {
+    width: 70px;
+    height: 70px;
+    top: 15px;
+    left: 0;
+  }
+  .community-orbits i:nth-child(2) {
+    left: 30px;
+    top: 15px;
+  }
+  .community-orbits i:nth-child(3) {
+    width: 40px;
+    height: 40px;
+    left: 27px;
+    top: 55px;
+  }
+  .community-orbits > span {
+    left: 40px;
+    top: 40px;
+    font-size: 23px;
+  }
+  .community-opening h2 {
+    font-size: 29px;
+  }
+  .community-opening .atelier-eyebrow {
+    font-size: 7px;
+    letter-spacing: 1.3px;
+  }
+  .community-opening > div:last-child > p:last-child {
+    font-size: 10px;
+  }
+  .connection-desk {
+    padding: 21px 17px;
+  }
+  .connection-id {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .connection-id > div:last-child > span {
+    flex-basis: auto;
+  }
+  .connection-id code {
+    font-size: 12px;
+  }
+  .connection-search {
+    padding-left: 10px;
+    gap: 6px;
+  }
+  .connection-search .atelier-button {
+    padding: 8px 9px;
+    font-size: 9px;
+    gap: 5px;
+  }
+  .connection-search .atelier-button > svg {
+    display: none;
+  }
+  .traveller-grid,
+  .community-workspace--compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .traveller-card {
+    gap: 13px;
+  }
+  .traveller-portrait {
+    width: 57px;
+    height: 64px;
+    flex-basis: 57px;
+  }
+  .traveller-portrait .rpg-icon {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .traveller-identity h3 {
+    font-size: 25px;
+  }
+  .traveller-actions {
+    max-width: 85px;
+  }
+  .traveller-actions .atelier-button {
+    font-size: 8px;
+    gap: 4px;
+    padding: 6px 8px;
+  }
+}

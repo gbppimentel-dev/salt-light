@@ -1,0 +1,521 @@
+.atelier-page {
+  --folio: hsl(var(--card) / 0.8);
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+}
+.calendar-period {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.calendar-period select {
+  border: 0;
+  padding: 5px 2px;
+  min-height: 28px;
+  max-width: 112px;
+  background: transparent;
+  color: inherit;
+  font: 600 12px var(--font-display);
+  cursor: pointer;
+}
+.calendar-period select:last-child {
+  color: hsl(var(--accent));
+  max-width: 65px;
+}
+.chapter-intro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 170px;
+  padding: 18px 0 26px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.17);
+}
+.chapter-intro > div:first-child {
+  max-width: 650px;
+  z-index: 1;
+}
+.atelier-eyebrow {
+  color: hsl(var(--primary));
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.chapter-intro h1 {
+  font: 500 clamp(37px, 4.1vw, 57px)/1.05 var(--font-editorial);
+  letter-spacing: -1.8px;
+}
+.chapter-intro h1 > span {
+  color: hsl(var(--accent));
+}
+.chapter-description {
+  font-size: 12px;
+  line-height: 1.75;
+  color: hsl(var(--muted-foreground));
+  margin-top: 12px;
+  max-width: 470px;
+}
+.chapter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+.chapter-emblem {
+  position: absolute;
+  right: 20px;
+  top: -12px;
+  width: 170px;
+  height: 170px;
+  color: hsl(var(--primary) / 0.09);
+  pointer-events: none;
+  z-index: -1;
+  transform: rotate(-12deg);
+}
+.chapter-emblem > svg {
+  width: 100%;
+  height: 100%;
+}
+.chapter-emblem > span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font: 800 37px var(--font-display);
+  color: hsl(var(--accent) / 0.3);
+}
+.atelier-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-height: 39px;
+  padding: 9px 15px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 10px 15px 10px 5px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 11px;
+  font-weight: 650;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s;
+}
+.atelier-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px -9px hsl(var(--primary) / 0.5);
+}
+.atelier-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.atelier-button.quiet {
+  color: hsl(var(--primary));
+  background: hsl(var(--card) / 0.55);
+}
+.atelier-button.danger {
+  color: hsl(var(--destructive));
+  background: hsl(var(--destructive) / 0.05);
+  border-color: hsl(var(--destructive) / 0.3);
+}
+.atelier-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.atelier-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border-left: 2px solid hsl(var(--primary));
+  background: linear-gradient(90deg, hsl(var(--primary) / 0.07), transparent);
+  font-size: 11px;
+  line-height: 1.65;
+  color: hsl(var(--primary));
+  animation: atelier-arrive 0.35s ease both;
+}
+.atelier-note > .atelier-note-content {
+  flex: 1;
+}
+.atelier-note > button {
+  padding: 5px;
+}
+.atelier-note[data-error="true"] {
+  border-color: hsl(var(--destructive));
+  color: hsl(var(--destructive));
+  background: hsl(var(--destructive) / 0.04);
+}
+.folio {
+  position: relative;
+  min-width: 0;
+  border: 1px solid hsl(var(--primary) / 0.16);
+  border-radius: 7px 27px 7px 7px;
+  background:
+    linear-gradient(125deg, hsl(var(--primary) / 0.035), transparent 60%),
+    var(--folio, hsl(var(--card) / 0.8));
+  padding: 23px;
+}
+.folio-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.folio-heading h2 {
+  font: 450 28px/1.15 var(--font-editorial);
+  letter-spacing: -0.6px;
+}
+.folio-heading > span,
+.folio-heading > small {
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  margin-left: auto;
+}
+.folio-heading > svg {
+  color: hsl(var(--primary));
+}
+.folio-rule {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, hsl(var(--accent) / 0.45), transparent);
+}
+.folio-input,
+.atelier-page :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  min-width: 0;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 7px;
+  padding: 10px 12px;
+  background: hsl(var(--background) / 0.6);
+  color: hsl(var(--foreground));
+  font-family: inherit;
+  font-size: 12px;
+  min-height: 39px;
+}
+.atelier-page textarea {
+  line-height: 1.8;
+  resize: vertical;
+}
+.atelier-page label {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.folio-field {
+  display: grid;
+  gap: 7px;
+}
+.folio-field input,
+.folio-field textarea,
+.folio-field select {
+  width: 100%;
+}
+.folio-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.folio-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.folio-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.2);
+  color: hsl(var(--muted-foreground));
+}
+.atelier-page .folio-search input {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding-left: 0;
+  width: 100%;
+}
+.folio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.folio-tabs > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+.folio-tabs > button:hover {
+  background: hsl(var(--primary) / 0.05);
+  transform: translateY(-1px);
+}
+.folio-tabs > button[aria-pressed="true"],
+.folio-tabs > button[aria-selected="true"] {
+  background: hsl(var(--primary) / 0.1);
+  border-color: hsl(var(--primary) / 0.16);
+  color: hsl(var(--primary));
+  font-weight: 650;
+}
+.folio-tabs b {
+  font-size: 9px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+.empty-chapter {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 43px 20px;
+}
+.empty-chapter > div {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 40px 40px 15px 15px;
+}
+.empty-chapter i {
+  position: absolute;
+  right: -7px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  background: hsl(var(--accent));
+  border-radius: 50%;
+}
+.empty-chapter h3 {
+  font: 450 27px var(--font-editorial);
+}
+.empty-chapter > p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: hsl(var(--muted-foreground));
+  max-width: 300px;
+}
+.date-picker {
+  position: relative;
+  min-width: 0;
+}
+.date-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 39px;
+  padding: 9px 12px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 7px;
+  background: hsl(var(--background) / 0.6);
+  color: hsl(var(--foreground));
+  font-size: 12px;
+}
+.date-picker-panel {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 65;
+  width: min(290px, calc(100vw - 62px));
+  padding: 14px;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--primary) / 0.3);
+  border-radius: 10px 20px 10px 10px;
+  box-shadow: 0 18px 55px -15px #10281d66;
+  animation: atelier-arrive 0.2s ease both;
+}
+.custom-calendar {
+  min-width: 0;
+}
+.calendar-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+.calendar-month > strong {
+  font: 500 21px var(--font-editorial);
+}
+.calendar-month em {
+  font-style: normal;
+  color: hsl(var(--muted-foreground));
+  font-size: 16px;
+}
+.calendar-month > button {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 30px;
+  border: 1px solid hsl(var(--primary) / 0.16);
+  border-radius: 7px;
+  color: hsl(var(--primary));
+}
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.calendar-weekdays > span {
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+  padding: 5px 0;
+}
+.calendar-days > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  aspect-ratio: 1;
+  border-radius: 9px 9px 3px 9px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.calendar-days > button i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 7px;
+  line-height: 1;
+}
+.calendar-days > button[data-marked="true"] i {
+  background: hsl(var(--accent));
+}
+.calendar-days > button[data-marked="true"] {
+  background: hsl(var(--primary) / 0.07);
+}
+.calendar-days > button[data-outside="true"] {
+  opacity: 0.32;
+}
+.calendar-days > button[data-today="true"] {
+  border-color: hsl(var(--accent) / 0.7);
+}
+.calendar-days > button[data-selected="true"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  opacity: 1;
+}
+.calendar-days > button:hover:not(:disabled) {
+  background: hsl(var(--primary) / 0.15);
+  transform: translateY(-2px);
+}
+.calendar-days > button:disabled {
+  opacity: 0.2;
+}
+.calendar-shortcuts {
+  display: flex;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid hsl(var(--primary) / 0.12);
+  margin-top: 9px;
+}
+.calendar-shortcuts > button,
+.calendar-clear {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--primary));
+  font-size: 10px;
+  min-height: 25px;
+}
+.calendar-shortcuts > button:disabled {
+  opacity: 0.3;
+}
+.calendar-clear {
+  margin-top: 6px;
+}
+.resource-pair {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.resource-pair > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--accent));
+  font-size: 12px;
+}
+.resource-pair > span:last-child {
+  color: hsl(var(--primary));
+}
+.resource-pair strong {
+  font: 750 18px var(--font-display);
+}
+@keyframes atelier-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 620px) {
+  .atelier-page {
+    gap: 20px;
+  }
+  .chapter-intro {
+    min-height: 150px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 8px 0 22px;
+  }
+  .chapter-intro h1 {
+    font-size: 37px;
+  }
+  .chapter-description {
+    font-size: 11px;
+    max-width: 280px;
+  }
+  .chapter-actions {
+    margin-left: 0;
+  }
+  .chapter-emblem {
+    width: 120px;
+    height: 120px;
+    top: 0;
+  }
+  .folio {
+    padding: 17px;
+  }
+  .folio-heading h2 {
+    font-size: 25px;
+  }
+  .folio-fields {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-page *,
+  .atelier-page *::before,
+  .atelier-note,
+  .date-picker-panel {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

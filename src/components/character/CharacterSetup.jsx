@@ -1,97 +1,99 @@
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, BookOpen, Sparkles, Zap } from "lucide-react";
+import { useRef, useState } from "react";
+import RpgIcon from "./RpgIcon";
+import { ActionButton, StatusNote } from "@/components/ui/Atelier";
 
 export default function CharacterSetup({ onSetup }) {
-  const [name, setName] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const trimmedName = name.trim();
-    if (!trimmedName || isSubmitting) return;
-
-    setError("");
-    setIsSubmitting(true);
-
-    try {
-      await Promise.resolve(onSetup(trimmedName));
-    } catch (err) {
-      console.error("Character creation failed:", err);
-      setError("Could not create your character. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleClick = async () => {
-    const trimmedName = name.trim();
-    if (!trimmedName || isSubmitting) return;
-
-    setError("");
-    setIsSubmitting(true);
-
-    try {
-      await Promise.resolve(onSetup(trimmedName));
-    } catch (err) {
-      console.error("Character creation failed:", err);
-      setError("Could not create your character. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
+  const [name, setName] = useState(""),
+    [pending, setPending] = useState(false),
+    [error, setError] = useState("");
+  const input = useRef(null),
+    lock = useRef(false),
+    reduce = useReducedMotion();
   return (
-    <div className="min-h-[60vh] flex items-center justify-center">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="max-w-sm w-full text-center space-y-6"
+    <div className="adventure-setup">
+      <motion.section
+        className="adventure-setup-card"
+        initial={reduce ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
       >
-        <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 mx-auto flex items-center justify-center">
-          <span className="text-5xl">🧙</span>
+        <div className="setup-portrait">
+          <i />
+          <RpgIcon src="/rpg/v2/jobs/seeker.png" size={110} eager />
+          <span>Level 1</span>
         </div>
-
-        <div>
-          <h1 className="font-display text-2xl font-bold">Create Your Character</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            Begin your quest to achieve your goals
-          </p>
+        <p className="atelier-eyebrow">A New Adventure</p>
+        <h1>
+          Every Hero Starts
+          <br />
+          <em>Somewhere.</em>
+        </h1>
+        <p>Start as a Seeker. Turn small intentions into quests, and grow into your own calling.</p>
+        <div className="setup-starting-kit" aria-label="Your starting kit">
+          <span>
+            <RpgIcon src="/rpg/v2/equipment/wooden_sword.png" size={29} />
+            Wooden Sword
+          </span>
+          <span>
+            <BookOpen size={15} />
+            <b>1</b> Skill Point
+          </span>
+          <span>
+            <Zap size={15} />
+            <b>0</b> XP
+          </span>
         </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            placeholder="Enter character name..."
-            value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              if (error) setError("");
-            }}
-            className="text-center font-display text-lg"
-            autoFocus
-          />
-
-          {error && (
-            <p className="text-sm text-destructive font-medium">
-              {error}
-            </p>
-          )}
-
-          <Button
-            type="submit"
-            className="w-full font-display"
-            disabled={!name.trim() || isSubmitting}
-            onClick={handleClick}
-          >
-            <Sparkles className="w-4 h-4 mr-2" />
-            {isSubmitting ? "Starting..." : "Start Your Quest"}
-          </Button>
+        <form
+          noValidate
+          onSubmit={async (event) => {
+            event.preventDefault();
+            if (lock.current) return;
+            if (!name.trim()) {
+              setError("Choose a name to begin.");
+              input.current?.focus();
+              return;
+            }
+            lock.current = true;
+            setPending(true);
+            setError("");
+            try {
+              await onSetup(name.trim());
+            } catch (failure) {
+              setError(failure.message || "Your character couldn’t be created. Please try again.");
+            } finally {
+              lock.current = false;
+              setPending(false);
+            }
+          }}
+        >
+          <label className="folio-field">
+            What Should We Call You?
+            <input
+              ref={input}
+              aria-label="Character name"
+              value={name}
+              maxLength={40}
+              autoComplete="nickname"
+              placeholder="Your character’s name"
+              disabled={pending}
+              onChange={(event) => {
+                setName(event.target.value);
+                setError("");
+              }}
+            />
+          </label>
+          <StatusNote error>{error}</StatusNote>
+          <ActionButton type="submit" pending={pending} icon={ArrowRight}>
+            Begin My Journey
+          </ActionButton>
         </form>
-      </motion.div>
+        <span className="setup-small-print">
+          <Sparkles size={12} />
+          You can make it more you as you go.
+        </span>
+      </motion.section>
     </div>
   );
 }

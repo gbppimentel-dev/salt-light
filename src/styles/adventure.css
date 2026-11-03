@@ -1,0 +1,2963 @@
+.app-shell {
+  --play-gold: #a7752b;
+  --play-mint: #4e805c;
+  --play-sky: #397f8a;
+  --play-rose: #ad665a;
+  --play-violet: #816797;
+  --play-panel: hsl(var(--card));
+  --play-edge: hsl(var(--primary)/0.18);
+}
+.dark .app-shell {
+  --play-gold: #dfbd7e;
+  --play-mint: #b1d5aa;
+  --play-sky: #8dc5cc;
+  --play-rose: #dfa194;
+  --play-violet: #bca8d4;
+}
+.app-shell .workspace-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(hsl(var(--primary) / 0.075) 0.65px, transparent 0.65px);
+  background-size: 27px 27px;
+  mask-image: linear-gradient(180deg, #0008, transparent 70%);
+}
+.app-shell .atelier-page {
+  gap: 20px;
+}
+.app-shell .chapter-intro {
+  position: relative;
+  min-height: 106px;
+  padding: 5px 0 19px;
+  gap: 18px;
+  border-bottom: 0;
+  align-items: center;
+}
+.app-shell .chapter-copy {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  order: 1;
+}
+.app-shell .chapter-intro .atelier-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--play-gold);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+.app-shell .chapter-intro .atelier-eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+.app-shell .chapter-intro h1 {
+  font: 650 clamp(32px, 3.6vw, 46px)/1.06 var(--font-editorial);
+  letter-spacing: -1.5px;
+}
+.app-shell .chapter-intro h1 > span {
+  display: none;
+}
+.app-shell .chapter-description {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 8px;
+  max-width: 550px;
+}
+.app-shell .chapter-actions {
+  order: 3;
+  margin-left: auto;
+  gap: 8px;
+}
+.app-shell .chapter-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  order: 0;
+  flex: 0 0 80px;
+  width: 80px;
+  height: 80px;
+  border: 1px solid color-mix(in srgb, var(--play-gold) 35%, transparent);
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      ellipse at 35% 0,
+      color-mix(in srgb, var(--play-gold) 18%, transparent),
+      transparent 80%
+    ),
+    hsl(var(--card));
+  box-shadow:
+    0 5px 0 hsl(var(--primary) / 0.055),
+    inset 0 1px hsl(var(--primary) / 0.06);
+  animation: adventure-badge-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.chapter-badge > b {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 26px;
+  padding: 3px 7px;
+  border: 3px solid hsl(var(--background));
+  border-radius: 9px;
+  background: var(--play-gold);
+  color: hsl(var(--background));
+  font: 800 12px var(--font-display);
+}
+.chapter-badge > .rpg-icon {
+  filter: drop-shadow(0 4px 3px #12332320);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chapter-intro:hover .chapter-badge > .rpg-icon {
+  transform: translateY(-3px) scale(1.05);
+}
+.app-shell .atelier-button {
+  min-height: 39px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font: 700 11px var(--font-display);
+  border: 1px solid hsl(var(--primary) / 0.2);
+  box-shadow: 0 3px 0 hsl(var(--primary) / 0.18);
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s,
+    background 0.22s;
+}
+.app-shell .atelier-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 hsl(var(--primary) / 0.18);
+}
+.app-shell .atelier-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 hsl(var(--primary) / 0.18);
+}
+.app-shell .atelier-button.quiet {
+  background: hsl(var(--primary) / 0.055);
+}
+.app-shell .atelier-button.danger {
+  box-shadow: 0 3px 0 hsl(var(--destructive) / 0.13);
+}
+.app-shell .atelier-note {
+  border: 1px solid hsl(var(--primary) / 0.16);
+  border-radius: 13px;
+  background: hsl(var(--primary) / 0.06);
+  padding: 11px 14px;
+  font-size: 11px;
+  animation: adventure-enter 0.3s both;
+}
+.app-shell .atelier-note[data-error="true"] {
+  border-color: color-mix(in srgb, var(--play-rose) 45%, transparent);
+  background: color-mix(in srgb, var(--play-rose) 7%, transparent);
+}
+.app-shell .folio {
+  border-radius: 20px;
+  padding: 21px;
+  background: hsl(var(--card));
+  border-color: var(--play-edge);
+}
+.app-shell .folio-heading h2 {
+  font: 650 24px var(--font-editorial);
+}
+.app-shell .folio-field {
+  font-size: 11px;
+  font-weight: 550;
+  gap: 7px;
+}
+.app-shell .folio-field input,
+.app-shell .folio-field textarea {
+  border-radius: 11px;
+  font-size: 12px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.app-shell :is(input, textarea):focus-visible {
+  outline: 2px solid hsl(var(--primary) / 0.55);
+  outline-offset: 2px;
+}
+.app-shell .folio-tabs {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.app-shell .folio-tabs > button {
+  border-radius: 11px;
+  padding: 9px 11px;
+  font-size: 11px;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s;
+  gap: 6px;
+}
+.app-shell .folio-tabs > button:hover {
+  transform: translateY(-2px);
+  background: hsl(var(--primary) / 0.06);
+}
+.app-shell .folio-tabs > button[aria-pressed="true"] {
+  background: hsl(var(--primary) / 0.15);
+  border-color: hsl(var(--primary) / 0.4);
+  box-shadow: 0 2px 0 hsl(var(--primary) / 0.15);
+  color: hsl(var(--primary));
+  font-weight: 750;
+}
+.app-shell .folio-tabs b {
+  background: hsl(var(--primary) / 0.1);
+  border-radius: 6px;
+  font-size: 9px;
+  padding: 2px 5px;
+  min-width: 18px;
+}
+.app-shell .folio-search {
+  padding: 0 10px;
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 11px;
+  background: hsl(var(--background) / 0.5);
+  min-height: 37px;
+}
+.app-shell .folio-search input {
+  min-height: 35px;
+  font-size: 11px;
+  padding-block: 6px;
+}
+.quest-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+.quest-stat {
+  --stat-tone: var(--play-gold);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-width: 0;
+  min-height: 118px;
+  padding: 19px 19px 17px;
+  border-radius: 19px;
+  border: 1px solid color-mix(in srgb, var(--stat-tone) 30%, transparent);
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--stat-tone) 9%, transparent), transparent 85%),
+    hsl(var(--card));
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--stat-tone) 8%, transparent);
+  animation: adventure-enter 0.55s calc(var(--stat-order) * 0.07s) both;
+  transition: transform 0.25s;
+}
+.quest-stat[data-tone="mint"] {
+  --stat-tone: var(--play-mint);
+}
+.quest-stat[data-tone="sky"] {
+  --stat-tone: var(--play-sky);
+}
+.quest-stat:hover {
+  transform: translateY(-3px);
+}
+.quest-stat-copy {
+  min-width: 0;
+}
+.quest-stat-copy > span {
+  display: block;
+  font-size: 10px;
+  font-weight: 650;
+  color: hsl(var(--muted-foreground));
+}
+.quest-stat-copy > strong {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font: 800 33px/1.05 var(--font-display);
+  letter-spacing: -1.5px;
+  margin-top: 8px;
+  color: var(--stat-tone);
+}
+.quest-stat-copy strong small {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.quest-stat-copy p {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 9px;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+  margin-top: 7px;
+}
+.quest-stat-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+}
+.quest-stat-art > i {
+  position: absolute;
+  inset: 6px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--stat-tone) 12%, transparent);
+  transform: rotate(-8deg);
+}
+.quest-stat-art > .rpg-icon {
+  position: relative;
+  filter: drop-shadow(0 4px 4px #102e2420);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.quest-stat:hover .quest-stat-art > .rpg-icon {
+  transform: translateY(-5px) scale(1.08);
+}
+/* Quests have a recognizable type, reward, and action at a glance. */
+.planner-page .planner-layout {
+  grid-template-columns: minmax(0, 1fr) 252px;
+  gap: 20px;
+}
+.planner-page .planner-desk {
+  border: 1px solid var(--play-edge);
+  border-radius: 23px;
+  background: hsl(var(--card) / 0.65);
+  padding: 17px;
+}
+.planner-page .planner-controls {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--play-edge);
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.planner-page .planner-tools {
+  padding: 12px 0;
+  gap: 9px;
+}
+.planner-tools > .choice-select-trigger {
+  max-width: 125px;
+  min-height: 35px;
+  font-size: 10px;
+  padding: 7px 10px;
+}
+.planner-page .quick-preset-studio {
+  position: sticky;
+  top: calc(var(--workspace-header-height, 94px) + 16px);
+  align-self: start;
+  border: 1px solid color-mix(in srgb, var(--play-mint) 28%, transparent);
+  border-radius: 22px;
+  padding: 19px;
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--play-mint) 9%, transparent), transparent),
+    hsl(var(--card));
+  box-shadow: 0 5px 0 hsl(var(--primary) / 0.045);
+}
+.planner-page .quick-preset-studio .atelier-eyebrow {
+  color: var(--play-mint);
+  letter-spacing: 1.2px;
+  font-size: 8px;
+}
+.planner-page .quick-preset-studio h2 {
+  font: 650 25px var(--font-editorial);
+}
+.planner-page .preset-item {
+  border: 1px solid hsl(var(--primary) / 0.12);
+  border-radius: 13px;
+  padding: 10px 10px 25px;
+  background: hsl(var(--background) / 0.45);
+  margin-bottom: 10px;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.planner-page .preset-item:hover {
+  transform: translateX(3px);
+  background: hsl(var(--primary) / 0.05);
+}
+.planner-page .preset-add {
+  padding: 0;
+  gap: 9px;
+}
+.planner-page .preset-add > span {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 38px;
+  border-radius: 10px;
+  background: hsl(var(--primary) / 0.13);
+}
+.planner-page .preset-add strong {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.planner-page .preset-add small {
+  font-size: 8px;
+  line-height: 1.4;
+}
+.planner-page .preset-tools {
+  padding-top: 4px;
+}
+.planner-page .preset-intro {
+  font-size: 10px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+.planner-page .preset-footnote {
+  font-size: 8px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.app-shell .goal-composer {
+  border: 1px solid hsl(var(--primary) / 0.25);
+  border-radius: 18px;
+  background: linear-gradient(130deg, hsl(var(--primary) / 0.06), transparent), hsl(var(--card));
+  padding: 20px;
+  box-shadow: 0 5px 0 hsl(var(--primary) / 0.06);
+}
+.app-shell .composer-scopes > button {
+  border-radius: 12px;
+  padding: 12px;
+  border-width: 1.5px;
+}
+.composer-scopes > button:nth-child(2) {
+  --scope-ink: var(--play-sky);
+}
+.composer-scopes > button:nth-child(3) {
+  --scope-ink: var(--play-violet);
+}
+.composer-scopes > button:nth-child(4) {
+  --scope-ink: var(--play-rose);
+}
+.app-shell .composer-scopes > button[aria-pressed="true"] {
+  background: hsl(var(--primary) / 0.1);
+  border-color: hsl(var(--primary) / 0.55);
+  box-shadow: 0 3px 0 hsl(var(--primary) / 0.14);
+}
+.app-shell .custom-calendar {
+  padding: 12px;
+  border: 1px solid hsl(var(--primary) / 0.14);
+  border-radius: 17px;
+  background: hsl(var(--card) / 0.8);
+}
+.app-shell .calendar-period .choice-select-trigger {
+  border: 0;
+  background: transparent;
+  min-height: 29px;
+  padding: 4px;
+  box-shadow: none;
+  gap: 3px;
+  font-size: 11px;
+  max-width: 112px;
+}
+.app-shell .calendar-period .choice-select-trigger:last-child {
+  max-width: 65px;
+  color: var(--play-gold);
+}
+.app-shell .calendar-days button {
+  border-radius: 10px;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.app-shell .calendar-days button[data-selected="true"] {
+  box-shadow: 0 3px 0 hsl(var(--primary) / 0.2);
+}
+.app-shell .calendar-days button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+/* The lighthouse beam is anchored to the lantern, at 32% of the actual mark. */
+.app-sidebar .brand {
+  position: relative;
+  isolation: isolate;
+}
+.app-sidebar .brand-mark {
+  position: relative;
+  overflow: visible;
+}
+.app-sidebar .salt-light-mark {
+  position: relative;
+  z-index: 1;
+}
+.app-sidebar .brand-lighthouse-rays {
+  position: absolute;
+  left: 50.5%;
+  top: 32%;
+  z-index: -1;
+  width: 550px;
+  height: 138px;
+  transform: translateY(-50%);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  background: linear-gradient(90deg, #e9d29626, #e9d29616 60%, transparent);
+  pointer-events: none;
+}
+.app-sidebar .brand-lighthouse-rays::before,
+.app-sidebar .brand-lighthouse-rays::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #e8cf9159, transparent);
+  transform-origin: left;
+  transform: rotate(-7deg);
+}
+.app-sidebar .brand-lighthouse-rays::after {
+  transform: rotate(7deg);
+}
+/* Bonus groups occupy the same track in every task, including collected tasks. */
+.intentions-board .intention-row__body {
+  display: grid;
+  grid-template-columns: 34px minmax(180px, 1fr) minmax(230px, 0.78fr) 100px 32px;
+  gap: 13px;
+  min-height: 78px;
+  padding: 12px 14px;
+}
+.intentions-board .intention-source-preview {
+  display: grid;
+  align-self: center;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+.intentions-board .intention-source-preview > span {
+  font: 600 8px/1.2 var(--font-body);
+  letter-spacing: 0.9px;
+  margin: 0 0 5px;
+}
+.intentions-board .intention-source-preview > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  align-items: start;
+}
+.intentions-board .intention-source-preview > div > span {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  align-items: center;
+  min-height: 34px;
+  gap: 7px;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.intentions-board .intention-source-preview small {
+  font-size: 9px;
+  margin-top: 3px;
+}
+.intentions-board .intention-source-preview .rpg-icon {
+  align-self: center;
+}
+.intentions-board .intention-source-preview .intention-no-bonus {
+  display: block;
+  font-size: 10px;
+  align-self: center;
+}
+.intentions-board .intention-row {
+  border-radius: 13px;
+}
+.intentions-board .intention-copy h3 {
+  font-weight: 750;
+  font-size: 13px;
+}
+.intentions-board .intention-copy > p {
+  font-size: 11px;
+}
+.intentions-board .intention-reward-button {
+  background: color-mix(in srgb, var(--play-gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--play-gold) 18%, transparent);
+  border-radius: 10px;
+  padding: 7px;
+  max-width: none;
+}
+.intentions-board .intention-reward-button > span {
+  color: var(--play-gold);
+  font: 800 16px var(--font-display);
+}
+.intentions-board .intention-kind {
+  border: 1px solid hsl(var(--primary) / 0.14);
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 7px;
+}
+.intention-kind[data-kind="weekly"] {
+  color: var(--play-sky);
+}
+.intention-kind[data-kind="long_term"] {
+  color: var(--play-violet);
+}
+.intention-kind[data-kind="boss_fight"] {
+  color: var(--play-rose);
+}
+.intentions-board .intention-workspace {
+  border-radius: 23px;
+  border-top-width: 1px;
+  background:
+    linear-gradient(135deg, hsl(var(--primary) / 0.055), transparent), hsl(var(--card) / 0.8);
+  box-shadow: 0 6px 0 hsl(var(--primary) / 0.04);
+  padding-top: 14px;
+}
+.intentions-board .intention-heading h2 {
+  font-weight: 650;
+  font-size: 31px;
+}
+.intentions-board .intention-row[data-pending="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--play-gold);
+  animation: quest-pulse 0.65s ease infinite alternate;
+}
+.intentions-board .intention-row[data-completed="true"] .intention-copy h3 {
+  color: hsl(var(--primary));
+  opacity: 0.8;
+}
+.intentions-board .intention-feedback {
+  border-radius: 13px;
+  background: hsl(var(--primary) / 0.09);
+  border: 1px solid hsl(var(--primary) / 0.2);
+  animation: adventure-reward 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.today-page .journey-snapshot {
+  background: linear-gradient(110deg, hsl(var(--primary) / 0.12), hsl(var(--card)) 60%);
+  border-radius: 24px;
+  border: 1px solid hsl(var(--primary) / 0.24);
+  box-shadow: 0 5px 0 hsl(var(--primary) / 0.055);
+}
+.today-page .journey-identity {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  isolation: auto;
+  gap: 20px;
+}
+.today-page .snapshot-heading .eyebrow {
+  color: var(--play-gold);
+}
+.today-page .journey-xp-total strong,
+.today-page .snapshot-metrics dd {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+.today-page .snapshot-metrics > div {
+  background: hsl(var(--primary) / 0.05);
+  border: 1px solid hsl(var(--primary) / 0.1);
+  border-radius: 14px;
+  padding: 13px 17px;
+}
+.today-page .snapshot-metrics {
+  gap: 11px;
+  border-left: 0;
+  padding-left: 0;
+}
+.app-shell .empty-chapter {
+  border: 1px dashed hsl(var(--primary) / 0.2);
+  border-radius: 19px;
+  background: hsl(var(--primary) / 0.035);
+  padding: 32px 20px;
+}
+.app-shell .empty-chapter h3 {
+  font-size: 26px;
+  font-weight: 600;
+}
+.app-shell .empty-chapter > div {
+  background: hsl(var(--primary) / 0.08);
+  border-radius: 20px;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 15px;
+}
+@keyframes adventure-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes adventure-badge-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.8);
+  }
+}
+@keyframes adventure-reward {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  65% {
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes quest-pulse {
+  to {
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--play-gold) 45%, transparent);
+  }
+}
+@media (max-width: 1250px) {
+  .planner-page .planner-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner-page .preset-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .planner-page .preset-item {
+    margin: 0;
+  }
+  .intentions-board .intention-row__body {
+    grid-template-columns: 32px minmax(150px, 1fr) minmax(190px, 0.7fr) 90px 30px;
+    gap: 9px;
+  }
+  .intentions-board .intention-source-preview > div > span:nth-child(n + 3) {
+    display: none;
+  }
+  .quest-stat {
+    padding: 16px 14px;
+  }
+  .quest-stat-art {
+    flex-basis: 62px;
+    width: 62px;
+    height: 62px;
+  }
+  .quest-stat-art .rpg-icon {
+    width: 57px !important;
+    height: 57px !important;
+  }
+}
+@media (max-width: 1050px) {
+  .intentions-board .intention-row__body {
+    grid-template-columns: 31px minmax(0, 1fr) 86px 29px;
+  }
+  .intentions-board .intention-source-preview {
+    display: none;
+  }
+  .quest-stats {
+    gap: 9px;
+  }
+  .quest-stat-art {
+    display: none;
+  }
+  .quest-stat {
+    min-height: 107px;
+  }
+  .quest-stat-copy > strong {
+    font-size: 30px;
+  }
+  .quest-stat-copy p {
+    font-size: 9px;
+  }
+}
+@media (max-width: 860px) {
+  .quest-stat-art {
+    display: grid;
+  }
+  .quest-stat {
+    min-height: 116px;
+  }
+}
+@media (max-width: 620px) {
+  .app-shell .atelier-page {
+    gap: 16px;
+  }
+  .app-shell .chapter-intro {
+    min-height: 90px;
+    padding: 0 0 9px;
+    gap: 13px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .app-shell .chapter-copy {
+    flex: 1 1 calc(100% - 85px);
+  }
+  .app-shell .chapter-intro h1 {
+    font-size: 33px;
+    letter-spacing: -1.1px;
+  }
+  .app-shell .chapter-description {
+    font-size: 11px;
+    margin-top: 6px;
+    max-width: none;
+  }
+  .app-shell .chapter-intro .atelier-eyebrow {
+    font-size: 7px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .app-shell .chapter-badge {
+    flex-basis: 61px;
+    width: 61px;
+    height: 65px;
+    border-radius: 20px;
+  }
+  .chapter-badge > .rpg-icon {
+    width: 47px !important;
+    height: 47px !important;
+  }
+  .chapter-badge > b {
+    min-width: 24px;
+    min-height: 23px;
+    font-size: 10px;
+  }
+  .app-shell .chapter-actions {
+    margin-left: auto;
+    margin-top: 2px;
+  }
+  .app-shell .chapter-actions .atelier-button {
+    min-height: 36px;
+    font-size: 10px;
+    padding: 8px 12px;
+  }
+  .quest-stats {
+    gap: 8px;
+  }
+  .quest-stat {
+    padding: 13px 11px;
+    min-height: 98px;
+    border-radius: 14px;
+    align-items: flex-start;
+  }
+  .quest-stat-art {
+    display: none;
+  }
+  .quest-stat-copy > span {
+    font-size: 8px;
+    line-height: 1.4;
+  }
+  .quest-stat-copy > strong {
+    font-size: 28px;
+    margin-top: 7px;
+  }
+  .quest-stat-copy p {
+    font-size: 8px;
+    line-height: 1.5;
+  }
+  .planner-page .planner-desk {
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .planner-page .planner-tools {
+    flex-wrap: wrap;
+  }
+  .planner-page .planner-tools .folio-search {
+    flex: 1 1 100%;
+  }
+  .planner-page .quick-preset-studio {
+    padding: 17px;
+  }
+  .planner-page .preset-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner-page .preset-add {
+    width: 100%;
+    padding: 3px;
+  }
+  .planner-page .preset-item {
+    position: relative;
+    padding-right: 50px;
+  }
+  .planner-page .preset-tools {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .app-shell .folio-tabs > button {
+    font-size: 10px;
+    padding: 8px 9px;
+  }
+  .planner-page .planner-controls .folio-tabs {
+    gap: 5px;
+  }
+  .planner-page .planner-controls .folio-tabs > button {
+    font-size: 9px;
+    padding: 7px 8px;
+  }
+  .intentions-board .intention-row__body {
+    grid-template-columns: 29px minmax(0, 1fr) 73px 27px;
+    gap: 7px;
+    padding: 11px 8px;
+    min-height: 80px;
+  }
+  .intentions-board .intention-copy h3 {
+    font-size: 12px;
+  }
+  .intentions-board .intention-copy > p {
+    font-size: 10px;
+  }
+  .intentions-board .intention-reward-button {
+    padding: 5px;
+    min-width: 0;
+  }
+  .intentions-board .intention-reward-button > span {
+    font-size: 13px;
+  }
+  .intentions-board .intention-heading h2 {
+    font-size: 27px;
+  }
+  .today-page .snapshot-metrics > div {
+    padding: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .quest-stat,
+  .app-shell .chapter-badge,
+  .app-shell .intention-feedback,
+  .app-shell .intention-row::after {
+    animation: none !important;
+  }
+  .app-shell .quest-stat,
+  .chapter-badge > .rpg-icon {
+    transition: none !important;
+  }
+}
+/* Devotion is a small daily ritual, with the streak and its protection visible. */
+.devotion-page .devotion-rhythm {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 13px;
+  padding: 0;
+  border: 0;
+  align-items: stretch;
+}
+.devotion-page .devotion-flame {
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 17px 19px;
+  border: 1px solid color-mix(in srgb, var(--play-gold) 30%, transparent);
+  border-radius: 20px;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--play-gold) 9%, transparent), transparent),
+    hsl(var(--card));
+}
+.devotion-flame-mark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 47px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--play-gold) 14%, transparent);
+  color: var(--play-gold);
+}
+.devotion-page .devotion-flame > strong {
+  font: 800 31px/1 var(--font-display);
+  letter-spacing: -1px;
+}
+.devotion-page .devotion-flame strong > span {
+  font: 600 10px var(--font-body);
+  letter-spacing: 0;
+  margin-top: 5px;
+}
+.devotion-streak-beads {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.devotion-streak-beads > span {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.devotion-streak-beads small {
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+}
+.devotion-streak-beads i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 7px;
+  background: hsl(var(--background) / 0.3);
+}
+.devotion-streak-beads [data-done="true"] i {
+  background: var(--play-gold);
+  color: hsl(var(--background));
+  border-color: transparent;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--play-gold) 25%, transparent);
+}
+.devotion-streak-beads [data-today="true"] i {
+  outline: 1px solid var(--play-gold);
+  outline-offset: 2px;
+}
+.devotion-streak-beads i > span {
+  width: 4px;
+  height: 4px;
+  background: var(--play-gold);
+  border-radius: 50%;
+}
+.devotion-page .devotion-rhythm > dl {
+  gap: 13px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 17px 19px;
+  border: 1px solid hsl(var(--primary) / 0.19);
+  border-radius: 20px;
+  background: hsl(var(--card));
+  min-width: 0;
+}
+.devotion-page .devotion-rhythm > dl > div {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+.devotion-page .devotion-rhythm dt {
+  font-size: 10px;
+  max-width: 90px;
+}
+.devotion-page .devotion-rhythm dd {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  font: 800 23px var(--font-display);
+  color: var(--play-mint);
+}
+.devotion-page .devotion-rhythm dd small {
+  display: none;
+}
+.devotion-page .devotion-protection {
+  padding: 17px;
+  margin: 0;
+  max-width: none;
+  border: 1px solid hsl(var(--primary) / 0.16);
+  border-radius: 20px;
+  background: linear-gradient(130deg, hsl(var(--primary) / 0.045), transparent), hsl(var(--card));
+  gap: 10px;
+}
+.devotion-page .devotion-protection > .rpg-icon {
+  flex: none;
+}
+.devotion-page .devotion-protection strong {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.devotion-page .devotion-protection p {
+  font-size: 9px;
+  line-height: 1.6;
+}
+.devotion-page .devotion-protection[data-active="true"] {
+  border-color: color-mix(in srgb, var(--play-sky) 40%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--play-sky) 8%, transparent), transparent),
+    hsl(var(--card));
+}
+.devotion-page .devotion-layout {
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 260px;
+}
+.devotion-page .devotion-writing {
+  padding: 22px;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 23px;
+  background: hsl(var(--card));
+  box-shadow: 0 5px 0 hsl(var(--primary) / 0.045);
+}
+.devotion-page .journal-page-heading {
+  margin-bottom: 15px;
+}
+.devotion-page .journal-page-heading h2 {
+  font: 650 24px var(--font-editorial);
+}
+.devotion-page .journal-page-heading .atelier-eyebrow {
+  color: var(--play-gold);
+  font-size: 8px;
+  margin-bottom: 5px;
+}
+.devotion-page .journal-reward-line {
+  padding: 11px 13px;
+  border: 1px solid color-mix(in srgb, var(--play-gold) 20%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--play-gold) 5%, transparent);
+  margin-bottom: 17px;
+}
+.devotion-page .journal-reward-line .resource-pair {
+  gap: 10px;
+}
+.devotion-page .journal-reward-line .resource-pair strong {
+  font-weight: 800;
+  font-size: 19px;
+}
+.devotion-page .journal-reward-line small {
+  font-size: 9px;
+}
+.devotion-page .journal-month-section,
+.devotion-page .journal-index-section {
+  padding: 17px;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 20px;
+  background: hsl(var(--card));
+}
+.devotion-page .journal-index-section {
+  margin-top: 16px;
+}
+.devotion-page .devotion-index .folio-heading h2 {
+  font-size: 23px;
+  font-weight: 600;
+}
+.devotion-page .journal-month-section .custom-calendar {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.devotion-page .journal-index-entry {
+  border-radius: 11px;
+  transition: transform 0.2s;
+}
+.devotion-page .journal-index-entry:hover {
+  transform: translateX(3px);
+}
+.devotion-page .saved-reflection {
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 16px;
+  background: linear-gradient(120deg, hsl(var(--primary) / 0.04), transparent);
+  padding: 24px;
+}
+.devotion-page .saved-reflection > h2 {
+  font-weight: 650;
+}
+/* A character sheet and an inventory, rather than a stack of editorial sections. */
+.app-shell .journey-page .journey-identity {
+  min-height: 240px;
+  border-radius: 28px;
+  padding: 28px;
+  gap: 30px;
+  background: radial-gradient(ellipse at 100% 0, #d8c28d12, transparent 60%), var(--profile-ink);
+  border: 1px solid #d5c18c4a;
+  box-shadow: 0 7px 0 #122c2220;
+  align-items: center;
+}
+.journey-page .profile-portrait {
+  width: 142px;
+  height: 142px;
+  flex-basis: 142px;
+  border-width: 2px;
+  outline-offset: 6px;
+  background: #0a261f30;
+}
+.journey-page .profile-portrait > .rpg-icon {
+  width: 106px !important;
+  height: 106px !important;
+}
+.journey-page .profile-identity-copy h2 {
+  font-weight: 650;
+  font-size: 43px;
+}
+.journey-page .profile-identity-copy h3 {
+  font-size: 27px;
+}
+.journey-page .profile-identity-copy > p:first-child {
+  background: #dfc78d19;
+  border: 1px solid #dfc78d33;
+  border-radius: 7px;
+  padding: 4px 8px;
+  display: inline-flex;
+  font-size: 8px;
+}
+.journey-page .profile-level {
+  border-radius: 14px;
+  background: #e6ca89;
+  box-shadow: 3px 4px 0 #0b261c66;
+  width: 57px;
+  height: 60px;
+  transform: none;
+}
+.journey-page .profile-level strong {
+  font-weight: 900;
+}
+.journey-page .profile-featured {
+  padding: 15px;
+  border-radius: 17px;
+  background: #0c2c2336;
+  border: 1px solid #cbdcb81c;
+}
+.journey-page .profile-featured > span {
+  color: #d7c38d;
+  font-size: 8px;
+}
+.journey-page .journey-progression {
+  border: 1px solid hsl(var(--primary) / 0.17);
+  border-radius: 21px;
+  background: hsl(var(--card));
+  padding: 20px;
+  gap: 22px;
+}
+.journey-page .journey-stat-ledger {
+  gap: 8px;
+}
+.journey-page .journey-stat-ledger > div {
+  padding: 12px;
+  border: 1px solid hsl(var(--primary) / 0.1);
+  border-radius: 12px;
+  background: hsl(var(--primary) / 0.04);
+}
+.journey-page .journey-stat-ledger dd {
+  font: 800 28px var(--font-display);
+  letter-spacing: -1px;
+}
+.journey-page .journey-stat-ledger dt {
+  font-size: 9px;
+}
+.journey-page .journey-stat-ledger > div:nth-child(2) {
+  color: var(--play-mint);
+}
+.journey-page .journey-stat-ledger > div:nth-child(3) {
+  color: var(--play-gold);
+}
+.journey-page .journey-stat-ledger > div:nth-child(4) {
+  color: var(--play-sky);
+}
+.journey-page .journey-level-path strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.journey-page .journey-section-links {
+  padding: 7px;
+  border: 1px solid hsl(var(--primary) / 0.17);
+  border-radius: 15px;
+  gap: 7px;
+  background: hsl(var(--card));
+  justify-content: space-between;
+}
+.journey-page .journey-section-links > a {
+  border: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.journey-page .journey-section-links > a:hover {
+  background: hsl(var(--primary) / 0.1);
+  transform: translateY(-2px);
+}
+.journey-page .journey-loadout {
+  padding: 22px;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 23px;
+  background: hsl(var(--card));
+}
+.journey-page .loadout-rail {
+  gap: 11px;
+}
+.journey-page .loadout-slot {
+  position: relative;
+  border-radius: 17px;
+  min-height: 133px;
+  padding: 14px 8px 12px;
+  background:
+    radial-gradient(ellipse at 50% 35%, hsl(var(--accent) / 0.12), transparent 65%),
+    hsl(var(--primary) / 0.035);
+  border: 1px solid hsl(var(--primary) / 0.2);
+  transition:
+    transform 0.25s,
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.journey-page .loadout-slot:hover {
+  transform: translateY(-5px);
+  background: hsl(var(--primary) / 0.08);
+  box-shadow: 0 5px 0 hsl(var(--primary) / 0.06);
+}
+.journey-page .loadout-slot[data-empty="true"] {
+  border: 1px dashed hsl(var(--primary) / 0.22);
+  background: hsl(var(--primary) / 0.025);
+  opacity: 0.8;
+}
+.journey-page .loadout-slot > span {
+  font: 750 8px var(--font-display);
+  color: var(--play-gold);
+}
+.journey-page .loadout-slot strong {
+  font: 650 10px var(--font-display);
+  line-height: 1.4;
+}
+.journey-page .loadout-slot small {
+  font-size: 8px;
+}
+.journey-page .vocation-studio,
+.journey-page .equipment-cabinet,
+.journey-page .journey-companions {
+  padding: 23px;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 24px;
+  background: hsl(var(--card));
+  scroll-margin-top: 110px;
+}
+.journey-page .vocation-workbench {
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 21px;
+}
+.journey-page .vocation-path {
+  gap: 8px;
+}
+.journey-page .vocation-path > button {
+  padding: 11px;
+  border: 1px solid hsl(var(--primary) / 0.14);
+  border-radius: 13px;
+  background: hsl(var(--primary) / 0.035);
+  gap: 10px;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.journey-page .vocation-path > button:hover {
+  transform: translateX(3px);
+}
+.journey-page .vocation-path > button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--play-gold) 50%, transparent);
+  background: color-mix(in srgb, var(--play-gold) 10%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--play-gold) 12%, transparent);
+}
+.journey-page .vocation-path-art {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--play-gold) 8%, transparent);
+}
+.journey-page .vocation-path strong {
+  font-size: 12px;
+  font-weight: 750;
+}
+.journey-page .vocation-path small {
+  font-size: 9px;
+}
+.journey-page .vocation-banner {
+  padding: 16px;
+  border-radius: 17px;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--play-gold) 9%, transparent),
+    transparent
+  );
+  border: 1px solid color-mix(in srgb, var(--play-gold) 18%, transparent);
+  gap: 17px;
+}
+.journey-page .vocation-banner h3 {
+  font-size: 35px;
+  font-weight: 650;
+}
+.journey-page .vocation-banner p:last-child {
+  font-size: 11px;
+}
+.journey-page .vocation-bonuses {
+  gap: 7px;
+}
+.journey-page .vocation-bonuses > li {
+  font-size: 10px;
+  border-radius: 8px;
+  background: hsl(var(--primary) / 0.07);
+  padding: 7px 9px;
+}
+.journey-page .vocation-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.journey-page .vocation-skill {
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  align-content: start;
+  gap: 9px;
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 15px;
+  background: hsl(var(--primary) / 0.035);
+  padding: 13px;
+}
+.journey-page .vocation-skill > button,
+.journey-page .skill-learned {
+  grid-column: 1/-1;
+  justify-self: end;
+}
+.journey-page .vocation-skill h4 {
+  font: 750 12px var(--font-display);
+}
+.journey-page .vocation-skill p {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.journey-page .vocation-skill > div > span {
+  font-size: 8px;
+}
+.journey-page .vocation-skill[data-learned="true"] {
+  background: hsl(var(--primary) / 0.06);
+  border-color: hsl(var(--primary) / 0.3);
+}
+.journey-page .cabinet-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+.journey-page .cabinet-item {
+  padding: 15px;
+  border-radius: 18px;
+  border: 1px solid hsl(var(--primary) / 0.16);
+  background:
+    linear-gradient(160deg, hsl(var(--accent) / 0.055), transparent 65%),
+    hsl(var(--background) / 0.35);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.journey-page .cabinet-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 0 hsl(var(--primary) / 0.05);
+}
+.journey-page .cabinet-item[data-equipped="true"] {
+  border-color: hsl(var(--primary) / 0.5);
+  background: hsl(var(--primary) / 0.07);
+}
+.journey-page .cabinet-item-heading {
+  font-size: 8px;
+}
+.journey-page .cabinet-item-main {
+  display: grid;
+  grid-template-columns: 63px minmax(0, 1fr);
+  gap: 11px;
+  min-height: 97px;
+}
+.journey-page .cabinet-art {
+  border-radius: 15px;
+  background: radial-gradient(hsl(var(--accent) / 0.12), transparent 70%);
+  padding: 0;
+}
+.journey-page .cabinet-art > .rpg-icon {
+  width: 63px !important;
+  height: 63px !important;
+}
+.journey-page .cabinet-item h3 {
+  font: 750 13px var(--font-display);
+}
+.journey-page .cabinet-item-main p {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.journey-page .cabinet-item footer {
+  gap: 8px;
+  padding-top: 10px;
+}
+.journey-page .cabinet-locked {
+  font-size: 9px;
+}
+.journey-page .cabinet-job-requirement {
+  font-size: 8px;
+}
+.journey-page .catalog-spoiler-toggle {
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 13px;
+  padding: 13px 16px;
+  background: hsl(var(--primary) / 0.035);
+}
+/* A party board that shows real connections, not a placeholder illustration. */
+.community-page .party-camp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 24px 29px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 95% 0, #9ec9ad30, transparent 70%), #234a3c;
+  color: #f0edda;
+  border: 1px solid #b5d3ac3d;
+  box-shadow: 0 6px 0 hsl(var(--primary) / 0.06);
+}
+.party-camp-copy .atelier-eyebrow {
+  color: #dbc48c;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  margin-bottom: 7px;
+}
+.party-camp h2 {
+  font: 650 29px var(--font-editorial);
+  letter-spacing: -0.6px;
+}
+.party-camp p {
+  font: italic 400 14px var(--font-editorial);
+  margin-top: 10px;
+  color: #d0dfc6;
+}
+.party-camp p small {
+  display: block;
+  font: 500 8px var(--font-body);
+  margin-top: 5px;
+  color: #adc3a7;
+}
+.party-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+.party-counts > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  border: 1px solid #b5d3ac25;
+  border-radius: 8px;
+  padding: 6px 9px;
+  background: #102e2527;
+}
+.party-counts b {
+  font-weight: 800;
+  color: #dfc48b;
+}
+.party-lineup {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  position: relative;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.party-lineup::before {
+  content: "";
+  position: absolute;
+  top: 39px;
+  left: 30px;
+  right: 30px;
+  border-top: 1px dashed #d5cb9045;
+}
+.party-member {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 60px;
+}
+.party-member > div {
+  display: grid;
+  place-items: center;
+  width: 75px;
+  height: 79px;
+  border: 1px solid #c6c18a59;
+  border-radius: 23px;
+  background: #1c4034;
+  box-shadow: 0 4px 0 #102b2333;
+  transition: transform 0.3s;
+}
+.party-member > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 90px;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+  color: #d2dfc6;
+}
+.party-member:hover > div {
+  transform: translateY(-5px);
+}
+.party-invite > div {
+  border-style: dashed;
+  background: #b5c69b10;
+  color: #c2d5ac;
+}
+.party-invite > span {
+  color: #dfc48b;
+}
+.community-page .community-workspace {
+  gap: 20px;
+}
+.community-page .connection-desk,
+.journey-page .connection-desk {
+  padding: 22px;
+  border-radius: 21px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  background: hsl(var(--card));
+  scroll-margin-top: 110px;
+}
+.community-page .connection-id {
+  margin-bottom: 17px;
+}
+.community-page .connection-id h2 {
+  font-weight: 650;
+  font-size: 26px;
+}
+.community-page .connection-id p {
+  font-size: 11px;
+}
+.community-page .connection-search {
+  border: 1px solid hsl(var(--primary) / 0.22);
+  border-radius: 13px;
+  background: hsl(var(--background) / 0.45);
+  padding: 7px 8px 7px 13px;
+  gap: 9px;
+}
+.community-page .connection-search input {
+  border: 0;
+  background: none;
+  min-width: 0;
+  font-size: 13px;
+  padding: 6px;
+}
+.community-page .connection-search input:focus-visible {
+  outline: none;
+}
+.community-page .connection-search:focus-within {
+  border-color: hsl(var(--primary) / 0.55);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.06);
+}
+.community-page .traveller-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+.community-page .traveller-card,
+.journey-page .traveller-card {
+  position: relative;
+  flex-wrap: wrap;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 20px;
+  padding: 19px;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.06), transparent), hsl(var(--card));
+  box-shadow: 0 4px 0 hsl(var(--primary) / 0.04);
+  transition: transform 0.25s;
+}
+.community-page .traveller-card:hover {
+  transform: translateY(-4px);
+}
+.community-page .traveller-portrait {
+  border-radius: 18px;
+  background: hsl(var(--accent) / 0.08);
+}
+.community-page .traveller-portrait > span {
+  background: var(--play-gold);
+  color: hsl(var(--background));
+  font-weight: 850;
+  border: 2px solid hsl(var(--card));
+  border-radius: 7px;
+}
+.community-page .traveller-identity h3 {
+  font: 750 16px var(--font-display);
+}
+.community-page .traveller-identity > span {
+  font-size: 8px;
+}
+.community-page .traveller-actions {
+  margin-top: 10px;
+  flex-basis: 100%;
+  justify-content: flex-end;
+}
+.community-page .traveller-identity p {
+  font-size: 11px;
+}
+.community-page .traveller-gear {
+  margin-top: 8px;
+}
+.community-page .connections-collection > .folio-tabs {
+  margin-bottom: 17px;
+}
+/* Milestones form a trophy cabinet, with rarity and progress legible at rest. */
+.milestones-page .milestone-cabinet {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 25px;
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, var(--play-gold) 35%, transparent);
+  border-radius: 24px;
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--play-gold) 10%, transparent), transparent 80%),
+    hsl(var(--card));
+  box-shadow: 0 6px 0 hsl(var(--primary) / 0.045);
+}
+.milestones-page .milestone-cabinet-count > strong {
+  font: 850 48px/1 var(--font-display);
+  letter-spacing: -2px;
+}
+.milestones-page .milestone-cabinet-count > strong > .milestone-total {
+  font: 600 20px var(--font-display);
+  letter-spacing: -0.5px;
+  color: var(--play-gold);
+}
+.milestones-page .milestone-cabinet-count > span {
+  font-weight: 650;
+  font-size: 10px;
+}
+.milestones-page .milestone-collection-display {
+  padding-left: 25px;
+  min-width: 0;
+}
+.milestones-page .milestone-collection-display > div {
+  gap: 15px;
+}
+.milestones-page .milestone-collection-display .rpg-icon {
+  width: 66px !important;
+  height: 66px !important;
+}
+.milestones-page .milestone-collection-display > p {
+  font-size: 10px;
+  margin-top: 13px;
+}
+.milestones-page .milestone-next {
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 20px;
+  padding: 3px 0;
+}
+.milestones-page .milestone-next h2 {
+  font-size: 25px;
+  font-weight: 650;
+}
+.milestones-page .milestone-next > div:last-child {
+  gap: 9px;
+}
+.milestones-page .milestone-next button {
+  min-width: 155px;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--play-gold) 22%, transparent);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--play-gold) 5%, transparent);
+  gap: 8px;
+  transition: transform 0.2s;
+}
+.milestones-page .milestone-next button:hover {
+  transform: translateY(-3px);
+}
+.milestones-page .milestone-next b {
+  font: 800 18px var(--font-display);
+}
+.milestones-page .milestone-collection {
+  padding: 19px;
+  border: 1px solid hsl(var(--primary) / 0.17);
+  border-radius: 24px;
+  background: hsl(var(--card) / 0.5);
+}
+.milestones-page .milestone-toolbar {
+  padding-bottom: 12px;
+  gap: 12px;
+}
+.milestones-page .milestone-toolbar > .choice-select-trigger {
+  margin-left: auto;
+  min-height: 35px;
+  font-size: 10px;
+}
+.milestones-page .milestone-ranks {
+  margin: 14px 0 23px;
+}
+.milestones-page .milestone-thread {
+  border-top: 1px solid hsl(var(--primary) / 0.2);
+  padding-top: 22px;
+}
+.milestones-page .milestone-thread--stories {
+  border: 1px solid color-mix(in srgb, var(--play-sky) 23%, transparent);
+  border-radius: 18px;
+  padding: 21px 16px;
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--play-sky) 5%, transparent),
+    transparent
+  );
+}
+.milestones-page .milestone-thread > header {
+  margin-bottom: 24px;
+  gap: 10px;
+}
+.milestones-page .milestone-thread > header h2 {
+  font-weight: 650;
+  font-size: 26px;
+}
+.milestones-page .medal-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+.milestones-page .medal-record {
+  --medal-ink: var(--play-mint);
+  border-radius: 19px;
+  padding: 0 14px 15px;
+  border: 1px solid color-mix(in srgb, var(--medal-ink) 24%, transparent);
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      color-mix(in srgb, var(--medal-ink) 10%, transparent),
+      transparent 70%
+    ),
+    hsl(var(--card));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--medal-ink) 6%, transparent);
+}
+.milestones-page .medal-record[data-tier="3"] {
+  --medal-ink: var(--play-sky);
+}
+.milestones-page .medal-record[data-tier="4"] {
+  --medal-ink: var(--play-violet);
+}
+.milestones-page .medal-record[data-tier="5"],
+.milestones-page .medal-record[data-tier="6"],
+.milestones-page .medal-record[data-tier="7"] {
+  --medal-ink: var(--play-gold);
+}
+.milestones-page .medal-record[data-earned="true"] {
+  border-color: color-mix(in srgb, var(--medal-ink) 50%, transparent);
+}
+.milestones-page .medal-art {
+  margin-top: 3px;
+  margin-bottom: 2px;
+  width: 94px;
+  height: 99px;
+}
+.milestones-page .medal-art > span {
+  border: 0;
+  background: color-mix(in srgb, var(--medal-ink) 8%, transparent);
+  inset: 13px;
+  border-radius: 22px;
+}
+.milestones-page .medal-copy h3 {
+  font: 750 14px/1.35 var(--font-display);
+  letter-spacing: -0.2px;
+  margin-top: 9px;
+}
+.milestones-page .medal-copy > div > span:first-child {
+  background: color-mix(in srgb, var(--medal-ink) 12%, transparent);
+  color: var(--medal-ink);
+  border: 1px solid color-mix(in srgb, var(--medal-ink) 20%, transparent);
+  border-radius: 5px;
+  font-size: 7px;
+  padding: 3px 5px;
+  letter-spacing: 0.3px;
+  font-weight: 750;
+}
+.milestones-page .medal-copy p {
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.milestones-page .medal-copy > small {
+  font-size: 8px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.milestones-page .medal-record > footer {
+  padding-top: 15px;
+}
+.milestones-page .medal-progress {
+  height: 5px;
+}
+.milestones-page .medal-progress > span {
+  background: var(--medal-ink);
+}
+.milestones-page .milestone-signoff {
+  padding: 17px 0 2px;
+  gap: 15px;
+}
+.milestones-page .milestone-signoff > p {
+  font-size: 24px;
+}
+.milestones-page .milestone-signoff > a {
+  font-size: 10px;
+}
+.archive-page .archive-ledger {
+  padding: 18px;
+  border: 1px solid hsl(var(--primary) / 0.17);
+  border-radius: 24px;
+  background: hsl(var(--card) / 0.55);
+}
+.archive-page .archive-tools {
+  gap: 10px;
+  padding-bottom: 15px;
+}
+.archive-page .archive-tools > .choice-select-trigger {
+  min-height: 35px;
+  font-size: 10px;
+  padding: 7px 9px;
+}
+.archive-page .archive-entry {
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+.archive-page .archive-date-stamp {
+  padding-top: 11px;
+  border-left: 2px solid color-mix(in srgb, var(--play-gold) 40%, transparent);
+}
+.archive-page .archive-date-stamp > strong {
+  font: 800 24px var(--font-display);
+  color: var(--play-gold);
+}
+.archive-page .archive-date-stamp > span {
+  font-size: 8px;
+  text-align: center;
+}
+.archive-date-stamp[data-repeat="true"] {
+  visibility: hidden;
+}
+.guide-page .guide-first-step {
+  gap: 25px;
+  padding: 15px 22px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 23px;
+  background: linear-gradient(110deg, hsl(var(--primary) / 0.07), transparent), hsl(var(--card));
+}
+.guide-page .guide-first-step h2 {
+  font-size: 28px;
+  font-weight: 650;
+}
+.guide-page .guide-practice-task {
+  border-radius: 17px;
+  border-color: color-mix(in srgb, var(--play-gold) 35%, transparent);
+  background: color-mix(in srgb, var(--play-gold) 5%, transparent);
+}
+.guide-page .guide-practice-task > strong {
+  font: 850 26px var(--font-display);
+}
+.guide-page .guide-chapters {
+  gap: 22px;
+  grid-template-columns: 235px minmax(0, 1fr);
+}
+.guide-page .guide-chapters > nav {
+  gap: 7px;
+}
+.guide-page .guide-chapters > nav > button {
+  border: 1px solid hsl(var(--primary) / 0.13);
+  border-radius: 12px;
+  background: hsl(var(--card));
+  min-height: 53px;
+  padding: 11px;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.guide-page .guide-chapters > nav > button:hover {
+  transform: translateX(3px);
+}
+.guide-page .guide-chapters > nav > button[aria-pressed="true"] {
+  background: hsl(var(--primary) / 0.11);
+  border-color: hsl(var(--primary) / 0.4);
+  box-shadow: 0 3px 0 hsl(var(--primary) / 0.06);
+}
+.guide-page .guide-chapters > article {
+  padding: 23px;
+  border: 1px solid hsl(var(--primary) / 0.17);
+  border-radius: 22px;
+  background: hsl(var(--card));
+}
+.guide-page .guide-chapters h2 {
+  font-size: 30px;
+  font-weight: 650;
+}
+.about-page .about-manifesto {
+  padding: 26px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 24px;
+  min-height: 0;
+  background:
+    radial-gradient(ellipse at 100% 0, hsl(var(--primary) / 0.1), transparent), hsl(var(--card));
+}
+.about-page .about-manifesto h2 {
+  font-size: 38px;
+  font-weight: 650;
+}
+.about-page .about-thread {
+  opacity: 0.5;
+}
+.about-page .about-system-heading {
+  padding-top: 3px;
+}
+.about-page .about-system-heading h2 {
+  font-size: 28px;
+  font-weight: 650;
+}
+.about-page .about-layer {
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 20px;
+  background: hsl(var(--card));
+  padding: 22px;
+}
+.about-page .about-layer-number {
+  font: 850 24px var(--font-display);
+  color: var(--play-gold);
+}
+.about-page .about-layer h3 {
+  font-weight: 650;
+}
+.about-page .about-principles > div {
+  border-radius: 17px;
+  border: 1px solid hsl(var(--primary) / 0.16);
+  padding: 19px;
+  background: hsl(var(--primary) / 0.035);
+}
+@media (max-width: 1250px) {
+  .devotion-page .devotion-layout {
+    grid-template-columns: minmax(0, 1fr) 235px;
+    gap: 15px;
+  }
+  .devotion-page .devotion-rhythm {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+  .devotion-page .devotion-protection {
+    grid-column: 1/-1;
+    padding: 13px 17px;
+  }
+  .devotion-page .devotion-protection p {
+    font-size: 10px;
+  }
+  .journey-page .cabinet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journey-page .vocation-skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .community-page .party-camp {
+    gap: 20px;
+    padding: 23px;
+  }
+  .party-lineup {
+    gap: 12px;
+  }
+  .party-member > div {
+    width: 62px;
+    height: 66px;
+    border-radius: 20px;
+  }
+  .party-member .rpg-icon {
+    width: 49px !important;
+    height: 49px !important;
+  }
+  .community-page .traveller-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .milestones-page .medal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .milestones-page .milestone-cabinet {
+    grid-template-columns: 200px minmax(0, 1fr);
+    padding: 21px;
+    gap: 20px;
+  }
+  .milestones-page .milestone-collection-display {
+    padding-left: 20px;
+  }
+  .milestones-page .milestone-collection-display > div {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .milestones-page .milestone-collection-display .rpg-icon {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  .milestones-page .milestone-next {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .app-shell .journey-page .journey-identity {
+    gap: 25px;
+    padding: 25px;
+  }
+  .journey-page .profile-featured {
+    padding: 10px;
+  }
+}
+@media (max-width: 1050px) {
+  .devotion-page .devotion-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .devotion-page .devotion-index {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 16px;
+  }
+  .devotion-page .journal-index-section {
+    margin-top: 0;
+  }
+  .journey-page .vocation-workbench {
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 15px;
+  }
+  .app-shell .journey-page .journey-identity {
+    flex-wrap: wrap;
+    gap: 25px;
+  }
+  .journey-page .profile-featured {
+    flex-basis: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .journey-page .profile-featured > span {
+    flex: 1;
+  }
+  .community-page .party-camp {
+    flex-wrap: wrap;
+  }
+  .party-lineup {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .milestones-page .medal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .milestones-page .milestone-cabinet {
+    grid-template-columns: 175px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .milestones-page .milestone-collection-display .rpg-icon {
+    width: 45px !important;
+    height: 45px !important;
+  }
+  .guide-page .guide-chapters {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .devotion-page .devotion-writing {
+    padding: 17px;
+  }
+  .devotion-page .devotion-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .devotion-page .devotion-protection {
+    border-left-width: 1px;
+  }
+  .journey-page .vocation-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journey-page .vocation-path {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    max-height: none;
+    overflow: visible;
+  }
+  .journey-page .vocation-path > button {
+    gap: 7px;
+    padding: 10px;
+  }
+  .journey-page .vocation-path strong {
+    font-size: 11px;
+  }
+  .journey-page .vocation-path small {
+    font-size: 8px;
+  }
+  .journey-page .vocation-path-art {
+    width: 31px;
+    height: 36px;
+  }
+  .journey-page .vocation-path-art > .rpg-icon {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .journey-page .vocation-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journey-page .vocation-banner {
+    padding: 14px;
+    gap: 13px;
+  }
+  .journey-page .vocation-banner h3 {
+    font-size: 31px;
+  }
+  .journey-page .vocation-crest {
+    flex-basis: 79px;
+  }
+  .journey-page .journey-section-links {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .journey-page .journey-section-links > a {
+    font-size: 10px;
+    padding: 8px;
+  }
+  .journey-page .loadout-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .community-page .traveller-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .community-page .party-camp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .party-lineup {
+    justify-content: center;
+    gap: 16px;
+  }
+  .community-page .connection-id {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .community-page .connection-desk {
+    padding: 19px;
+  }
+  .milestones-page .milestone-collection {
+    padding: 14px;
+  }
+  .milestones-page .milestone-cabinet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .milestones-page .milestone-collection-display {
+    border-left: 0;
+    border-top: 1px solid hsl(var(--primary) / 0.15);
+    padding: 17px 0 0;
+  }
+  .milestones-page .milestone-cabinet-count > strong {
+    font-size: 43px;
+  }
+  .milestones-page .milestone-collection-display > div {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .milestones-page .milestone-collection-display .rpg-icon {
+    width: 57px !important;
+    height: 57px !important;
+  }
+  .milestones-page .milestone-collection-display > p {
+    margin-top: 10px;
+  }
+  .milestones-page .milestone-toolbar {
+    flex-wrap: wrap;
+  }
+  .milestones-page .milestone-toolbar .folio-search {
+    flex-basis: 100%;
+  }
+  .milestones-page .milestone-toolbar > .choice-select-trigger {
+    margin-left: 0;
+  }
+  .milestones-page .milestone-next > div:last-child {
+    gap: 8px;
+  }
+  .milestones-page .milestone-next button {
+    min-width: 145px;
+  }
+  .milestones-page .milestone-thread--stories {
+    padding: 18px 11px;
+  }
+  .milestones-page .milestone-thread > header h2 {
+    font-size: 23px;
+  }
+  .milestones-page .medal-copy h3 {
+    font-size: 13px;
+  }
+  .milestones-page .medal-copy p {
+    font-size: 10px;
+  }
+  .milestones-page .medal-record {
+    padding: 0 11px 13px;
+  }
+  .milestones-page .medal-grid {
+    gap: 12px;
+  }
+  .milestones-page .medal-art {
+    width: 80px;
+    height: 88px;
+  }
+  .archive-page .archive-ledger {
+    padding: 13px;
+  }
+  .archive-page .archive-entry {
+    gap: 8px;
+    grid-template-columns: 33px minmax(0, 1fr);
+  }
+  .archive-page .archive-date-stamp {
+    border-left: 0;
+  }
+  .archive-page .archive-date-stamp > strong {
+    font-size: 20px;
+  }
+  .archive-page .archive-date-stamp > span {
+    font-size: 7px;
+  }
+  .archive-page .archive-tools > .choice-select-trigger {
+    font-size: 9px;
+  }
+  .guide-page .guide-chapters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-page .guide-chapters > nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-page .guide-first-step {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 19px;
+    gap: 19px;
+  }
+  .guide-page .guide-chapters > article {
+    padding: 19px;
+  }
+}
+@media (max-width: 620px) {
+  .devotion-page .devotion-flame {
+    padding: 14px;
+    gap: 6px 9px;
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+  .devotion-flame-mark {
+    width: 32px;
+    height: 37px;
+    border-radius: 11px;
+  }
+  .devotion-flame-mark > svg {
+    width: 21px;
+    height: 21px;
+  }
+  .devotion-page .devotion-flame > strong {
+    font-size: 27px;
+  }
+  .devotion-page .devotion-flame strong > span {
+    font-size: 8px;
+  }
+  .devotion-page .devotion-rhythm {
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 9px;
+  }
+  .devotion-page .devotion-rhythm > dl {
+    padding: 14px 11px;
+    gap: 16px;
+  }
+  .devotion-page .devotion-rhythm dt {
+    font-size: 8px;
+  }
+  .devotion-page .devotion-rhythm dd {
+    font-size: 22px;
+  }
+  .devotion-streak-beads {
+    gap: 4px;
+  }
+  .devotion-streak-beads i {
+    width: 16px;
+    height: 17px;
+    border-radius: 5px;
+  }
+  .devotion-streak-beads small {
+    font-size: 7px;
+  }
+  .devotion-page .journal-page-heading h2 {
+    font-size: 22px;
+  }
+  .devotion-page .journal-reward-line {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .app-shell .journey-page .journey-identity {
+    padding: 22px;
+    gap: 20px;
+    border-radius: 24px;
+  }
+  .journey-page .profile-portrait {
+    width: 115px;
+    height: 115px;
+    flex-basis: 115px;
+  }
+  .journey-page .profile-portrait > .rpg-icon {
+    width: 87px !important;
+    height: 87px !important;
+  }
+  .journey-page .profile-identity-copy h2 {
+    font-size: 35px;
+  }
+  .journey-page .profile-identity-copy h3 {
+    font-size: 25px;
+  }
+  .journey-page .profile-featured {
+    margin-top: 0;
+  }
+  .journey-page .journey-progression {
+    padding: 16px;
+  }
+  .journey-page .journey-stat-ledger > div {
+    padding: 10px;
+  }
+  .journey-page .journey-stat-ledger dd {
+    font-size: 25px;
+  }
+  .journey-page .journey-stat-ledger dt {
+    font-size: 8px;
+    line-height: 1.5;
+  }
+  .journey-page .journey-loadout,
+  .journey-page .vocation-studio,
+  .journey-page .equipment-cabinet,
+  .journey-page .journey-companions {
+    padding: 17px;
+    border-radius: 20px;
+  }
+  .journey-page .loadout-slot {
+    min-height: 122px;
+    padding: 10px 6px;
+    border-radius: 14px;
+  }
+  .journey-page .loadout-slot > .rpg-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .journey-page .loadout-slot strong {
+    font-size: 9px;
+  }
+  .journey-page .vocation-skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journey-page .vocation-skill {
+    grid-template-columns: 40px minmax(0, 1fr) 60px;
+    align-items: center;
+    gap: 9px;
+  }
+  .journey-page .vocation-skill > button,
+  .journey-page .skill-learned {
+    grid-column: auto;
+    font-size: 9px;
+    padding: 7px 9px;
+    min-height: 32px;
+  }
+  .journey-page .cabinet-grid {
+    gap: 10px;
+  }
+  .journey-page .cabinet-item {
+    padding: 12px;
+    border-radius: 15px;
+  }
+  .journey-page .cabinet-item-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    min-height: 165px;
+  }
+  .journey-page .cabinet-art {
+    justify-self: center;
+    width: 74px;
+    height: 64px;
+  }
+  .journey-page .cabinet-art > .rpg-icon {
+    width: 63px !important;
+    height: 63px !important;
+  }
+  .journey-page .cabinet-item h3 {
+    font-size: 12px;
+  }
+  .journey-page .cabinet-item-main p {
+    font-size: 9px;
+  }
+  .journey-page .cabinet-item footer {
+    flex-wrap: wrap;
+  }
+  .journey-page .cabinet-item .atelier-button {
+    font-size: 9px;
+    padding: 7px 9px;
+    min-height: 33px;
+  }
+  .journey-page .cabinet-item-heading {
+    font-size: 7px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .party-member > div {
+    width: 57px;
+    height: 62px;
+    border-radius: 18px;
+  }
+  .party-member .rpg-icon {
+    width: 46px !important;
+    height: 46px !important;
+  }
+  .party-member > span {
+    font-size: 9px;
+  }
+  .party-lineup {
+    gap: 12px;
+  }
+  .community-page .party-camp {
+    padding: 21px;
+  }
+  .party-camp h2 {
+    font-size: 27px;
+  }
+  .community-page .connection-search {
+    flex-wrap: wrap;
+  }
+  .community-page .connection-search input {
+    flex: 1;
+    min-width: 80px;
+  }
+  .community-page .connection-search .atelier-button {
+    font-size: 10px;
+    padding: 8px 11px;
+  }
+  .milestones-page .milestone-next button > .rpg-icon {
+    width: 37px !important;
+    height: 37px !important;
+  }
+  .milestones-page .milestone-next button {
+    min-width: 135px;
+    gap: 7px;
+  }
+  .milestones-page .milestone-next strong {
+    font-size: 9px;
+  }
+  .milestones-page .milestone-next b {
+    font-size: 15px;
+  }
+  .milestones-page .medal-copy > div {
+    font-size: 6px;
+    flex-wrap: wrap;
+  }
+  .about-page .about-manifesto {
+    padding: 23px;
+  }
+  .about-page .about-manifesto h2 {
+    font-size: 31px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .party-member > div,
+  .medal-record,
+  .loadout-slot,
+  .cabinet-item,
+  .traveller-card {
+    transition: none !important;
+  }
+  .settings-main > *,
+  .settings-account > * {
+    animation: none !important;
+  }
+}
+.reward-splash {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 4px 0;
+  color: hsl(var(--primary));
+  animation: adventure-reward 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.reward-splash-seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 43px;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--play-gold) 50%, transparent);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--play-gold) 15%, transparent);
+  color: var(--play-gold);
+}
+.reward-splash-seal > i {
+  --loot-x: -18px;
+  --loot-y: -19px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--play-gold);
+  animation: reward-spark 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.reward-splash-seal > i:nth-of-type(2) {
+  --loot-x: 23px;
+  --loot-y: -24px;
+  animation-delay: 0.05s;
+}
+.reward-splash-seal > i:nth-of-type(3) {
+  --loot-x: 27px;
+  --loot-y: 18px;
+  animation-delay: 0.08s;
+}
+.reward-splash-seal > i:nth-of-type(4) {
+  --loot-x: -25px;
+  --loot-y: 24px;
+  animation-delay: 0.02s;
+}
+.reward-splash-copy {
+  display: grid;
+  gap: 4px;
+}
+.reward-splash-copy > strong {
+  font: 800 13px var(--font-display);
+  color: hsl(var(--foreground));
+}
+.reward-splash-copy > small {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.reward-splash-loot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.reward-splash-loot > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid color-mix(in srgb, var(--play-gold) 25%, transparent);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: color-mix(in srgb, var(--play-gold) 9%, transparent);
+  color: var(--play-gold);
+  font-size: 9px;
+}
+.reward-splash-loot b {
+  font: 800 16px var(--font-display);
+}
+.reward-splash-loot > [data-unit="faith"] {
+  color: var(--play-mint);
+  background: color-mix(in srgb, var(--play-mint) 7%, transparent);
+  border-color: color-mix(in srgb, var(--play-mint) 25%, transparent);
+}
+.reward-splash-loot > [data-unit="sp"] {
+  color: var(--play-sky);
+  background: color-mix(in srgb, var(--play-sky) 7%, transparent);
+  border-color: color-mix(in srgb, var(--play-sky) 25%, transparent);
+}
+@keyframes reward-spark {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--loot-x), var(--loot-y)) rotate(45deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 620px) {
+  .reward-splash-copy > strong {
+    font-size: 12px;
+  }
+  .reward-splash-loot {
+    margin-left: 53px;
+  }
+  .reward-splash-loot > span {
+    padding: 5px 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reward-splash {
+    animation: none;
+  }
+  .reward-splash-seal > i {
+    display: none;
+  }
+}
+@media (min-width: 1051px) {
+  .journey-page .profile-featured {
+    width: 191px;
+    flex-basis: 191px;
+    display: grid;
+    grid-template-columns: repeat(3, 43px);
+    gap: 9px;
+    padding: 16px 20px;
+    align-self: center;
+  }
+  .journey-page .profile-featured > span {
+    grid-column: 1/-1;
+  }
+  .journey-page .profile-featured .rpg-icon {
+    width: 43px !important;
+    height: 43px !important;
+  }
+}
+.app-shell .calendar-period {
+  gap: 1px;
+  flex: 1;
+  justify-content: center;
+}
+.app-shell .calendar-month {
+  gap: 4px;
+}
+.app-shell .calendar-month > button {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 29px;
+}
+.app-shell .calendar-period .choice-select-trigger {
+  max-width: none;
+  width: auto;
+  min-width: 0;
+  flex: none;
+  gap: 2px;
+  font-size: 10px;
+  padding: 4px 2px;
+}
+.app-shell .calendar-period .choice-select-trigger:last-child {
+  width: auto;
+  max-width: none;
+}
+.app-shell .calendar-period .choice-select-trigger svg {
+  width: 10px;
+  height: 10px;
+}
+@media (max-width: 380px) {
+  .app-shell .chapter-actions {
+    max-width: 100%;
+    gap: 7px;
+  }
+  .app-shell .chapter-actions .atelier-button {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+  .journey-page .journey-progression {
+    padding: 13px;
+  }
+  .journey-page .journey-level-path > div {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .journey-page .journey-stat-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journey-page .profile-featured {
+    padding: 12px 9px;
+  }
+}
+.app-shell .atelier-page {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 620px) {
+  .journey-page .equipment-cabinet > .folio-heading {
+    flex-wrap: wrap;
+  }
+  .journey-page .equipment-cabinet .resource-pair {
+    margin-left: 0;
+    gap: 10px;
+  }
+  .journey-page .profile-identity-copy {
+    flex-basis: 100%;
+  }
+  .app-shell .calendar-period .choice-select-trigger {
+    font-size: 10px;
+  }
+}
+.calendar-period .choice-select-trigger {
+  width: auto;
+  min-width: 0;
+  flex: none;
+  gap: 2px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  padding: 4px 2px;
+  min-height: 28px;
+  font-size: 10px;
+}
+.calendar-period .choice-select-trigger svg {
+  width: 10px;
+  height: 10px;
+}
+.calendar-month > button {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 29px;
+}
+.calendar-month {
+  gap: 4px;
+}
+.calendar-period {
+  flex: 1;
+  gap: 1px;
+  justify-content: center;
+}
+.date-picker-panel {
+  border-radius: 19px;
+}
+.journey-page .cabinet-item-main {
+  min-height: 80px;
+  margin-bottom: 10px;
+}
+.journey-page .cabinet-item-heading {
+  margin-bottom: 10px;
+}
+.journey-page .cabinet-item-main p {
+  margin-top: 6px;
+}
+@media (max-width: 620px) {
+  .journey-page .cabinet-item-main {
+    min-height: 125px;
+  }
+  .journey-page .profile-identity-copy {
+    flex-basis: calc(100% - 145px);
+  }
+}
+@media (max-width: 369px) {
+  .journey-page .profile-identity-copy {
+    flex-basis: 100%;
+  }
+}
+.milestones-page .medal-art > .rpg-icon {
+  filter: saturate(0.85) opacity(0.9);
+}
+.milestones-page .medal-record[data-earned="true"] .medal-art > .rpg-icon {
+  filter: drop-shadow(0 5px 4px #112e2527);
+}
+.adventure-setup {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 160px);
+  padding: 20px 0 35px;
+}
+.adventure-setup-card {
+  position: relative;
+  width: min(100%, 510px);
+  border: 1px solid color-mix(in srgb, var(--play-gold) 30%, transparent);
+  border-radius: 29px;
+  padding: 30px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      color-mix(in srgb, var(--play-gold) 8%, transparent),
+      transparent 60%
+    ),
+    hsl(var(--card));
+  box-shadow: 0 7px 0 hsl(var(--primary) / 0.06);
+  text-align: center;
+}
+.setup-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 139px;
+  margin: 0 auto 24px;
+}
+.setup-portrait > i {
+  position: absolute;
+  inset: 9px 3px;
+  border-radius: 37px;
+  background: color-mix(in srgb, var(--play-gold) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--play-gold) 25%, transparent);
+  transform: rotate(-6deg);
+}
+.setup-portrait > .rpg-icon {
+  position: relative;
+  filter: drop-shadow(0 7px 5px #15302620);
+}
+.setup-portrait > span {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 11px;
+  border: 3px solid hsl(var(--card));
+  border-radius: 9px;
+  background: var(--play-gold);
+  color: hsl(var(--background));
+  font: 850 10px var(--font-display);
+  white-space: nowrap;
+}
+.adventure-setup-card > .atelier-eyebrow {
+  color: var(--play-gold);
+  font-size: 9px;
+  margin-bottom: 9px;
+}
+.adventure-setup-card h1 {
+  font: 650 38px/1.08 var(--font-editorial);
+  letter-spacing: -1.3px;
+}
+.adventure-setup-card h1 em {
+  font-weight: 500;
+  color: hsl(var(--primary));
+}
+.adventure-setup-card > p:not(.atelier-eyebrow) {
+  max-width: 350px;
+  margin: 12px auto 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: hsl(var(--muted-foreground));
+}
+.setup-starting-kit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  border-block: 1px solid hsl(var(--primary) / 0.13);
+  margin: 22px 0;
+  padding: 11px 0;
+}
+.setup-starting-kit > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.setup-starting-kit svg {
+  color: var(--play-gold);
+}
+.setup-starting-kit b {
+  font-weight: 800;
+  color: hsl(var(--foreground));
+}
+.adventure-setup-card form {
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+.adventure-setup-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  background: hsl(var(--background) / 0.65);
+  font-size: 14px;
+}
+.adventure-setup-card form > .atelier-button {
+  min-height: 43px;
+}
+.setup-small-print {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 17px;
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.setup-small-print svg {
+  color: var(--play-gold);
+}
+@media (max-width: 620px) {
+  .adventure-setup {
+    padding: 8px 0 35px;
+    min-height: 0;
+  }
+  .adventure-setup-card {
+    padding: 24px 20px;
+    border-radius: 23px;
+  }
+  .adventure-setup-card h1 {
+    font-size: 33px;
+  }
+  .setup-portrait {
+    width: 113px;
+    height: 120px;
+  }
+  .setup-portrait > .rpg-icon {
+    width: 94px !important;
+    height: 94px !important;
+  }
+  .setup-starting-kit {
+    gap: 9px;
+  }
+}
+.intentions-board .intention-source-preview > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 1250px) {
+  .intentions-board .intention-source-preview > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,3116 @@
+/* A game board, a character sheet, and a collection worth playing for. */
+.app-shell {
+  --game-gold: #e7bc58;
+  --game-teal: #5fc5ac;
+  --game-blue: #83c3dc;
+  --game-coral: #f09c82;
+  --game-lilac: #b7a0e0;
+  --game-shadow: #122c221c;
+}
+.dark .app-shell {
+  --game-shadow: #07171160;
+}
+.app-shell .chapter-intro h1 {
+  font-weight: 750;
+  letter-spacing: -1.8px;
+}
+.app-shell .chapter-intro .atelier-eyebrow {
+  color: var(--play-sky);
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+.app-shell .chapter-badge {
+  border-radius: 24px 24px 18px 8px;
+  background: color-mix(in srgb, var(--game-gold) 23%, hsl(var(--card)));
+  border: 2px solid color-mix(in srgb, var(--game-gold) 52%, hsl(var(--card)));
+  box-shadow: 4px 5px 0 var(--game-shadow);
+  transform: rotate(-5deg);
+}
+.app-shell .chapter-intro:hover .chapter-badge > .rpg-icon {
+  transform: none;
+  animation: crest-cheer 850ms both;
+}
+.app-shell .atelier-button,
+.game-guide-dialog .atelier-button,
+.milestone-award-dialog .atelier-button {
+  position: relative;
+  isolation: isolate;
+  border-radius: 13px;
+  border-width: 2px;
+  overflow: hidden;
+  font-weight: 850;
+  letter-spacing: 0.1px;
+  box-shadow: 0 4px 0 hsl(var(--primary) / 0.24);
+}
+.app-shell .atelier-button::after,
+.game-guide-dialog .atelier-button::after,
+.milestone-award-dialog .atelier-button::after {
+  content: "";
+  position: absolute;
+  inset: -40% -30%;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 37%, #fff5 45%, transparent 53%);
+  transform: translateX(-90%);
+  pointer-events: none;
+}
+.app-shell .atelier-button:hover:not(:disabled) {
+  transform: none;
+  box-shadow: 0 4px 0 hsl(var(--primary) / 0.24);
+}
+.app-shell .atelier-button:hover:not(:disabled)::after,
+.game-guide-dialog .atelier-button:hover::after,
+.milestone-award-dialog .atelier-button:hover::after {
+  animation: loot-shine 750ms both;
+}
+.app-shell .atelier-button:hover:not(:disabled) > svg:not(.animate-spin),
+.game-guide-dialog .atelier-button:hover > svg,
+.milestone-award-dialog .atelier-button:hover > svg {
+  animation: icon-victory 650ms both;
+  transform-origin: center bottom;
+}
+.app-shell .atelier-button:active:not(:disabled) {
+  transform: translateY(3px) scaleX(1.025) scaleY(0.96);
+  box-shadow: 0 1px 0 hsl(var(--primary) / 0.24);
+}
+.app-shell .atelier-note {
+  border-radius: 12px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-left: 4px solid var(--play-mint);
+  background: color-mix(in srgb, var(--play-mint) 9%, hsl(var(--card)));
+  animation: notice-unfurl 450ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  font-size: 12px;
+}
+.app-shell .atelier-note[data-error="true"] {
+  border-color: color-mix(in srgb, var(--play-rose) 40%, transparent);
+  border-left-color: var(--play-rose);
+  background: color-mix(in srgb, var(--play-rose) 10%, hsl(var(--card)));
+}
+.app-shell .folio-tabs > button {
+  transition:
+    color 180ms,
+    background 180ms;
+}
+.app-shell .folio-tabs > button:hover {
+  transform: none;
+}
+.app-shell .folio-tabs > button:hover > svg {
+  animation: icon-victory 600ms both;
+}
+.app-shell .folio-tabs > button[aria-pressed="true"] {
+  background: hsl(var(--primary) / 0.11);
+  box-shadow: inset 0 -2px hsl(var(--primary) / 0.4);
+}
+.app-shell .quest-stat {
+  position: relative;
+  overflow: hidden;
+}
+.app-shell .quest-stat::after {
+  content: "";
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  right: -40px;
+  bottom: -46px;
+  border: 12px solid currentColor;
+  opacity: 0.07;
+  border-radius: 50%;
+}
+.app-shell .quest-stat:hover .rpg-icon {
+  animation: treasure-toss 800ms both;
+}
+/* Task board */
+.app-shell .intentions-board {
+  border-radius: 26px;
+  border: 2px solid hsl(var(--primary) / 0.18);
+  background: hsl(var(--card));
+  overflow: visible;
+  box-shadow: 0 6px 0 var(--game-shadow);
+}
+.app-shell .intention-heading {
+  padding: 20px 22px 18px;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--game-gold) 16%, transparent),
+    transparent 75%
+  );
+}
+.app-shell .intention-heading h2 {
+  font-weight: 750;
+}
+.app-shell .intention-tally {
+  background: var(--game-gold);
+  color: #273c30;
+  border: 2px solid #b6853c;
+  border-radius: 20px 20px 16px 7px;
+  box-shadow: 3px 4px 0 #805d2330;
+}
+.app-shell .intention-tally:hover {
+  animation: tally-wobble 700ms both;
+}
+.app-shell .intention-workspace {
+  padding: 0 16px 13px;
+}
+.app-shell .intention-row {
+  --quest-tint: var(--game-gold);
+  border-radius: 13px;
+  border: 1px solid hsl(var(--primary) / 0.13);
+  overflow: hidden;
+  background: hsl(var(--card));
+}
+.app-shell .intention-row:has([data-kind="weekly"]) {
+  --quest-tint: var(--game-blue);
+}
+.app-shell .intention-row:has([data-kind="long_term"]) {
+  --quest-tint: var(--game-lilac);
+}
+.app-shell .intention-row:has([data-kind="boss_fight"]) {
+  --quest-tint: var(--game-coral);
+}
+.app-shell .intention-row__body {
+  border-left: 4px solid var(--quest-tint);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--quest-tint) 7%, hsl(var(--card))),
+    hsl(var(--card)) 50%
+  );
+}
+.app-shell .intention-row[data-completed="true"] .intention-row__body {
+  border-left-color: var(--game-teal);
+}
+.app-shell .intention-actions-toggle {
+  background: hsl(var(--primary) / 0.07);
+  border-color: hsl(var(--primary) / 0.13);
+  border-radius: 10px;
+}
+.app-shell .intention-actions-toggle:hover > svg {
+  animation: control-switch 650ms both;
+}
+.app-shell .intention-kind {
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--quest-tint) 14%, transparent);
+  color: hsl(var(--foreground));
+  padding: 3px 5px;
+  font-weight: 750;
+  font-size: 8px;
+}
+.app-shell .intention-reward-button > span {
+  color: var(--play-gold);
+}
+.app-shell .intention-source-preview {
+  min-width: 0;
+}
+.app-shell .intention-source-preview > span {
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+.app-shell .intention-source-preview > div > span {
+  align-items: center;
+}
+.app-shell .intention-source-preview .rpg-icon:hover {
+  animation: skill-pulse 700ms both;
+}
+.app-shell .intention-delete-confirm,
+.app-shell .planner-delete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid color-mix(in srgb, var(--play-rose) 50%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--play-rose) 12%, hsl(var(--card)));
+  color: hsl(var(--foreground));
+  animation: notice-unfurl 400ms cubic-bezier(0.2, 1.4, 0.5, 1) both;
+  flex-wrap: wrap;
+}
+.app-shell .intention-delete-confirm > span:nth-child(2) {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  font-size: 12px;
+}
+.app-shell .intention-delete-confirm small {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.delete-quest-art {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  flex: 0 0 44px;
+  color: var(--play-rose);
+  background: color-mix(in srgb, var(--play-rose) 13%, transparent);
+  border-radius: 12px;
+}
+.app-shell .intention-delete-confirm button {
+  padding: 9px 14px;
+  font-weight: 800;
+  border: 1px solid hsl(var(--primary) / 0.22);
+  background: hsl(var(--card));
+  border-radius: 10px;
+  transition:
+    box-shadow 180ms,
+    transform 180ms;
+}
+.app-shell .intention-delete-confirm button:last-child {
+  background: var(--game-coral);
+  border-color: #a5513c;
+  color: #3c211e;
+  box-shadow: 0 3px 0 #7e403a44;
+}
+.app-shell .intention-delete-confirm button:hover {
+  animation: button-squish 450ms both;
+}
+.app-shell .intention-delete-confirm button:active {
+  transform: scale(0.94);
+}
+.app-shell .intention-editor {
+  padding: 18px;
+  border: 2px solid color-mix(in srgb, var(--play-sky) 40%, transparent);
+  border-radius: 14px;
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--play-sky) 9%, hsl(var(--card))),
+    hsl(var(--card)) 70%
+  );
+  animation: workshop-open 450ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+.app-shell .intention-editor-heading {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed hsl(var(--primary) / 0.2);
+}
+.editor-quest-crest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.editor-quest-crest > svg {
+  color: var(--play-sky);
+  box-sizing: content-box;
+  padding: 10px;
+  background: color-mix(in srgb, var(--play-sky) 12%, transparent);
+  border-radius: 12px;
+  animation: sword-ready 700ms both;
+}
+.editor-quest-crest > span {
+  display: grid;
+  gap: 3px;
+}
+.editor-quest-crest small {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--play-sky);
+  font-weight: 800;
+}
+.editor-quest-crest strong {
+  font: 750 22px var(--font-editorial);
+}
+.app-shell .intention-editor :is(input, textarea) {
+  border-radius: 10px;
+  padding: 11px 12px;
+  border: 1px solid hsl(var(--primary) / 0.23);
+  background: hsl(var(--background) / 0.7);
+  font-size: 13px;
+}
+.app-shell .intention-editor label {
+  font-size: 10px;
+  font-weight: 750;
+}
+.app-shell .intention-editor-footer > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  color: var(--play-gold);
+  font-weight: 800;
+}
+.app-shell .intention-editor-footer > span small {
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+.app-shell .intention-editor-footer > button {
+  border-radius: 10px;
+  font-weight: 800;
+  min-height: 37px;
+}
+.app-shell .intention-editor-footer > button:hover > svg {
+  animation: icon-victory 600ms both;
+}
+.app-shell .intention-editor-footer > button:last-child {
+  box-shadow: 0 3px 0 hsl(var(--primary) / 0.2);
+}
+.app-shell .intention-editing-context {
+  font-size: 10px;
+  padding: 9px 0;
+}
+.app-shell .activity-ledger {
+  border: 2px solid hsl(var(--primary) / 0.15);
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--game-blue) 9%, hsl(var(--card))),
+    hsl(var(--card)) 60%
+  );
+}
+.app-shell .activity-kicker {
+  color: var(--play-sky);
+  font-weight: 850;
+}
+.app-shell .activity-heading h2 {
+  font-weight: 750;
+}
+.app-shell .activity-open {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--play-sky) 10%, hsl(var(--card)));
+  color: var(--play-sky);
+}
+.app-shell .activity-event-icon {
+  background: color-mix(in srgb, var(--play-sky) 13%, transparent);
+  border-radius: 10px;
+}
+/* Wins have a real arrival, a stamp, and collectible reward tokens. */
+.quest-result {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 42px 18px 19px;
+  margin-top: 12px;
+  border: 2px solid #b39c52;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #f7e7ac, #f1eccd);
+  color: #244334;
+  box-shadow: 0 4px 0 #684d2030;
+  animation: win-arrives 550ms cubic-bezier(0.2, 1.35, 0.4, 1) both;
+  overflow: hidden;
+}
+.quest-result[data-reopened="true"] {
+  background: linear-gradient(120deg, #d4e8e7, #e5eddf);
+  border-color: #83aaa8;
+}
+.quest-result-medallion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  background: #275b40;
+  color: #f2e4af;
+  border-radius: 16px 16px 16px 5px;
+  border: 3px solid #ecce77;
+  transform: rotate(-8deg);
+  animation: quest-stamp 700ms both;
+}
+.quest-result[data-reopened="true"] .quest-result-medallion {
+  background: #397574;
+  border-color: #91c5c2;
+}
+.quest-result-copy {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.quest-result-copy small {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+.quest-result-copy strong {
+  font: 750 20px/1.2 var(--font-editorial);
+  overflow-wrap: anywhere;
+}
+.quest-result-copy > span {
+  font-size: 10px;
+}
+.quest-result-loot {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.quest-result-loot > span {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  border: 1px solid #b99f6155;
+  border-bottom: 3px solid #a6884240;
+  border-radius: 11px;
+  background: #fff9dd;
+  padding: 8px 11px;
+  font-size: 10px;
+  font-weight: 750;
+  animation: token-pop 700ms 150ms both;
+}
+.quest-result-loot > span:nth-child(2) {
+  background: #d4e5c6;
+  animation-delay: 250ms;
+}
+.quest-result-loot > span:nth-child(3) {
+  background: #d6d3ed;
+  animation-delay: 350ms;
+}
+.quest-result-loot b {
+  font: 900 24px var(--font-display);
+  letter-spacing: -1px;
+}
+.quest-result > button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #24433412;
+}
+.quest-result-debt {
+  flex-basis: 100%;
+  font-size: 10px;
+}
+.game-burst {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.game-burst i {
+  position: absolute;
+  width: 5px;
+  height: 10px;
+  border-radius: 1px;
+  background: #e4b750;
+  opacity: 0;
+  animation: game-confetti 950ms var(--delay) ease-out both;
+  transform: rotate(var(--angle));
+}
+.game-burst i:nth-child(3n) {
+  background: #77bc9a;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.game-burst i:nth-child(3n + 1) {
+  background: #c091d8;
+}
+.adventure-notification {
+  position: fixed;
+  z-index: 80;
+  bottom: 24px;
+  right: 24px;
+  width: min(520px, calc(100vw - 32px));
+  --play-gold: #dfbd7e;
+  --play-sky: #8dc5cc;
+}
+.adventure-notification .quest-result {
+  margin: 0;
+  box-shadow: 0 12px 45px #071b2460;
+}
+.game-notice {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 13px;
+  padding: 15px 38px 15px 15px;
+  border: 2px solid #88b197;
+  border-radius: 17px;
+  background: #f0efd8;
+  color: #254333;
+  box-shadow:
+    0 5px 0 #153c2b33,
+    0 14px 45px #071b2440;
+  animation: win-arrives 500ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.game-notice-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  background: #d6dfb9;
+  border-radius: 16px;
+}
+.game-notice-art > .rpg-icon {
+  animation: treasure-toss 800ms both;
+}
+.game-notice > div {
+  display: grid;
+  gap: 4px;
+}
+.game-notice small {
+  font-size: 8px;
+  letter-spacing: 1px;
+  font-weight: 850;
+}
+.game-notice strong {
+  font: 750 20px var(--font-editorial);
+}
+.game-notice > div > span {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.game-notice > button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+/* A medal reveal is its own little game scene. Portals have their own palette. */
+.milestone-award-dialog {
+  --play-gold: #ddbd72;
+  padding: 28px 28px 24px;
+  max-width: 460px;
+  text-align: center;
+  justify-items: center;
+  gap: 10px;
+  border: 2px solid #c4a45b;
+  border-radius: 30px;
+  background: radial-gradient(ellipse at 50% 0, #385945, #163b30 70%);
+  color: #f7efd8;
+  overflow: hidden;
+  box-shadow:
+    0 15px 0 #071d1b4d,
+    0 35px 90px #07171199;
+}
+.milestone-award-dialog > h2 {
+  font: 750 34px/1.08 var(--font-editorial);
+  max-width: 350px;
+  color: #fff2cb;
+}
+.milestone-award-dialog > p {
+  color: #d1dec6;
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 340px;
+}
+.award-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 200px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+.award-stage > .rpg-icon {
+  animation: medal-unlock 1100ms cubic-bezier(0.2, 1.2, 0.3, 1) both;
+  filter: drop-shadow(0 10px 5px #071b2266);
+}
+.award-rays {
+  position: absolute;
+  inset: -65px;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #ead09418 0deg 8deg, transparent 8deg 24deg);
+  mask-image: radial-gradient(#000, transparent 65%);
+  animation: award-rays 18s linear infinite;
+}
+.award-kicker {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #e5c67f;
+  animation: award-caption 750ms both;
+}
+.award-reference {
+  color: #aec9af;
+  font-size: 11px;
+}
+.milestone-award-dialog .atelier-button {
+  margin-top: 12px;
+  background: #e6bd64;
+  color: #223e2f;
+  border-color: #c49c4c;
+  font-size: 12px;
+  padding: 11px 19px;
+  min-height: 43px;
+}
+.award-more {
+  display: grid;
+  gap: 9px;
+  border-top: 1px solid #d4c08133;
+  padding-top: 13px;
+  width: 100%;
+  margin-top: 4px;
+}
+.award-more strong {
+  font-size: 11px;
+}
+.award-more > div {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.award-preview-note {
+  color: #b0c5b5;
+  font-size: 9px;
+}
+/* Illustrated guide flow */
+.game-guide-dialog {
+  max-width: 600px;
+  gap: 16px;
+  padding: 29px;
+  border: 2px solid hsl(var(--primary) / 0.4);
+  border-radius: 28px;
+  background: linear-gradient(150deg, hsl(var(--card)), hsl(var(--background)));
+}
+.game-guide-map {
+  display: flex;
+  gap: 8px;
+  margin-right: 18px;
+}
+.game-guide-map > button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  background: hsl(var(--primary) / 0.06);
+  color: hsl(var(--muted-foreground));
+}
+.game-guide-map > button[aria-current="step"] {
+  background: #e4bd62;
+  color: #264333;
+  border-color: #bd9149;
+  box-shadow: 0 3px 0 #8b652630;
+}
+.game-guide-map > button > i {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  border-radius: 50%;
+  padding: 2px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.game-guide-scene {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 140px;
+  height: 135px;
+  margin: 0 auto;
+}
+.guide-orbit {
+  position: absolute;
+  width: 116px;
+  height: 116px;
+  background: radial-gradient(ellipse, #d5b96644, transparent);
+  border: 1px dashed #c4a55977;
+  border-radius: 50%;
+  transform: rotate(-15deg);
+}
+.game-guide-scene > .rpg-icon {
+  animation: guide-reveal 650ms both;
+}
+.game-guide-scene > b {
+  position: absolute;
+  right: -3px;
+  bottom: 3px;
+  background: #e5be68;
+  color: #264333;
+  font: 900 15px var(--font-display);
+  padding: 5px 8px;
+  border-radius: 9px;
+  transform: rotate(8deg);
+}
+.game-guide-step {
+  animation: workshop-open 400ms both;
+}
+.game-guide-step > h2 {
+  font: 750 32px/1.1 var(--font-editorial);
+  margin: 8px 0 12px;
+}
+.game-guide-step > p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.game-guide-step ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 15px;
+}
+.game-guide-step li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  border-radius: 9px;
+  background: hsl(var(--primary) / 0.07);
+  font-size: 10px;
+  font-weight: 650;
+}
+.game-guide-step li > svg {
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+.game-guide-dialog > footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed hsl(var(--primary) / 0.25);
+  padding-top: 15px;
+}
+.guide-practice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-top: 13px;
+  border-radius: 12px;
+  background: #ddbd6b22;
+  font-size: 11px;
+}
+.guide-practice b {
+  font-size: 8px;
+  color: hsl(var(--primary));
+  margin-left: auto;
+}
+/* Profile and real branches */
+.app-shell .journey-page .journey-identity {
+  background: radial-gradient(circle at 90% 10%, #f3ce7225, transparent 45%), var(--profile-ink);
+  border: 2px solid #b8ce9c66;
+  border-radius: 29px 29px 29px 10px;
+  box-shadow: 0 7px 0 #0d251d44;
+}
+.app-shell .profile-contours {
+  opacity: 0.16;
+}
+.app-shell .profile-portrait:hover > .rpg-icon {
+  animation: crest-cheer 850ms both;
+}
+.app-shell .profile-featured {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+.app-shell .profile-featured > .profile-trophies-link {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  height: auto;
+  font: 800 9px var(--font-display);
+  color: #e4ca87;
+  padding-bottom: 7px;
+}
+.app-shell .profile-featured .tooltip-anchor > a:hover .rpg-icon {
+  animation: medal-flourish 900ms both;
+}
+.app-shell .profile-pin-picker > p {
+  font-size: 15px;
+  font-weight: 850;
+  display: flex;
+  justify-content: space-between;
+}
+.app-shell .profile-pin-picker > p > small {
+  font-size: 11px;
+  color: var(--play-gold);
+}
+.app-shell .profile-pin-picker .profile-pin-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0;
+}
+.app-shell .profile-pin-slots > button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  gap: 5px;
+  min-height: 100px;
+  padding: 10px;
+  border: 2px dashed hsl(var(--primary) / 0.24);
+  border-radius: 14px;
+  background: hsl(var(--primary) / 0.04);
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+}
+.app-shell .profile-pin-slots > button:has(.rpg-icon) {
+  border-style: solid;
+  border-color: var(--play-gold);
+  color: hsl(var(--foreground));
+  background: color-mix(in srgb, var(--play-gold) 10%, transparent);
+}
+.app-shell .profile-pin-slots > button > svg:last-child:not(:first-child) {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.app-shell .profile-pin-picker > div:not(.profile-pin-slots) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 350px;
+  overflow: auto;
+  padding: 8px 2px;
+}
+.app-shell .profile-pin-picker > div:not(.profile-pin-slots) > button {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  background: hsl(var(--primary) / 0.04);
+  border: 1px solid hsl(var(--primary) / 0.14);
+  border-radius: 11px;
+  padding: 8px 22px 8px 7px;
+  min-width: 0;
+  text-align: left;
+}
+.app-shell .profile-pin-picker button > span {
+  font-size: 10px;
+  line-height: 1.4;
+}
+.app-shell .profile-pin-picker button small {
+  display: block;
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 3px;
+}
+.app-shell .profile-pin-picker button > i {
+  position: absolute;
+  top: 7px;
+  right: 6px;
+  color: var(--play-gold);
+}
+.app-shell .profile-pin-picker button[aria-pressed="true"] {
+  border-color: var(--play-gold);
+  background: color-mix(in srgb, var(--play-gold) 10%, transparent);
+}
+.app-shell .profile-pin-picker button[aria-pressed="true"] > .rpg-icon {
+  animation: medal-flourish 700ms both;
+}
+.app-shell .profile-pin-picker > .folio-search {
+  margin-bottom: 10px;
+}
+.app-shell .journey-section-links {
+  position: sticky;
+  top: calc(var(--workspace-header-height, 80px) + 8px);
+  z-index: 25;
+  box-shadow: 0 4px 18px var(--game-shadow);
+  border: 2px solid hsl(var(--primary) / 0.25);
+  backdrop-filter: blur(14px);
+  background: hsl(var(--card) / 0.96);
+}
+.app-shell .journey-section-links > a {
+  flex: 1;
+  justify-content: center;
+  font-weight: 850;
+}
+.app-shell .journey-section-links > a:hover {
+  transform: none;
+}
+.app-shell .journey-section-links > a:hover svg {
+  animation: icon-victory 650ms both;
+}
+.app-shell .journey-page :is(#vocation, #equipment, #companions) {
+  scroll-margin-top: 165px;
+}
+.app-shell .journey-discovery {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  margin: -5px 0;
+}
+.app-shell .journey-discovery > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  font-size: 9px;
+  border: 1px solid hsl(var(--primary) / 0.17);
+  border-radius: 8px;
+  background: hsl(var(--primary) / 0.04);
+}
+.app-shell .journey-loadout {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--game-lilac) 8%, hsl(var(--card))),
+    hsl(var(--card))
+  );
+}
+.app-shell .loadout-slot:hover {
+  transform: none;
+}
+.app-shell .loadout-slot:hover > .rpg-icon {
+  animation: sword-ready 800ms both;
+}
+.app-shell .vocation-workbench {
+  display: block;
+}
+.app-shell .vocation-workbench > .vocation-path {
+  display: none;
+}
+/* A compact horizontal tree, with connected branches and a bounded catalog viewport. */
+.job-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.job-map-heading > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.job-map-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--play-gold);
+}
+.job-map-heading > button {
+  min-height: 28px;
+  padding: 5px 8px;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 7px;
+  color: hsl(var(--primary));
+  font-size: 9px;
+}
+.job-path-map {
+  overflow: auto;
+  max-height: 224px;
+  height: 224px;
+  padding: 12px;
+  margin: 0;
+  border: 1px solid hsl(var(--primary) / 0.12);
+  border-radius: 13px;
+  background: hsl(var(--primary) / 0.025);
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary) / 0.25) transparent;
+  scroll-padding: 12px;
+}
+.job-path-map ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  gap: 8px;
+  min-width: max-content;
+  padding: 0;
+  margin: 0;
+}
+.job-path-map li {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  align-items: center;
+  gap: 24px;
+}
+.job-path-map li > ul::before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 12px;
+  top: 50%;
+  left: -24px;
+  background: hsl(var(--primary) / 0.28);
+}
+.job-path-map li > ul > li::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 2px;
+  left: -12px;
+  top: 50%;
+  background: hsl(var(--primary) / 0.28);
+}
+.job-path-map li > ul > li::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  left: -12px;
+  top: -4px;
+  bottom: -4px;
+  background: hsl(var(--primary) / 0.28);
+}
+.job-path-map li > ul > li:first-child::after {
+  top: 50%;
+}
+.job-path-map li > ul > li:last-child::after {
+  bottom: 50%;
+}
+.job-path-map li > ul > li:only-child::after {
+  display: none;
+}
+.job-path-map button {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 10px;
+  align-items: center;
+  position: relative;
+  text-align: left;
+  gap: 6px;
+  width: 146px;
+  min-width: 146px;
+  min-height: 48px;
+  padding: 7px 9px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 11px;
+  color: hsl(var(--foreground));
+  background: hsl(var(--card));
+  box-shadow: 0 2px 0 var(--game-shadow);
+}
+.job-path-map button > span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.job-path-map button strong {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.job-path-map button small {
+  font-size: 7px;
+  font-weight: 650;
+  color: hsl(var(--muted-foreground));
+  letter-spacing: 0.3px;
+}
+.job-path-map button[data-current="true"] {
+  background: #e4bc67;
+  border-color: #b08641;
+  color: #294333;
+}
+.job-path-map button[data-current="true"] small {
+  color: #415832;
+}
+.job-path-map button[data-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px dashed var(--play-gold);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.job-path-map button[data-locked="true"] {
+  border-style: dashed;
+}
+.job-path-map button[data-locked="true"] img {
+  opacity: 0.65;
+}
+.job-path-map button:hover > img {
+  animation: crest-cheer 750ms both;
+}
+.job-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 8px 0 14px;
+}
+.job-breadcrumb > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--play-gold);
+}
+.app-shell .vocation-banner {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--game-gold) 10%, hsl(var(--card))),
+    hsl(var(--card))
+  );
+  border-radius: 18px;
+}
+.app-shell .vocation-skill {
+  grid-template-columns: 43px minmax(0, 1fr) auto;
+  align-items: center;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  box-shadow: 0 3px 0 var(--game-shadow);
+}
+.app-shell .vocation-skill > button,
+.app-shell .vocation-skill > .skill-learned {
+  grid-column: auto;
+}
+.app-shell .vocation-skill:hover > img {
+  animation: skill-pulse 700ms both;
+}
+/* The supply has a shopfront, little pedestals, and an inspectable inventory. */
+.shop-welcome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  margin-bottom: 16px;
+  border-radius: 17px;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--game-gold) 22%, hsl(var(--card))),
+    color-mix(in srgb, var(--game-teal) 9%, hsl(var(--card)))
+  );
+  border: 1px solid color-mix(in srgb, var(--game-gold) 36%, transparent);
+}
+.shop-chest {
+  flex-shrink: 0;
+  width: 75px;
+  display: grid;
+  place-items: center;
+}
+.shop-welcome > div:nth-child(2) {
+  flex: 1;
+}
+.shop-welcome span {
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--play-gold);
+}
+.shop-welcome strong {
+  display: block;
+  font: 750 24px var(--font-editorial);
+  margin: 3px 0 5px;
+}
+.shop-welcome p {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.shop-slot-meter {
+  display: flex;
+  gap: 4px;
+}
+.shop-slot-meter i {
+  height: 19px;
+  width: 8px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  border-radius: 3px;
+  transform: skew(-10deg);
+}
+.shop-slot-meter i[data-filled="true"] {
+  background: var(--game-teal);
+  border-color: #399276;
+}
+.app-shell .cabinet-toolbar .folio-tabs {
+  border: 0;
+  background: none;
+  padding: 0;
+  gap: 3px;
+}
+.app-shell .cabinet-toolbar .folio-tabs > button {
+  font-size: 10px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 8px;
+  color: hsl(var(--muted-foreground));
+}
+.app-shell .cabinet-toolbar .folio-tabs > button[aria-pressed="true"] {
+  color: var(--play-gold);
+  background: color-mix(in srgb, var(--play-gold) 9%, transparent);
+  box-shadow: inset 0 -2px var(--play-gold);
+}
+.app-shell .cabinet-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.app-shell .cabinet-item {
+  --item-color: var(--game-gold);
+  padding: 13px;
+  border-radius: 19px 19px 13px 13px;
+  border: 2px solid hsl(var(--primary) / 0.13);
+  background: hsl(var(--card));
+  box-shadow: 0 4px 0 var(--game-shadow);
+}
+.app-shell .cabinet-item:nth-child(3n + 2) {
+  --item-color: var(--game-blue);
+}
+.app-shell .cabinet-item:nth-child(3n + 3) {
+  --item-color: var(--game-lilac);
+}
+.app-shell .cabinet-item:hover {
+  transform: none;
+  border-color: color-mix(in srgb, var(--item-color) 60%, transparent);
+}
+.app-shell .cabinet-item[data-equipped="true"] {
+  --item-color: var(--game-teal);
+  border-color: #5a9e7e;
+}
+.app-shell .cabinet-item-heading > span:first-child {
+  text-transform: uppercase;
+  font-size: 8px;
+  letter-spacing: 0.8px;
+  color: var(--play-gold);
+}
+.app-shell .cabinet-item-heading > span:last-child {
+  font-size: 8px;
+}
+.app-shell .cabinet-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  flex: 1;
+}
+.app-shell .cabinet-art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: 88px;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    color-mix(in srgb, var(--item-color) 20%, transparent),
+    transparent 67%
+  );
+  border: 0;
+}
+.app-shell .cabinet-art::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 24%;
+  right: 24%;
+  height: 13px;
+  background: color-mix(in srgb, var(--item-color) 22%, transparent);
+  border-radius: 50%;
+  transform: scaleX(0.8);
+}
+.app-shell .cabinet-art > img {
+  position: relative;
+  z-index: 1;
+}
+.app-shell .cabinet-item:hover .cabinet-art > img {
+  transform: none;
+  animation: treasure-toss 900ms both;
+}
+.app-shell .cabinet-item h3 {
+  font: 850 14px var(--font-display);
+}
+.app-shell .cabinet-item-main p {
+  font-size: 10px;
+  line-height: 1.6;
+  max-width: 230px;
+  margin: 5px auto 0;
+}
+.app-shell .cabinet-item footer {
+  border-top: 1px dashed hsl(var(--primary) / 0.18);
+  padding-top: 10px;
+  margin-top: 13px;
+  gap: 8px;
+}
+.app-shell .cabinet-item footer > .atelier-button {
+  flex: 1;
+  font-size: 10px;
+}
+.app-shell .cabinet-confirm {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  align-content: center;
+  padding: 17px;
+  margin: 0;
+  overflow: auto;
+  background: color-mix(in srgb, var(--play-gold) 10%, hsl(var(--card)));
+  border: 1px solid var(--play-gold);
+  border-radius: 16px 16px 10px 10px;
+  animation: workshop-open 350ms both;
+}
+.app-shell .cabinet-item[data-confirming] > :not(.cabinet-confirm) {
+  visibility: hidden;
+}
+.app-shell .cabinet-confirm > button:first-child {
+  top: 7px;
+  right: 7px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.cabinet-confirm > button:first-child:hover {
+  background: hsl(var(--primary) / 0.12);
+}
+.cabinet-confirm-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 10px;
+}
+.cabinet-confirm-heading > img {
+  flex: none;
+}
+.cabinet-confirm-heading > span {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.cabinet-confirm-heading small {
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.cabinet-confirm-heading strong {
+  font: 800 14px var(--font-display);
+  overflow-wrap: anywhere;
+}
+.item-inspection {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 15px 40px 15px 19px;
+  margin-bottom: 16px;
+  position: relative;
+  border: 2px solid var(--play-gold);
+  background: color-mix(in srgb, var(--play-gold) 12%, hsl(var(--card)));
+  border-radius: 18px;
+  animation: workshop-open 450ms both;
+}
+.item-inspection > img {
+  flex-shrink: 0;
+  animation: sword-ready 700ms both;
+}
+.item-inspection > div {
+  min-width: 0;
+}
+.item-inspection h3 {
+  font: 800 26px var(--font-editorial);
+  margin: 4px 0 6px;
+}
+.item-inspection span,
+.item-inspection small {
+  font-size: 9px;
+  color: var(--play-gold);
+  font-weight: 750;
+}
+.item-inspection p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+.item-inspection > button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+/* Community looks like a party lobby with invitations, rather than a directory. */
+.app-shell .party-camp {
+  position: relative;
+  border: 2px solid #b0c49266;
+  border-radius: 27px;
+  background: radial-gradient(ellipse at 85% 0, #d5bf5f25, transparent 65%), #244b3d;
+  color: #f3efd6;
+  box-shadow: 0 6px 0 var(--game-shadow);
+  padding: 25px;
+  gap: 25px;
+  overflow: hidden;
+}
+.app-shell .party-camp h2 {
+  font: 800 35px/1.05 var(--font-editorial);
+}
+.app-shell .party-camp .atelier-eyebrow {
+  color: #e8c879;
+}
+.app-shell .party-camp-copy > p {
+  color: #bed2b7;
+}
+.app-shell .party-counts > span {
+  background: #102e264d;
+  border: 1px solid #bad3ac33;
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 9px;
+}
+.app-shell .party-member > div {
+  border-radius: 22px 22px 12px 12px;
+  border: 2px solid #c5c68a55;
+  background: #143b30;
+  box-shadow: 0 5px 0 #112c2677;
+}
+.app-shell .party-member:first-child > div {
+  background: #f4cf7f;
+  border-color: #c49948;
+}
+.app-shell .party-member > span {
+  color: #e2e8cf;
+  font-size: 10px;
+  font-weight: 800;
+}
+.app-shell .party-member:hover {
+  transform: none;
+}
+.app-shell .party-member:hover img {
+  animation: crest-cheer 800ms both;
+}
+.app-shell .party-invite > div {
+  background: #d9e5c6;
+  color: #2f563d;
+  border-style: dashed;
+  border-color: #b6c993;
+}
+.app-shell .party-invite:hover > div > svg {
+  animation: icon-victory 700ms both;
+}
+.party-lobby-sign {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: #b6d2b0;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.party-lobby-sign i {
+  width: 6px;
+  height: 6px;
+  background: #d9c575;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #e4c57466;
+}
+.app-shell .connection-desk {
+  border-radius: 22px;
+  border: 2px solid color-mix(in srgb, var(--play-sky) 35%, transparent);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--game-blue) 11%, hsl(var(--card))),
+    hsl(var(--card))
+  );
+}
+.app-shell .connection-id h2 {
+  font-weight: 750;
+}
+.app-shell .connection-id > div:last-child {
+  background: hsl(var(--background) / 0.55);
+  border: 1px dashed var(--play-sky);
+  border-radius: 13px;
+  padding: 10px 12px;
+}
+.app-shell .connection-id code {
+  color: var(--play-sky);
+  font-weight: 850;
+}
+.app-shell .traveller-grid {
+  gap: 15px;
+}
+.app-shell .traveller-card {
+  --companion-color: var(--game-blue);
+  padding: 18px;
+  border: 2px solid color-mix(in srgb, var(--companion-color) 24%, transparent);
+  border-radius: 21px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--companion-color) 9%, hsl(var(--card))),
+    hsl(var(--card)) 70%
+  );
+  box-shadow: 0 4px 0 var(--game-shadow);
+}
+.app-shell .traveller-card:nth-child(3n + 2) {
+  --companion-color: var(--game-lilac);
+}
+.app-shell .traveller-card:nth-child(3n + 3) {
+  --companion-color: var(--game-coral);
+}
+.app-shell .traveller-portrait {
+  background: color-mix(in srgb, var(--companion-color) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--companion-color) 30%, transparent);
+  border-radius: 22px 22px 13px 13px;
+}
+.app-shell .traveller-portrait > span {
+  font-weight: 900;
+}
+.app-shell .traveller-card:hover .traveller-portrait > img {
+  animation: crest-cheer 800ms both;
+}
+.app-shell .traveller-identity h3 {
+  font: 850 19px var(--font-display);
+}
+.traveller-player-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 9px;
+  color: var(--play-sky);
+}
+.traveller-player-stats > span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+/* A trophy cabinet with small stages and visible progress. */
+.app-shell .milestone-cabinet {
+  border: 2px solid #c6ad6466;
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 100% 0, #d3b25b22, transparent 70%), hsl(var(--card));
+  box-shadow: 0 6px 0 var(--game-shadow);
+}
+.app-shell .milestone-cabinet-count > strong {
+  font-weight: 900;
+  color: var(--play-gold);
+}
+.app-shell .milestone-collection-display > div {
+  align-items: center;
+}
+.app-shell .milestone-collection-display button {
+  background: radial-gradient(ellipse, #d1b87425, transparent 70%);
+  padding: 6px;
+  border-radius: 15px;
+}
+.app-shell .milestone-collection-display button:hover > img {
+  animation: medal-flourish 850ms both;
+}
+.medal-preview-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px dashed hsl(var(--primary) / 0.23);
+  border-radius: 12px;
+  font-size: 10px;
+  color: var(--play-gold);
+}
+.medal-preview-controls .choice-select-trigger {
+  width: 220px;
+  max-width: 100%;
+  min-height: 31px;
+  font-size: 10px;
+}
+.medal-preview-controls small {
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+}
+.app-shell .milestone-next > div:last-child > .tooltip-anchor {
+  min-width: 0;
+  flex: 1;
+}
+.app-shell .milestone-next .tooltip-anchor > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  background: color-mix(in srgb, var(--game-lilac) 7%, hsl(var(--card)));
+  border: 1px solid color-mix(in srgb, var(--game-lilac) 30%, transparent);
+  border-radius: 14px;
+}
+.app-shell .milestone-next .tooltip-anchor > button > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.app-shell .milestone-next strong {
+  font-size: 11px;
+}
+.app-shell .milestone-next small {
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.app-shell .milestone-next b {
+  font-size: 13px;
+  color: var(--play-violet);
+}
+.app-shell .milestone-thread > header {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--play-gold) 13%, transparent),
+    transparent
+  );
+  border-radius: 13px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--play-gold);
+}
+.app-shell .milestone-thread > header h2 {
+  font-weight: 750;
+}
+.app-shell .medal-grid {
+  gap: 15px;
+}
+.app-shell .medal-record {
+  --medal-tint: var(--game-teal);
+  border-radius: 22px;
+  border: 2px solid hsl(var(--primary) / 0.13);
+  background: hsl(var(--card));
+  box-shadow: 0 4px 0 var(--game-shadow);
+  overflow: hidden;
+}
+.app-shell .medal-record[data-tier="3"] {
+  --medal-tint: var(--game-blue);
+}
+.app-shell .medal-record[data-tier="4"] {
+  --medal-tint: var(--game-lilac);
+}
+.app-shell .medal-record[data-tier="5"] {
+  --medal-tint: var(--game-gold);
+}
+.app-shell .medal-record[data-tier="6"] {
+  --medal-tint: var(--game-coral);
+}
+.app-shell .medal-record[data-earned="true"] {
+  border-color: color-mix(in srgb, var(--medal-tint) 60%, transparent);
+}
+.app-shell .medal-record .medal-art {
+  position: relative;
+  width: 100%;
+  height: 125px;
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in srgb, var(--medal-tint) 19%, transparent),
+    transparent 70%
+  );
+}
+.app-shell .medal-art > span {
+  position: absolute;
+  inset: 12px auto auto 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  width: 95px;
+  height: 95px;
+  border: 1px dashed color-mix(in srgb, var(--medal-tint) 28%, transparent);
+  border-radius: 50%;
+}
+.app-shell .medal-record:hover {
+  transform: none;
+}
+.app-shell .medal-record:hover .medal-art > img {
+  animation: medal-flourish 900ms both;
+}
+.app-shell .medal-record[data-earned="true"] .medal-art > i {
+  background: var(--medal-tint);
+  color: #254333;
+  box-shadow: 0 3px 0 #24433320;
+}
+.app-shell .medal-art > i {
+  right: auto;
+  left: calc(50% + 29px);
+  bottom: 18px;
+  width: 21px;
+  height: 21px;
+}
+.app-shell .medal-copy h3 {
+  font: 850 16px/1.3 var(--font-display);
+}
+.app-shell .medal-copy > div > span:first-child {
+  font-weight: 850;
+  color: var(--play-gold);
+}
+.app-shell .medal-copy p {
+  font-size: 11px;
+  line-height: 1.65;
+}
+.app-shell .medal-record footer {
+  border-top: 1px dashed hsl(var(--primary) / 0.17);
+}
+.app-shell .medal-progress {
+  height: 7px;
+  border-radius: 3px;
+}
+.app-shell .medal-progress > span {
+  background: var(--medal-tint);
+}
+/* Completed quests become victory tickets on a continuous timeline. */
+.app-shell .archive-ledger {
+  border: 2px solid hsl(var(--primary) / 0.14);
+  border-radius: 23px;
+  padding: 19px;
+  background: hsl(var(--card) / 0.7);
+}
+.app-shell .archive-entry {
+  position: relative;
+  gap: 15px;
+  padding: 8px 0;
+}
+.app-shell .archive-date-stamp {
+  position: relative;
+  padding-top: 11px;
+}
+.app-shell .archive-date-stamp > strong {
+  font: 900 24px var(--font-display);
+  background: color-mix(in srgb, var(--game-gold) 15%, hsl(var(--card)));
+  border: 1px solid color-mix(in srgb, var(--play-gold) 30%, transparent);
+  padding: 7px 10px;
+  border-radius: 11px 11px 11px 3px;
+  box-shadow: 2px 3px 0 var(--game-shadow);
+}
+.app-shell .archive-date-stamp > span {
+  font-size: 8px;
+  margin-top: 3px;
+}
+.app-shell .archive-entry .archive-mark {
+  color: #2a5b3c;
+  border: 2px solid #82af8d;
+  background: #d6e6c7;
+  border-radius: 10px;
+}
+.app-shell .archive-entry:hover .archive-mark > svg {
+  animation: quest-check 650ms both;
+}
+/* Settings is a player's passport and a small control desk. */
+.app-shell .settings-passport {
+  border-radius: 24px 24px 24px 10px;
+  border: 2px solid #a7bd8377;
+  background: linear-gradient(130deg, #345d44, #1c4437);
+  color: #f4efd5;
+  padding: 23px;
+  box-shadow: 0 5px 0 var(--game-shadow);
+}
+.app-shell .settings-passport .settings-card-label {
+  color: #e6c87e;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+}
+.app-shell .settings-player-crest {
+  border-radius: 19px;
+  background: #143728;
+  border: 1px solid #c4d19b55;
+}
+.app-shell .settings-player-crest:hover img {
+  animation: crest-cheer 850ms both;
+}
+.app-shell .settings-player h2 {
+  font: 800 23px var(--font-display);
+}
+.app-shell .settings-player > div:last-child > span {
+  color: #d1c58a;
+  font-size: 11px;
+}
+.settings-passport-id {
+  display: inline-flex;
+  font: 750 10px monospace;
+  color: #d7ddaf;
+  border: 1px dashed #c1d19855;
+  background: #0a2c2822;
+  padding: 6px 9px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+.app-shell .settings-email {
+  color: #b6cebb;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+.app-shell .settings-connection {
+  color: #c1d8b2;
+}
+.app-shell .settings-account-actions .atelier-button {
+  background: #e3c777;
+  color: #254333;
+  border-color: #d1b466;
+  box-shadow: 0 3px 0 #0a261a44;
+}
+.app-shell .settings-account-actions .settings-logout {
+  background: #183b30;
+  color: #e1e6c7;
+  border-color: #b3c99744;
+}
+.app-shell .settings-account-actions > p {
+  color: #a9c4ae;
+}
+.app-shell .settings-safety {
+  border: 1px solid color-mix(in srgb, var(--play-rose) 35%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--play-rose) 5%, hsl(var(--card)));
+  scroll-margin-top: 110px;
+}
+.app-shell .account-delete-confirm {
+  background: color-mix(in srgb, var(--play-rose) 8%, hsl(var(--card)));
+  border-radius: 0 0 17px 17px;
+}
+.app-shell .account-delete-confirm .folio-field > strong {
+  color: var(--play-rose);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  background: hsl(var(--background) / 0.6);
+  border: 1px dashed color-mix(in srgb, var(--play-rose) 35%, transparent);
+  padding: 8px;
+  border-radius: 8px;
+}
+.app-shell .hold-delete-button {
+  border: 2px solid #d18d7a;
+  background: #edb5a222;
+  color: #a94532;
+  min-height: 48px;
+  border-radius: 12px;
+}
+.dark .app-shell .hold-delete-button {
+  background: #6e3933;
+  border-color: #df9686;
+  color: #ffe1ce;
+}
+.app-shell .hold-delete-button:disabled {
+  opacity: 0.65;
+}
+.app-shell .hold-delete-button:enabled {
+  background: #b25542;
+  color: #fff1dc;
+  border-color: #db9d87;
+  box-shadow: 0 4px 0 #632e2766;
+}
+.app-shell .hold-delete-button:enabled:hover > svg {
+  animation: icon-victory 650ms both;
+}
+.app-shell .hold-delete-button > span {
+  background: #f6d59c66;
+}
+.app-shell .feedback-categories > button {
+  --choice-color: var(--game-coral);
+  border-radius: 14px;
+  border: 2px solid hsl(var(--primary) / 0.13);
+  background: color-mix(in srgb, var(--choice-color) 6%, hsl(var(--card)));
+}
+.app-shell .feedback-categories > button:nth-child(2) {
+  --choice-color: var(--game-gold);
+}
+.app-shell .feedback-categories > button:nth-child(3) {
+  --choice-color: var(--game-lilac);
+}
+.app-shell .feedback-categories > button:nth-child(4) {
+  --choice-color: var(--game-blue);
+}
+.app-shell .feedback-categories > button[aria-checked="true"] {
+  border-color: color-mix(in srgb, var(--choice-color) 65%, transparent);
+  background: color-mix(in srgb, var(--choice-color) 13%, hsl(var(--card)));
+}
+.app-shell .feedback-categories > button:hover > svg {
+  animation: icon-victory 700ms both;
+}
+.app-shell .feedback-studio {
+  border-radius: 22px;
+  border: 2px solid hsl(var(--primary) / 0.17);
+}
+.app-shell .feedback-form-leaf .folio-heading h2 {
+  font-weight: 800;
+}
+.app-shell .settings-bible {
+  border-radius: 17px;
+  border: 2px solid color-mix(in srgb, var(--play-sky) 25%, transparent);
+  background: color-mix(in srgb, var(--game-blue) 6%, hsl(var(--card)));
+}
+.app-shell .settings-section-icon {
+  background: color-mix(in srgb, var(--game-blue) 15%, transparent);
+  border-radius: 12px;
+}
+/* Journal and planner inherit the same energy without losing writing space. */
+.app-shell .devotion-rhythm {
+  border: 2px solid color-mix(in srgb, var(--play-gold) 30%, transparent);
+  border-radius: 23px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--game-gold) 15%, hsl(var(--card))),
+    color-mix(in srgb, var(--game-coral) 5%, hsl(var(--card)))
+  );
+}
+.app-shell .devotion-flame-mark:hover svg {
+  animation: flame-dance 800ms both;
+}
+.app-shell .devotion-streak-beads > span[data-done="true"] {
+  border-radius: 7px;
+}
+.app-shell .journal-page-heading h2 {
+  font-weight: 750;
+}
+.app-shell .devotion-writing {
+  border: 2px solid hsl(var(--primary) / 0.18);
+  border-radius: 23px;
+  box-shadow: 0 5px 0 var(--game-shadow);
+}
+.app-shell .goal-composer {
+  border: 2px solid color-mix(in srgb, var(--play-sky) 40%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--game-blue) 8%, hsl(var(--card))),
+    hsl(var(--card))
+  );
+}
+.app-shell .composer-scopes > button:hover > svg {
+  animation: icon-victory 650ms both;
+}
+/* A quiet footer belongs beneath the page, outside its cards. */
+.app-shell .app-workspace {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.app-shell .workspace-header {
+  flex-shrink: 0;
+}
+.app-shell .app-content {
+  flex: 1 0 auto;
+  min-height: 0;
+  padding-bottom: 32px;
+}
+.app-shell .app-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 30px;
+  margin: 0 var(--workspace-gutter);
+  padding: 16px 0 18px;
+  border-top: 1px solid hsl(var(--primary) / 0.15);
+  color: hsl(var(--muted-foreground));
+  background: none;
+}
+.app-footer-verse {
+  min-width: 0;
+}
+.app-footer-verse > p {
+  max-width: 660px;
+  font: italic 450 12px/1.6 var(--font-editorial);
+  color: hsl(var(--foreground) / 0.75);
+  text-wrap: pretty;
+}
+.app-footer-verse em {
+  font-style: inherit;
+  color: hsl(var(--primary));
+}
+.app-footer-verse > cite {
+  display: block;
+  margin-top: 5px;
+  font: 650 8px var(--font-display);
+  letter-spacing: 0.7px;
+  color: hsl(var(--muted-foreground));
+}
+.app-footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  font-size: 8px;
+}
+.app-footer-meta > a {
+  min-height: 24px;
+}
+/* Custom motion: anticipation, overshoot, settling, and different object behaviours. */
+@keyframes loot-shine {
+  to {
+    transform: translateX(90%);
+  }
+}
+@keyframes icon-victory {
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: translateY(2px) scale(1.2, 0.7);
+  }
+  43% {
+    transform: translateY(-6px) rotate(-14deg) scale(0.85, 1.18);
+  }
+  65% {
+    transform: translateY(1px) rotate(8deg) scale(1.12, 0.86);
+  }
+  83% {
+    transform: translateY(-2px) scale(0.97, 1.04);
+  }
+}
+@keyframes crest-cheer {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(1.12, 0.85);
+  }
+  48% {
+    transform: translateY(-10px) rotate(-9deg) scale(0.9, 1.12);
+  }
+  67% {
+    transform: translateY(2px) rotate(5deg) scale(1.08, 0.9);
+  }
+  83% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes treasure-toss {
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: translateY(4px) rotate(-9deg);
+  }
+  45% {
+    transform: translateY(-14px) rotate(12deg) scale(1.12);
+  }
+  68% {
+    transform: translateY(2px) rotate(-4deg) scale(1.06, 0.92);
+  }
+  84% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes medal-flourish {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(-13deg) scale(0.94);
+  }
+  48% {
+    transform: translateY(-9px) rotate(9deg) scale(1.16);
+    filter: drop-shadow(0 4px 6px #e5c26766);
+  }
+  70% {
+    transform: rotate(-4deg) scale(1.03);
+  }
+}
+@keyframes sword-ready {
+  0%,
+  100% {
+    transform: none;
+  }
+  22% {
+    transform: translate(-6px, 5px) rotate(-24deg);
+  }
+  51% {
+    transform: translate(6px, -9px) rotate(16deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes skill-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 7px #b9d69d25;
+  }
+  62% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 15px #b9d69d00;
+  }
+}
+@keyframes arrow-dash {
+  20% {
+    transform: translateX(-4px);
+  }
+  55% {
+    transform: translateX(7px);
+  }
+  85% {
+    transform: translateX(-1px);
+  }
+}
+@keyframes tally-wobble {
+  20% {
+    transform: rotate(-12deg) scale(1.05, 0.92);
+  }
+  55% {
+    transform: rotate(7deg) scale(0.95, 1.06);
+  }
+  80% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes control-switch {
+  25% {
+    transform: scaleX(1.2);
+  }
+  50% {
+    transform: scaleX(0.85) rotate(180deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+@keyframes button-squish {
+  30% {
+    transform: scale(1.08, 0.9);
+  }
+  65% {
+    transform: scale(0.97, 1.04);
+  }
+}
+@keyframes notice-unfurl {
+  from {
+    opacity: 0;
+    transform: scaleX(0.85) scaleY(0.7);
+    transform-origin: left center;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes workshop-open {
+  from {
+    opacity: 0;
+    transform: scale(0.96, 0.88);
+    transform-origin: center top;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes win-arrives {
+  from {
+    opacity: 0;
+    transform: translateX(28px) rotate(3deg) scale(0.92);
+  }
+  65% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes quest-stamp {
+  0% {
+    transform: rotate(-25deg) scale(2.2);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.85);
+  }
+  68% {
+    transform: rotate(-8deg) scale(1.12);
+  }
+  100% {
+    transform: rotate(-8deg) scale(1);
+  }
+}
+@keyframes token-pop {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.3);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes game-confetti {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-12px) scale(0.2);
+  }
+  15% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--angle) + 35deg)) translateY(-100px) scale(0.6);
+  }
+}
+@keyframes medal-unlock {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) rotate(-25deg) scale(0.2);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-12px) rotate(12deg) scale(1.12);
+  }
+  55% {
+    transform: translateY(5px) rotate(-6deg) scale(0.96);
+  }
+  77% {
+    transform: translateY(-4px) rotate(2deg) scale(1.03);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes award-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes award-caption {
+  from {
+    letter-spacing: 6px;
+    opacity: 0;
+  }
+  to {
+    letter-spacing: 2px;
+    opacity: 1;
+  }
+}
+@keyframes guide-reveal {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) scale(0.3);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1.1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes quest-check {
+  20% {
+    transform: scale(0.55) rotate(-15deg);
+  }
+  60% {
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes flame-dance {
+  20% {
+    transform: scale(0.8, 1.3) rotate(-6deg);
+  }
+  50% {
+    transform: scale(1.2, 0.9) rotate(8deg);
+  }
+  75% {
+    transform: scale(0.93, 1.1);
+  }
+}
+@media (max-width: 1150px) {
+  .app-shell .cabinet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-shell .profile-pin-picker > div:not(.profile-pin-slots) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shop-slot-meter {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .app-shell .journey-section-links {
+    top: 78px;
+  }
+  .adventure-notification {
+    bottom: 90px;
+    right: 16px;
+  }
+  .app-shell .milestone-next > div:last-child {
+    flex-wrap: wrap;
+  }
+  .app-shell .milestone-next > div:last-child > .tooltip-anchor {
+    flex-basis: 45%;
+  }
+}
+@media (max-width: 620px) {
+  .app-shell .chapter-intro h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+  .app-shell .intention-heading {
+    padding: 17px 12px 14px;
+    gap: 10px;
+  }
+  .app-shell .intention-heading h2 {
+    font-size: 26px;
+  }
+  .app-shell .intention-workspace {
+    padding: 0 9px 9px;
+  }
+  .app-shell .intention-add {
+    font-size: 10px;
+    padding-right: 9px;
+    gap: 4px;
+  }
+  .app-shell .intention-tally {
+    flex-basis: 47px;
+    width: 47px;
+    height: 54px;
+    margin-left: 0;
+  }
+  .app-shell .intention-tally strong {
+    font-size: 26px;
+  }
+  .app-shell .intention-editor {
+    padding: 13px;
+  }
+  .editor-quest-crest strong {
+    font-size: 20px;
+  }
+  .quest-result {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 32px 15px 13px;
+  }
+  .quest-result-medallion {
+    width: 41px;
+    height: 41px;
+    flex-basis: 41px;
+  }
+  .quest-result-copy strong {
+    font-size: 18px;
+  }
+  .quest-result-copy small {
+    font-size: 8px;
+  }
+  .quest-result-loot {
+    padding-left: 51px;
+    flex-basis: 100%;
+  }
+  .quest-result-loot > span {
+    padding: 5px 9px;
+  }
+  .quest-result-loot b {
+    font-size: 21px;
+  }
+  .game-guide-dialog {
+    padding: 22px 18px;
+    gap: 13px;
+  }
+  .game-guide-map {
+    gap: 5px;
+  }
+  .game-guide-map > button {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .game-guide-step > h2 {
+    font-size: 27px;
+  }
+  .game-guide-step > p {
+    font-size: 12px;
+  }
+  .game-guide-step ul {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .game-guide-scene {
+    height: 110px;
+  }
+  .game-guide-scene > .rpg-icon {
+    width: 85px !important;
+    height: 85px !important;
+  }
+  .guide-practice {
+    flex-wrap: wrap;
+  }
+  .milestone-award-dialog {
+    padding: 20px 18px;
+  }
+  .milestone-award-dialog > h2 {
+    font-size: 29px;
+  }
+  .award-stage {
+    height: 165px;
+  }
+  .award-stage > .rpg-icon {
+    width: 130px !important;
+    height: 130px !important;
+  }
+  .app-shell .journey-section-links {
+    top: 76px;
+    padding: 4px;
+    gap: 3px;
+    border-radius: 12px;
+    flex-wrap: nowrap;
+  }
+  .app-shell .journey-section-links > a {
+    padding: 9px 5px;
+    gap: 5px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .app-shell .journey-section-links > a svg {
+    width: 13px;
+  }
+  .app-shell .profile-featured {
+    padding: 11px;
+  }
+  .app-shell .profile-pin-picker .profile-pin-slots {
+    gap: 6px;
+  }
+  .app-shell .profile-pin-slots > button {
+    padding: 7px;
+    font-size: 9px;
+    min-height: 95px;
+  }
+  .app-shell .profile-pin-picker > div:not(.profile-pin-slots) {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell .vocation-studio {
+    padding: 15px;
+  }
+  .shop-welcome {
+    gap: 9px;
+    padding: 12px;
+  }
+  .shop-chest {
+    width: 48px;
+  }
+  .shop-chest img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .shop-welcome strong {
+    font-size: 21px;
+  }
+  .shop-welcome p {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+  .app-shell .cabinet-grid {
+    gap: 9px;
+  }
+  .app-shell .cabinet-item {
+    padding: 10px;
+  }
+  .app-shell .cabinet-item-heading {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .app-shell .cabinet-item-main {
+    gap: 4px;
+  }
+  .app-shell .cabinet-art {
+    height: 100px;
+  }
+  .app-shell .cabinet-item h3 {
+    font-size: 12px;
+  }
+  .app-shell .cabinet-item-main p {
+    font-size: 9px;
+  }
+  .app-shell .cabinet-item footer {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .app-shell .cabinet-locked {
+    font-size: 9px;
+    text-align: center;
+  }
+  .item-inspection {
+    gap: 10px;
+    padding: 12px 32px 12px 10px;
+  }
+  .item-inspection > img {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  .item-inspection h3 {
+    font-size: 22px;
+  }
+  .item-inspection p {
+    font-size: 10px;
+  }
+  .app-shell .party-camp {
+    padding: 25px 17px 20px;
+    gap: 20px;
+  }
+  .app-shell .party-camp h2 {
+    font-size: 30px;
+  }
+  .party-lobby-sign {
+    right: 13px;
+    top: 10px;
+    font-size: 7px;
+  }
+  .app-shell .party-lineup {
+    flex-wrap: wrap;
+  }
+  .app-shell .traveller-card {
+    padding: 13px;
+    gap: 10px;
+  }
+  .app-shell .traveller-identity h3 {
+    font-size: 16px;
+  }
+  .app-shell .milestone-thread > header {
+    padding: 12px;
+  }
+  .app-shell .milestone-thread > header h2 {
+    font-size: 25px;
+  }
+  .app-shell .medal-copy h3 {
+    font-size: 15px;
+  }
+  .app-shell .medal-grid {
+    gap: 10px;
+  }
+  .app-shell .milestone-next > div:last-child > .tooltip-anchor {
+    flex-basis: 100%;
+  }
+  .app-shell .archive-ledger {
+    padding: 12px;
+  }
+  .app-shell .archive-entry {
+    gap: 8px;
+  }
+  .app-shell .archive-date-stamp > strong {
+    padding: 6px 7px;
+    font-size: 22px;
+  }
+}
+@media (max-width: 360px) {
+  .app-shell .cabinet-grid {
+    grid-template-columns: 1fr;
+  }
+  .app-shell .journey-section-links > a {
+    font-size: 8px;
+    gap: 3px;
+  }
+  .app-shell .journey-section-links > a svg {
+    width: 11px;
+  }
+  .app-shell .intention-heading h2 {
+    font-size: 22px;
+  }
+  .app-shell .intention-add {
+    font-size: 9px;
+  }
+  .app-shell .intention-tally {
+    flex-basis: 40px;
+    width: 40px;
+    height: 47px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after,
+  .adventure-notification *,
+  .milestone-award-dialog *,
+  .game-guide-dialog * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .game-burst {
+    display: none;
+  }
+}
+.app-shell .profile-featured {
+  width: 200px;
+  flex: 0 0 200px;
+}
+.app-shell .profile-featured > .tooltip-anchor {
+  flex: 0 0 auto;
+  margin: 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.app-shell .profile-featured > .tooltip-anchor img {
+  width: 46px !important;
+  height: 46px !important;
+}
+.app-shell .profile-pin-picker button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.app-shell .quest-stat:hover {
+  transform: none;
+}
+.app-shell .settings-passport .settings-account-actions .settings-export {
+  background: #e1c47a;
+  color: #234130;
+  border-color: #cfb067;
+}
+.app-shell .settings-passport .settings-account-actions .settings-logout {
+  background: #193e31;
+  color: #dfebcc;
+  border-color: #aac58e55;
+}
+.app-shell .medal-record[data-earned="true"] .medal-art {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    color-mix(in srgb, var(--medal-tint) 9%, transparent) 0deg 9deg,
+    transparent 9deg 30deg
+  );
+  mask-image: linear-gradient(#000, #000 75%, transparent);
+}
+.app-shell .intention-heading-copy > p {
+  color: hsl(var(--foreground) / 0.65);
+}
+@media (max-width: 860px) {
+  .app-shell .journey-section-links {
+    top: calc(var(--workspace-header-height, 76px) + 7px);
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .profile-featured {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .app-shell .profile-featured > .profile-trophies-link {
+    flex: 1;
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .quest-stat:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .milestone-award-dialog,
+  .game-guide-dialog,
+  .adventure-notification {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.app-shell .atelier-note--rich {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.app-shell .atelier-note--rich > .atelier-note-content {
+  min-width: 0;
+  flex: 1;
+}
+.app-shell .atelier-note--rich > button {
+  position: absolute;
+  top: 24px;
+  right: 12px;
+  z-index: 2;
+  color: #254333;
+}
+.app-shell .reward-splash {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.app-shell .reward-splash .quest-result {
+  width: 100%;
+}
+.app-shell .intention-add:hover {
+  transform: none;
+}
+.app-shell .intention-add:hover > span > svg,
+.app-shell .nav-link:hover .nav-icon > svg {
+  animation: icon-victory 650ms both;
+}
+.app-shell .calendar-days button[data-selected="true"] {
+  background: var(--game-gold);
+  color: #264333;
+  border-radius: 10px 10px 10px 3px;
+  font-weight: 900;
+  animation: calendar-pick 350ms both;
+}
+@keyframes calendar-pick {
+  30% {
+    transform: scale(0.85, 1.12);
+  }
+  65% {
+    transform: scale(1.1, 0.95);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .intention-add:hover > span > svg,
+  .app-shell .nav-link:hover .nav-icon > svg,
+  .app-shell .calendar-days button[data-selected="true"] {
+    animation: none;
+  }
+}
+/* Shared controls keep their icon and label aligned even as labels wrap. */
+.app-shell .atelier-button > svg,
+.game-guide-dialog .atelier-button > svg,
+.milestone-award-dialog .atelier-button > svg {
+  flex: 0 0 auto;
+}
+.app-shell .atelier-button > span {
+  min-width: 0;
+  text-align: center;
+}
+.app-shell .atelier-button.danger {
+  color: var(--play-rose);
+  background: color-mix(in srgb, var(--play-rose) 10%, hsl(var(--card)));
+  border-color: color-mix(in srgb, var(--play-rose) 45%, transparent);
+}
+.app-shell .atelier-button:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 4px;
+}
+.app-shell .quest-stat-copy p > span {
+  min-width: 0;
+}
+.app-shell .intention-source-preview > div > span {
+  min-width: 0;
+}
+.app-shell .intention-source-preview > div > span > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-shell .quest-result {
+  flex-wrap: wrap;
+}
+.app-shell .quest-result-copy {
+  flex-basis: 180px;
+}
+.app-shell .quest-result-debt {
+  margin-left: 63px;
+  line-height: 1.6;
+}
+.game-notice > div {
+  min-width: 0;
+  padding-right: 5px;
+}
+.game-notice strong {
+  overflow-wrap: anywhere;
+}
+.game-notice > button,
+.quest-result > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+.app-shell .preset-tools button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+}
+.app-shell .preset-add {
+  min-width: 0;
+}
+.app-shell .preset-add > div {
+  min-width: 0;
+}
+.app-shell .preset-add strong {
+  overflow-wrap: anywhere;
+}
+.app-shell .preset-add > svg {
+  flex-shrink: 0;
+}
+.app-shell .quick-preset-studio .preset-editor {
+  scroll-margin-top: 115px;
+}
+@media (max-width: 860px) {
+  .app-shell .app-workspace {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .app-shell .app-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+  .app-footer-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+}
+@media (max-width: 620px) {
+  .app-shell .app-content {
+    padding-bottom: 26px;
+  }
+  .app-shell .app-footer {
+    padding-top: 16px;
+  }
+  .app-footer-verse > p {
+    font-size: 11px;
+  }
+  .app-footer-meta {
+    font-size: 7px;
+  }
+  .app-shell .planner-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+  }
+  .app-shell .planner-controls > .folio-tabs {
+    flex-basis: auto;
+    width: auto;
+    gap: 4px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .app-shell .planner-controls > .folio-tabs > button {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: 16px auto;
+    justify-content: center;
+    justify-items: center;
+    min-height: 52px;
+    min-width: 0;
+    padding: 6px 3px;
+    gap: 3px;
+    font-size: 9px;
+  }
+  .app-shell .planner-controls > .folio-tabs > button > svg {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .app-shell .planner-controls > .folio-tabs > button > b {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .app-shell .planner-controls > .folio-tabs > button > span {
+    grid-column: 1/-1;
+    grid-row: 2;
+    white-space: nowrap;
+  }
+  .app-shell .planner-view {
+    margin-top: 0;
+  }
+  .app-shell .planner-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 9px;
+  }
+  .app-shell .planner-tools > .folio-search {
+    grid-column: 1/-1;
+    min-width: 0;
+    width: 100%;
+  }
+  .app-shell .planner-tools > .choice-select-trigger {
+    width: fit-content;
+  }
+  .app-shell .planner-select-toggle {
+    justify-self: end;
+    padding: 6px;
+  }
+  .app-shell .planner-delete {
+    gap: 9px;
+    padding: 12px;
+  }
+  .app-shell .planner-delete > p {
+    flex: 1 1 180px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+  .app-shell .planner-copy-drawer > div:last-child {
+    flex-wrap: wrap;
+  }
+  .app-shell .quest-result-copy {
+    flex-basis: 140px;
+  }
+  .app-shell .quest-result-loot {
+    padding-left: 0;
+  }
+  .app-shell .quest-result-debt {
+    margin-left: 0;
+  }
+}
+.app-shell .medal-preview-controls {
+  gap: 9px;
+}
+.medal-preview-controls > .atelier-button {
+  margin-left: auto;
+  min-height: 33px;
+  padding: 6px 11px;
+  font-size: 10px;
+}
+.route-placeholder {
+  display: grid;
+  gap: 13px;
+  min-height: 320px;
+  align-content: start;
+}
+.route-placeholder > i {
+  display: block;
+  width: 40%;
+  height: 30px;
+  background: hsl(var(--primary) / 0.08);
+  border-radius: 10px;
+}
+.route-placeholder > i:nth-of-type(2) {
+  width: 65%;
+  height: 12px;
+}
+.route-placeholder > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.route-placeholder > div > i {
+  height: 100px;
+  background: hsl(var(--primary) / 0.06);
+  border-radius: 17px;
+  animation: route-loading 1.4s ease-in-out infinite alternate;
+}
+.route-placeholder > div > i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.route-placeholder > div > i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes route-loading {
+  to {
+    opacity: 0.4;
+  }
+}
+@media (max-width: 620px) {
+  .app-shell .chapter-actions {
+    width: 100%;
+  }
+  .app-shell .chapter-actions > .atelier-button {
+    flex: 1;
+  }
+  .app-shell .medal-preview-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .medal-preview-controls > svg {
+    display: none;
+  }
+  .medal-preview-controls > span {
+    grid-column: 1/-1;
+    font-size: 9px;
+  }
+  .medal-preview-controls .choice-select-trigger {
+    width: 100%;
+    min-width: 0;
+  }
+  .medal-preview-controls > .atelier-button {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-placeholder > div > i {
+    animation: none;
+  }
+}
+.app-shell .job-studio-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  grid-template-rows: auto auto;
+  row-gap: 0;
+}
+.job-studio-map,
+.job-studio-overview > .vocation-detail {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+}
+.job-path-map > ul {
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  min-width: 100%;
+  width: max-content;
+}
+.app-shell .job-studio-overview .job-breadcrumb {
+  padding: 0;
+  margin-bottom: 9px;
+  align-items: center;
+  min-height: 28px;
+}
+.app-shell .job-studio-overview .vocation-banner {
+  padding: 0;
+  gap: 13px;
+  background: none;
+  border: 0;
+}
+.app-shell .job-studio-overview .vocation-banner h3 {
+  font-size: 30px;
+}
+.app-shell .job-studio-overview .vocation-crest {
+  width: 65px;
+  flex: 0 0 65px;
+}
+.app-shell .job-studio-overview .vocation-crest > img {
+  width: 60px !important;
+  height: 60px !important;
+}
+.app-shell .job-studio-overview .vocation-bonuses {
+  margin: 0;
+}
+.job-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  min-height: 224px;
+  border: 1px solid hsl(var(--primary) / 0.17);
+  border-radius: 14px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--game-gold) 7%, hsl(var(--card))),
+    hsl(var(--card))
+  );
+}
+.job-summary .vocation-switch {
+  margin-top: 0;
+}
+.app-shell .vocation-workbench > .vocation-skills-heading {
+  margin-top: 19px;
+}
+.app-shell .vocation-skills {
+  animation: workshop-open 350ms both;
+}
+@media (max-width: 1100px) {
+  .app-shell .job-studio-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .job-studio-map,
+  .job-studio-overview > .vocation-detail {
+    display: block;
+    grid-row: auto;
+  }
+  .app-shell .job-studio-overview .vocation-banner {
+    padding: 0;
+  }
+}
+@media (max-width: 620px) {
+  .job-path-map button {
+    width: 124px;
+    min-width: 124px;
+    grid-template-columns: 26px minmax(0, 1fr) 10px;
+    padding-inline: 7px;
+    gap: 5px;
+  }
+  .job-path-map button > img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  .job-path-map button strong {
+    font-size: 9px;
+  }
+  .app-shell .vocation-skill {
+    grid-template-columns: 43px minmax(0, 1fr);
+  }
+  .app-shell .vocation-skill > button,
+  .app-shell .vocation-skill > .skill-learned {
+    grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .vocation-skills {
+    animation: none;
+  }
+}

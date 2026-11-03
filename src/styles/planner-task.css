@@ -1,0 +1,191 @@
+.planner-task-list {
+  display: grid;
+  gap: 8px;
+}
+.planner-task {
+  --quest-tone: var(--play-gold);
+  container: planner-task / inline-size;
+  position: relative;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--quest-tone) 26%, transparent);
+  border-left: 3px solid color-mix(in srgb, var(--quest-tone) 65%, transparent);
+  border-radius: 14px;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--quest-tone) 5%, transparent), transparent 55%),
+    hsl(var(--card));
+  transition:
+    border-color 180ms,
+    background-color 180ms;
+}
+.planner-task[data-scope="weekly"] {
+  --quest-tone: var(--play-sky);
+}
+.planner-task[data-scope="long_term"] {
+  --quest-tone: var(--play-violet);
+}
+.planner-task[data-scope="boss_fight"] {
+  --quest-tone: var(--play-rose);
+}
+.planner-task[data-selected="true"] {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+}
+.planner-task:hover {
+  border-color: color-mix(in srgb, var(--quest-tone) 60%, transparent);
+}
+.planner-task-main {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 11px 12px;
+}
+.planner-task-main > .spring-check {
+  width: 28px;
+  min-width: 28px;
+}
+.planner-task-copy {
+  min-width: 0;
+}
+.planner-task-kind {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--quest-tone);
+  font-size: 9px;
+  font-weight: 650;
+}
+.planner-task-kind > svg {
+  flex: none;
+}
+.planner-task-kind > i {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-inline: 2px;
+}
+.planner-task-copy h3 {
+  margin-top: 4px;
+  font: 750 13px/1.4 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.planner-task-copy > p {
+  margin-top: 3px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.planner-task-reward {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-width: 72px;
+  min-height: 42px;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--play-gold) 25%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--play-gold) 8%, transparent);
+  color: var(--play-gold);
+}
+.planner-task-reward > span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  font-weight: 650;
+}
+.planner-task-reward strong {
+  font: 850 16px/1.2 var(--font-display);
+}
+.planner-task-reward small {
+  color: hsl(var(--primary));
+  font-size: 9px;
+}
+.planner-task-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+}
+.planner-task-actions > button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: hsl(var(--muted-foreground));
+  transition:
+    background-color 160ms,
+    color 160ms;
+}
+.planner-task-actions > button:hover:not(:disabled) {
+  background: hsl(var(--primary) / 0.09);
+  color: hsl(var(--primary));
+}
+.planner-task-actions > button:last-child:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--play-rose) 12%, transparent);
+  color: var(--play-rose);
+}
+.planner-task-actions > button:hover:not(:disabled) > svg {
+  animation: icon-victory 600ms both;
+}
+.planner-task-actions > button:disabled {
+  opacity: 0.35;
+}
+.planner-task-actions > button:focus-visible,
+.planner-task-reward:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.planner-task[data-completed="true"] .planner-task-copy h3 {
+  color: hsl(var(--muted-foreground));
+}
+@container planner-task (max-width: 450px) {
+  .planner-task-main {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 7px 9px;
+    padding: 11px;
+  }
+  .planner-task-main > .spring-check {
+    grid-column: 1;
+    grid-row: 1/3;
+    align-self: start;
+  }
+  .planner-task-copy {
+    grid-column: 2/4;
+    grid-row: 1;
+  }
+  .planner-task-reward {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    display: flex;
+    min-height: 30px;
+    padding: 4px 7px;
+    gap: 8px;
+  }
+  .planner-task-reward strong {
+    font-size: 14px;
+  }
+  .planner-task-actions {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planner-task,
+  .planner-task-actions > button {
+    transition: none;
+  }
+  .planner-task-actions > button > svg {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Salt & Light · Achievement badges</title
+  ><style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f2e8;
+      --ink: #254b3b;
+      --muted: #78836f;
+      --line: #d6dbc9;
+      --card: #fffdf5;
+    }
+    body.dark {
+      color-scheme: dark;
+      --bg: #17251f;
+      --ink: #f2ebd7;
+      --muted: #a7b7a0;
+      --line: #3b5043;
+      --card: #21342a;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 35px 5vw;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+    header > div {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    h1,
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      margin: 8px 0;
+    }
+    h2 {
+      font-size: 28px;
+      margin: 0 0 20px;
+    }
+    p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .brand {
+      width: 62px;
+      height: 62px;
+    }
+    button {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 17px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    section {
+      margin-top: 35px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      padding: 15px;
+      text-align: center;
+    }
+    img {
+      object-fit: contain;
+    }
+    figcaption {
+      min-height: 73px;
+      margin: 10px 0 6px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    strong,
+    small {
+      display: block;
+      margin-top: 6px;
+    }
+    strong {
+      font-size: 11px;
+    }
+    small {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+    .pips {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+    .pips i {
+      width: 6px;
+      height: 6px;
+      border: 1px solid #c2a161;
+      border-radius: 1px;
+    }
+    .pips .lit {
+      background: #c2a161;
+    }
+  </style>
+  <header>
+    <div>
+      <img class="brand" src="../public/brand-mark.png" width="62" height="62" alt="Salt & Light" />
+      <div>
+        <h1>Achievement badges</h1>
+        <p>68 dedicated awards · Common to Mythic · Related milestones in threshold order</p>
+      </div>
+    </div>
+    <button id="theme" aria-pressed="false">Dark background</button>
+  </header>
+  <section>
+    <h2>Level milestones</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_2.png"
+          width="112"
+          height="112"
+          alt="First Light"
+          loading="lazy"
+        />
+        <figcaption>First Light<strong>Lv 2</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_5.png"
+          width="112"
+          height="112"
+          alt="Steady Steps"
+          loading="lazy"
+        />
+        <figcaption>Steady Steps<strong>Lv 5</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_10.png"
+          width="112"
+          height="112"
+          alt="Growing Strength"
+          loading="lazy"
+        />
+        <figcaption>Growing Strength<strong>Lv 10</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_15.png"
+          width="112"
+          height="112"
+          alt="Seasoned"
+          loading="lazy"
+        />
+        <figcaption>Seasoned<strong>Lv 15</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_20.png"
+          width="112"
+          height="112"
+          alt="Called Higher"
+          loading="lazy"
+        />
+        <figcaption>Called Higher<strong>Lv 20</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_30.png"
+          width="112"
+          height="112"
+          alt="Established"
+          loading="lazy"
+        />
+        <figcaption>Established<strong>Lv 30</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_40.png"
+          width="112"
+          height="112"
+          alt="Veteran"
+          loading="lazy"
+        />
+        <figcaption>Veteran<strong>Lv 40</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_50.png"
+          width="112"
+          height="112"
+          alt="Elite"
+          loading="lazy"
+        />
+        <figcaption>Elite<strong>Lv 50</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_60.png"
+          width="112"
+          height="112"
+          alt="Mastery"
+          loading="lazy"
+        />
+        <figcaption>Mastery<strong>Lv 60</strong><small>V · Legendary</small></figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_75.png"
+          width="112"
+          height="112"
+          alt="Legend"
+          loading="lazy"
+        />
+        <figcaption>Legend<strong>Lv 75</strong><small>V · Legendary</small></figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_90.png"
+          width="112"
+          height="112"
+          alt="Mythic"
+          loading="lazy"
+        />
+        <figcaption>Mythic<strong>Lv 90</strong><small>VI · Mythic</small></figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/level_100.png"
+          width="112"
+          height="112"
+          alt="Divine"
+          loading="lazy"
+        />
+        <figcaption>Divine<strong>Lv 100</strong><small>VI · Mythic</small></figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Goals completed</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_1.png"
+          width="112"
+          height="112"
+          alt="First Quest"
+          loading="lazy"
+        />
+        <figcaption>First Quest<strong>1 goals</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_5.png"
+          width="112"
+          height="112"
+          alt="In Rhythm"
+          loading="lazy"
+        />
+        <figcaption>In Rhythm<strong>5 goals</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_10.png"
+          width="112"
+          height="112"
+          alt="Disciplined"
+          loading="lazy"
+        />
+        <figcaption>Disciplined<strong>10 goals</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_25.png"
+          width="112"
+          height="112"
+          alt="Momentum"
+          loading="lazy"
+        />
+        <figcaption>Momentum<strong>25 goals</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_50.png"
+          width="112"
+          height="112"
+          alt="Steady Victory"
+          loading="lazy"
+        />
+        <figcaption>Steady Victory<strong>50 goals</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_100.png"
+          width="112"
+          height="112"
+          alt="Hundredfold"
+          loading="lazy"
+        />
+        <figcaption>Hundredfold<strong>100 goals</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_200.png"
+          width="112"
+          height="112"
+          alt="Halfway to Greatness"
+          loading="lazy"
+        />
+        <figcaption>
+          Halfway to Greatness<strong>200 goals</strong><small>IV · Epic</small>
+        </figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_365.png"
+          width="112"
+          height="112"
+          alt="Daily Faithfulness"
+          loading="lazy"
+        />
+        <figcaption>
+          Daily Faithfulness<strong>365 goals</strong><small>IV · Epic</small>
+        </figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_500.png"
+          width="112"
+          height="112"
+          alt="Habit Builder"
+          loading="lazy"
+        />
+        <figcaption>Habit Builder<strong>500 goals</strong><small>V · Legendary</small></figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/goals_1000.png"
+          width="112"
+          height="112"
+          alt="Unshakable"
+          loading="lazy"
+        />
+        <figcaption>Unshakable<strong>1,000 goals</strong><small>VI · Mythic</small></figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Devotion milestones</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/devotions_total_1.png"
+          width="112"
+          height="112"
+          alt="First Prayer"
+          loading="lazy"
+        />
+        <figcaption>First Prayer<strong>1 devotions</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/devotions_total_7.png"
+          width="112"
+          height="112"
+          alt="One Week"
+          loading="lazy"
+        />
+        <figcaption>One Week<strong>7 devotions</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/devotions_total_14.png"
+          width="112"
+          height="112"
+          alt="Fortnight of Faith"
+          loading="lazy"
+        />
+        <figcaption>
+          Fortnight of Faith<strong>14 devotions</strong><small>III · Rare</small>
+        </figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/devotions_total_30.png"
+          width="112"
+          height="112"
+          alt="Thirty Days"
+          loading="lazy"
+        />
+        <figcaption>Thirty Days<strong>30 devotions</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/devotions_total_50.png"
+          width="112"
+          height="112"
+          alt="Faith Builder"
+          loading="lazy"
+        />
+        <figcaption>
+          Faith Builder<strong>50 devotions</strong><small>V · Legendary</small>
+        </figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/devotions_total_100.png"
+          width="112"
+          height="112"
+          alt="Steadfast"
+          loading="lazy"
+        />
+        <figcaption>Steadfast<strong>100 devotions</strong><small>VI · Mythic</small></figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Devotion streaks</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/streak_3.png"
+          width="112"
+          height="112"
+          alt="Three-Day Spark"
+          loading="lazy"
+        />
+        <figcaption>Three-Day Spark<strong>3 days</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/streak_7.png"
+          width="112"
+          height="112"
+          alt="Seven-Day Flame"
+          loading="lazy"
+        />
+        <figcaption>Seven-Day Flame<strong>7 days</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/streak_30.png"
+          width="112"
+          height="112"
+          alt="Thirty-Day Fire"
+          loading="lazy"
+        />
+        <figcaption>Thirty-Day Fire<strong>30 days</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/streak_100.png"
+          width="112"
+          height="112"
+          alt="Long Walk"
+          loading="lazy"
+        />
+        <figcaption>Long Walk<strong>100 days</strong><small>VI · Mythic</small></figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Faith earned</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/faith_50.png"
+          width="112"
+          height="112"
+          alt="Small Flame"
+          loading="lazy"
+        />
+        <figcaption>Small Flame<strong>50 Faith</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/faith_100.png"
+          width="112"
+          height="112"
+          alt="Growing Fire"
+          loading="lazy"
+        />
+        <figcaption>Growing Fire<strong>100 Faith</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/faith_250.png"
+          width="112"
+          height="112"
+          alt="Faithful Heart"
+          loading="lazy"
+        />
+        <figcaption>
+          Faithful Heart<strong>250 Faith</strong><small>II · Uncommon</small>
+        </figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/faith_500.png"
+          width="112"
+          height="112"
+          alt="Deep Roots"
+          loading="lazy"
+        />
+        <figcaption>Deep Roots<strong>500 Faith</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/faith_1000.png"
+          width="112"
+          height="112"
+          alt="Blessed Momentum"
+          loading="lazy"
+        />
+        <figcaption>
+          Blessed Momentum<strong>1,000 Faith</strong><small>IV · Epic</small>
+        </figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/faith_2500.png"
+          width="112"
+          height="112"
+          alt="Overflowing"
+          loading="lazy"
+        />
+        <figcaption>Overflowing<strong>2,500 Faith</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/faith_5000.png"
+          width="112"
+          height="112"
+          alt="Abundant"
+          loading="lazy"
+        />
+        <figcaption>Abundant<strong>5,000 Faith</strong><small>V · Legendary</small></figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/faith_10000.png"
+          width="112"
+          height="112"
+          alt="Faith Legend"
+          loading="lazy"
+        />
+        <figcaption>Faith Legend<strong>10,000 Faith</strong><small>VI · Mythic</small></figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Equipment collection</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_owned_1.png"
+          width="112"
+          height="112"
+          alt="First Purchase"
+          loading="lazy"
+        />
+        <figcaption>First Purchase<strong>1 items</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_owned_5.png"
+          width="112"
+          height="112"
+          alt="Starter Kit"
+          loading="lazy"
+        />
+        <figcaption>Starter Kit<strong>5 items</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_owned_10.png"
+          width="112"
+          height="112"
+          alt="Well Stocked"
+          loading="lazy"
+        />
+        <figcaption>Well Stocked<strong>10 items</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_owned_20.png"
+          width="112"
+          height="112"
+          alt="Collector"
+          loading="lazy"
+        />
+        <figcaption>Collector<strong>20 items</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_owned_30.png"
+          width="112"
+          height="112"
+          alt="Armory"
+          loading="lazy"
+        />
+        <figcaption>Armory<strong>30 items</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_owned_40.png"
+          width="112"
+          height="112"
+          alt="Vault Full"
+          loading="lazy"
+        />
+        <figcaption>Vault Full<strong>40 items</strong><small>V · Legendary</small></figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/all_items_owned.png"
+          width="112"
+          height="112"
+          alt="Complete Set"
+          loading="lazy"
+        />
+        <figcaption>Complete Set<strong>All 50</strong><small>VI · Mythic</small></figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Equipment equipped</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_equipped_1.png"
+          width="112"
+          height="112"
+          alt="Wear It Well"
+          loading="lazy"
+        />
+        <figcaption>Wear It Well<strong>1 equipped</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_equipped_3.png"
+          width="112"
+          height="112"
+          alt="Prepared"
+          loading="lazy"
+        />
+        <figcaption>Prepared<strong>3 equipped</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/items_equipped_6.png"
+          width="112"
+          height="112"
+          alt="Fully Geared"
+          loading="lazy"
+        />
+        <figcaption>Fully Geared<strong>6 equipped</strong><small>V · Legendary</small></figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Skills learned</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/skills_1.png"
+          width="112"
+          height="112"
+          alt="First Skill"
+          loading="lazy"
+        />
+        <figcaption>First Skill<strong>1 skills</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/skills_3.png"
+          width="112"
+          height="112"
+          alt="Skill Student"
+          loading="lazy"
+        />
+        <figcaption>Skill Student<strong>3 skills</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/skills_5.png"
+          width="112"
+          height="112"
+          alt="Skill Apprentice"
+          loading="lazy"
+        />
+        <figcaption>
+          Skill Apprentice<strong>5 skills</strong><small>II · Uncommon</small>
+        </figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/skills_10.png"
+          width="112"
+          height="112"
+          alt="Skill Adept"
+          loading="lazy"
+        />
+        <figcaption>Skill Adept<strong>10 skills</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/skills_20.png"
+          width="112"
+          height="112"
+          alt="Skill Master"
+          loading="lazy"
+        />
+        <figcaption>Skill Master<strong>20 skills</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/skills_30.png"
+          width="112"
+          height="112"
+          alt="Skill Architect"
+          loading="lazy"
+        />
+        <figcaption>Skill Architect<strong>30 skills</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/skills_40.png"
+          width="112"
+          height="112"
+          alt="Skill Sage"
+          loading="lazy"
+        />
+        <figcaption>Skill Sage<strong>40 skills</strong><small>V · Legendary</small></figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/all_skills_unlocked.png"
+          width="112"
+          height="112"
+          alt="Skill Tree Complete"
+          loading="lazy"
+        />
+        <figcaption>
+          Skill Tree Complete<strong>All 52</strong><small>VI · Mythic</small>
+        </figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Vocation milestones</h2>
+    <div class="row">
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_seeker.png"
+          width="112"
+          height="112"
+          alt="Seeker"
+          loading="lazy"
+        />
+        <figcaption>Seeker<strong>Lv 1</strong><small>I · Common</small></figcaption>
+        <div class="pips" aria-label="Rank 1 of 6">
+          <i class="lit"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_devotee.png"
+          width="112"
+          height="112"
+          alt="Devotee"
+          loading="lazy"
+        />
+        <figcaption>Devotee<strong>Lv 5</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_scholar.png"
+          width="112"
+          height="112"
+          alt="Scholar"
+          loading="lazy"
+        />
+        <figcaption>Scholar<strong>Lv 5</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_warrior.png"
+          width="112"
+          height="112"
+          alt="Warrior"
+          loading="lazy"
+        />
+        <figcaption>Warrior<strong>Lv 5</strong><small>II · Uncommon</small></figcaption>
+        <div class="pips" aria-label="Rank 2 of 6">
+          <i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_knight.png"
+          width="112"
+          height="112"
+          alt="Knight"
+          loading="lazy"
+        />
+        <figcaption>Knight<strong>Lv 10</strong><small>III · Rare</small></figcaption>
+        <div class="pips" aria-label="Rank 3 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class=""></i><i class=""></i
+          ><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_legend.png"
+          width="112"
+          height="112"
+          alt="Legend"
+          loading="lazy"
+        />
+        <figcaption>Legend<strong>Lv 20</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_oracle.png"
+          width="112"
+          height="112"
+          alt="Oracle"
+          loading="lazy"
+        />
+        <figcaption>Oracle<strong>Lv 20</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_prophet.png"
+          width="112"
+          height="112"
+          alt="Prophet"
+          loading="lazy"
+        />
+        <figcaption>Prophet<strong>Lv 20</strong><small>IV · Epic</small></figcaption>
+        <div class="pips" aria-label="Rank 4 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class=""></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_ascended.png"
+          width="112"
+          height="112"
+          alt="Ascended"
+          loading="lazy"
+        />
+        <figcaption>Ascended<strong>Lv 35</strong><small>V · Legendary</small></figcaption>
+        <div class="pips" aria-label="Rank 5 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class=""></i>
+        </div>
+      </figure>
+      <figure>
+        <img
+          src="../public/rpg/v2/achievements/job_divine_sovereign.png"
+          width="112"
+          height="112"
+          alt="Divine Sovereign"
+          loading="lazy"
+        />
+        <figcaption>Divine Sovereign<strong>Lv 50</strong><small>VI · Mythic</small></figcaption>
+        <div class="pips" aria-label="Rank 6 of 6">
+          <i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i
+          ><i class="lit"></i><i class="lit"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <script>
+    document.querySelector("#theme").addEventListener("click", (event) => {
+      const dark = document.body.classList.toggle("dark");
+      event.currentTarget.setAttribute("aria-pressed", String(dark));
+      event.currentTarget.textContent = dark ? "Light background" : "Dark background";
+    });
+  </script>
+</html>

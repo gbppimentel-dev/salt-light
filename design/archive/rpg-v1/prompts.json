@@ -1,0 +1,641 @@
+{
+  "generator": "Built-in imagegen",
+  "style": "Use case: stylized-concept\nAsset type: transparent RPG job icon for the Salt & Light app, displayed at 24–96px.\nSubject: Knight — one elegant heraldic kite shield, symmetrical silhouette, a simple raised central cross and tiny leaf detail. No character, no weapons behind it.\nStyle: refined hand-painted gouache meets engraved storybook heraldry; flat dimensional illustration with restrained bevels, crisp silhouette, broad readable shapes, delicate matte paper texture, no photorealism, no emoji gloss. Mature and peaceful rather than cartoonish. A consistent premium devotional fantasy icon system.\nPalette: deep forest #244d3d, muted sage #a8c5a9, warm ivory #f3edda, antique gold #d7b675; very restrained warm shadows. Strong enough edges for both a cream and a dark forest UI.\nComposition: square canvas, isolated centered single emblem occupying 80% of the canvas, generous even transparent padding. Front view. No enclosing card, no background circle, no text, no labels, no letters, no watermark, no scenery, no cast shadow outside the emblem. Genuinely transparent background.",
+  "icons": [
+    {
+      "category": "jobs",
+      "id": "knight",
+      "subject": "one heraldic kite shield, ivory cross, sage inset and antique gold rim"
+    },
+    {
+      "category": "jobs",
+      "id": "seeker",
+      "subject": "a young two-leaf sprout emerging above a small antique gold compass, symbol of beginning a faithful journey"
+    },
+    {
+      "category": "jobs",
+      "id": "warrior",
+      "subject": "two crossed short ivory steel swords, sage grips and antique gold guards, simple purposeful silhouette"
+    },
+    {
+      "category": "jobs",
+      "id": "scholar",
+      "subject": "a small stack of three forest green books with ivory pages, a single gold bookmark"
+    },
+    {
+      "category": "jobs",
+      "id": "devotee",
+      "subject": "a peaceful ivory dove in flight carrying one sage olive sprig"
+    },
+    {
+      "category": "jobs",
+      "id": "berserker",
+      "subject": "a single broad double-headed battle axe with ivory steel, forest handle, restrained gold inlay"
+    },
+    {
+      "category": "jobs",
+      "id": "sage",
+      "subject": "an antique gold stand holding a softly glowing sage crystal orb, one four-point glint"
+    },
+    {
+      "category": "jobs",
+      "id": "scribe",
+      "subject": "an ivory quill resting diagonally across a small forest green ink bottle"
+    },
+    {
+      "category": "jobs",
+      "id": "priest",
+      "subject": "a modest forest-green chapel with ivory doorway and small gold cross"
+    },
+    {
+      "category": "jobs",
+      "id": "paladin",
+      "subject": "an upright ivory sword centered in an ornate sage and antique gold shield with a small cross"
+    },
+    {
+      "category": "jobs",
+      "id": "legend",
+      "subject": "one large ivory eight-point guiding star framed by a small open sage laurel wreath"
+    },
+    {
+      "category": "jobs",
+      "id": "oracle",
+      "subject": "an ivory eye enclosed by two graceful gold orbital arcs, a tiny sage star above"
+    },
+    {
+      "category": "jobs",
+      "id": "prophet",
+      "subject": "a golden rising sun above an open ivory book with forest-green binding"
+    },
+    {
+      "category": "jobs",
+      "id": "dark_knight",
+      "subject": "a dark forest shield with an ivory crescent moon and a restrained antique gold rim"
+    },
+    {
+      "category": "jobs",
+      "id": "blood_mage",
+      "subject": "a warm antique-gold flame rising above two simple sage cupped hands, symbol of sacrifice"
+    },
+    {
+      "category": "jobs",
+      "id": "arch_sage",
+      "subject": "an open ivory tome below a faceted sage crystal held within a gold orbital ring"
+    },
+    {
+      "category": "jobs",
+      "id": "sanctifier",
+      "subject": "a small ivory sanctuary arch surrounding a gold flame with one sage olive branch"
+    },
+    {
+      "category": "jobs",
+      "id": "shadow_lord",
+      "subject": "a tall forest sentinel shield with an ivory north star above a small crescent moon"
+    },
+    {
+      "category": "jobs",
+      "id": "blood_lord",
+      "subject": "an elegant low gold crown with a central ivory covenant knot and sage inset stones"
+    },
+    {
+      "category": "jobs",
+      "id": "mystic",
+      "subject": "three ivory stars and a tiny sage crescent held in intersecting antique gold celestial arcs"
+    },
+    {
+      "category": "jobs",
+      "id": "ascended",
+      "subject": "an ivory dove ascending above three restrained antique gold rays"
+    },
+    {
+      "category": "jobs",
+      "id": "void_master",
+      "subject": "an elegant antique gold hourglass with sage glass, ivory sand, no stars"
+    },
+    {
+      "category": "jobs",
+      "id": "crimson_king",
+      "subject": "a restored antique gold crown with ivory central cross, small muted terracotta inset jewel"
+    },
+    {
+      "category": "jobs",
+      "id": "cosmic_sage",
+      "subject": "a sage telescope angled toward one large ivory guiding star, antique gold fittings"
+    },
+    {
+      "category": "jobs",
+      "id": "divine_sovereign",
+      "subject": "an ivory arched temple facade with three pillars, sage inset and antique gold small crown"
+    },
+    {
+      "category": "skills",
+      "id": "sk_focus",
+      "subject": "one precise ivory arrow striking the center of a sage target with a thin gold ring"
+    },
+    {
+      "category": "skills",
+      "id": "sk_resolve",
+      "subject": "an ivory closed armored fist raised above a small antique gold laurel"
+    },
+    {
+      "category": "skills",
+      "id": "sk_roots",
+      "subject": "a sage tree with broad ivory roots spreading beneath it, simple strong silhouette"
+    },
+    {
+      "category": "skills",
+      "id": "sk_battle_cry",
+      "subject": "a curved ivory herald's horn with antique gold fittings and two short sound rays"
+    },
+    {
+      "category": "skills",
+      "id": "sk_endurance",
+      "subject": "a stout forest pillar supporting an antique gold arch, an ivory leaf at its foot"
+    },
+    {
+      "category": "skills",
+      "id": "sk_wrath",
+      "subject": "a single angular ivory lightning bolt framed by two antique gold rays"
+    },
+    {
+      "category": "skills",
+      "id": "sk_insight",
+      "subject": "a small ivory flame inside an open sage eye-shaped gold frame"
+    },
+    {
+      "category": "skills",
+      "id": "sk_memory",
+      "subject": "a folded ivory page with a small gold spiral seal, a sage ribbon"
+    },
+    {
+      "category": "skills",
+      "id": "sk_wisdom",
+      "subject": "an ancient open ivory book with sage cover and one small gold sun"
+    },
+    {
+      "category": "skills",
+      "id": "sk_prayer",
+      "subject": "an antique gold sunrise behind two ivory praying hands"
+    },
+    {
+      "category": "skills",
+      "id": "sk_communion",
+      "subject": "a round piece of ivory bread beside a small antique gold chalice with sage stem"
+    },
+    {
+      "category": "skills",
+      "id": "sk_anointed",
+      "subject": "a small gold oil flask pouring one drop above an ivory candle"
+    },
+    {
+      "category": "skills",
+      "id": "sk_guard",
+      "subject": "a broad sage shield carrying one central antique gold star"
+    },
+    {
+      "category": "skills",
+      "id": "sk_valor",
+      "subject": "a small antique gold trophy with ivory handles and sage laurel leaves"
+    },
+    {
+      "category": "skills",
+      "id": "sk_fortress",
+      "subject": "a solid ivory stone tower with sage doorway, antique gold battlements"
+    },
+    {
+      "category": "skills",
+      "id": "sk_fury",
+      "subject": "a curling gold flame with an ivory core and sage lower edge"
+    },
+    {
+      "category": "skills",
+      "id": "sk_rampage",
+      "subject": "two ivory axe heads crossing over a sage burst, restrained gold handles"
+    },
+    {
+      "category": "skills",
+      "id": "sk_clarity",
+      "subject": "one clear faceted ivory and sage crystal with an antique gold glint"
+    },
+    {
+      "category": "skills",
+      "id": "sk_mastery",
+      "subject": "an antique gold laurel wreath surrounding a sage book and ivory star"
+    },
+    {
+      "category": "skills",
+      "id": "sk_journal",
+      "subject": "a closed forest green daily journal with an ivory pen and small gold clasp"
+    },
+    {
+      "category": "skills",
+      "id": "sk_chronicle",
+      "subject": "a curling ivory manuscript with a diagonal sage quill, antique gold seal"
+    },
+    {
+      "category": "skills",
+      "id": "sk_intercession",
+      "subject": "two ivory praying hands with sage cuffs and one small gold halo"
+    },
+    {
+      "category": "skills",
+      "id": "sk_revival",
+      "subject": "a young sage sprout rising from an ivory flame within an open gold circle"
+    },
+    {
+      "category": "skills",
+      "id": "sk_holy_strike",
+      "subject": "a single ivory sword descending through a restrained gold sunburst"
+    },
+    {
+      "category": "skills",
+      "id": "sk_shield_faith",
+      "subject": "a forest shield bearing an ivory cross, two small gold wings at its sides"
+    },
+    {
+      "category": "skills",
+      "id": "sk_ascend",
+      "subject": "three ascending ivory steps leading to one antique gold guiding star"
+    },
+    {
+      "category": "skills",
+      "id": "sk_foresight",
+      "subject": "a short sage telescope with antique gold fittings, one ivory star beyond its lens"
+    },
+    {
+      "category": "skills",
+      "id": "sk_revelation",
+      "subject": "an antique gold herald trumpet with a small ivory unfurling banner"
+    },
+    {
+      "category": "skills",
+      "id": "sk_shadow_strike",
+      "subject": "a single slim ivory dagger crossing a sage crescent, antique gold grip"
+    },
+    {
+      "category": "skills",
+      "id": "sk_duality",
+      "subject": "two interlocking sage and ivory curved leaves forming one balanced circle with gold rim"
+    },
+    {
+      "category": "skills",
+      "id": "sk_blood_pact",
+      "subject": "an ivory covenant scroll tied by a sage cord with an antique gold wax seal"
+    },
+    {
+      "category": "skills",
+      "id": "sk_sacrifice",
+      "subject": "a single ivory candle with a strong gold flame held above a sage open palm"
+    },
+    {
+      "category": "skills",
+      "id": "sk_omniscience",
+      "subject": "an ivory eye within a gold diamond, two short sage rays"
+    },
+    {
+      "category": "skills",
+      "id": "sk_cosmic_truth",
+      "subject": "an ivory open book with three small stars above it in an antique gold arc"
+    },
+    {
+      "category": "skills",
+      "id": "sk_divine_grace",
+      "subject": "a descending ivory dove above an open sage hand, small gold rays"
+    },
+    {
+      "category": "skills",
+      "id": "sk_apotheosis",
+      "subject": "a rising ivory sanctuary arch with antique gold rays above, sage base"
+    },
+    {
+      "category": "skills",
+      "id": "sk_eclipse",
+      "subject": "a dark forest disc eclipsing a thin antique gold sun, an ivory crescent edge"
+    },
+    {
+      "category": "skills",
+      "id": "sk_void_walk",
+      "subject": "three ivory stepping stones beneath a sage crescent and tiny gold star"
+    },
+    {
+      "category": "skills",
+      "id": "sk_crimson_tide",
+      "subject": "a single sculpted sage wave with an ivory crest and restrained warm gold inner curl"
+    },
+    {
+      "category": "skills",
+      "id": "sk_dominion",
+      "subject": "an antique gold crown hovering above a sage orb with an ivory cross"
+    },
+    {
+      "category": "skills",
+      "id": "sk_transcendence",
+      "subject": "an ivory eight-point star breaking through a single open sage orbital ring"
+    },
+    {
+      "category": "skills",
+      "id": "sk_infinite_mind",
+      "subject": "a flowing antique gold infinity knot with ivory highlights and sage inner folds"
+    },
+    {
+      "category": "skills",
+      "id": "sk_divine_light",
+      "subject": "an antique gold sun with an ivory cross-shaped central glint and short sage rays"
+    },
+    {
+      "category": "skills",
+      "id": "sk_salvation",
+      "subject": "an ivory dove flying through an open antique gold circle, small sage olive leaf"
+    },
+    {
+      "category": "skills",
+      "id": "sk_void_stride",
+      "subject": "an ivory winged sandal with sage straps and a tiny antique gold star"
+    },
+    {
+      "category": "skills",
+      "id": "sk_nihility",
+      "subject": "a dark forest circle with a thin antique gold rim and one ivory point of light"
+    },
+    {
+      "category": "skills",
+      "id": "sk_blood_crown",
+      "subject": "a small antique gold crown with an ivory flame-shaped jewel and muted terracotta accent"
+    },
+    {
+      "category": "skills",
+      "id": "sk_reign",
+      "subject": "an ivory upright scepter and an antique gold crown crossing behind a sage ribbon"
+    },
+    {
+      "category": "skills",
+      "id": "sk_cosmic_unity",
+      "subject": "three ivory stars connected by two intersecting antique gold rings with sage insets"
+    },
+    {
+      "category": "skills",
+      "id": "sk_universal_law",
+      "subject": "balanced antique gold scales with ivory pans on a sage upright pedestal"
+    },
+    {
+      "category": "skills",
+      "id": "sk_absolute_faith",
+      "subject": "two ivory hands guarding a small forest shield with antique gold cross"
+    },
+    {
+      "category": "skills",
+      "id": "sk_divine_ascent",
+      "subject": "an ivory pair of ascending wings holding a single antique gold star"
+    },
+    {
+      "category": "equipment",
+      "id": "wooden_sword",
+      "subject": "a simple wooden practice sword, warm muted brown blade, sage wrapped grip, antique gold small guard"
+    },
+    {
+      "category": "equipment",
+      "id": "leather_cap",
+      "subject": "a soft sage leather cap with an ivory stitched seam and small antique gold buckle"
+    },
+    {
+      "category": "equipment",
+      "id": "cloth_cape",
+      "subject": "a short flowing sage cloth cape with ivory lining and antique gold neck clasp"
+    },
+    {
+      "category": "equipment",
+      "id": "iron_shield",
+      "subject": "a plain rounded iron kite shield in ivory metal, forest center boss and antique gold rim"
+    },
+    {
+      "category": "equipment",
+      "id": "seeker_staff",
+      "subject": "a slender warm wood walking staff with sage grip and an ivory sprout at its gold tip"
+    },
+    {
+      "category": "equipment",
+      "id": "novice_tome",
+      "subject": "a small closed forest green novice book with ivory pages and antique gold corner guards"
+    },
+    {
+      "category": "equipment",
+      "id": "devotee_rosary",
+      "subject": "an ivory devotional journal with sage binding and an antique gold cross bookmark"
+    },
+    {
+      "category": "equipment",
+      "id": "warrior_gauntlets",
+      "subject": "a pair of sturdy ivory metal gauntlets with sage leather cuffs and antique gold knuckle bands"
+    },
+    {
+      "category": "equipment",
+      "id": "iron_boots",
+      "subject": "a pair of ivory iron boots with sage ankle straps and simple gold buckles"
+    },
+    {
+      "category": "equipment",
+      "id": "prayer_beads",
+      "subject": "a loop of sage and ivory prayer beads with one antique gold oval pendant, no extra symbols"
+    },
+    {
+      "category": "equipment",
+      "id": "steel_blade",
+      "subject": "a slim ivory steel sword with sage leather grip and elegant antique gold guard"
+    },
+    {
+      "category": "equipment",
+      "id": "knight_helm",
+      "subject": "a medieval ivory metal knight helmet with sage visor slit and restrained antique gold crest"
+    },
+    {
+      "category": "equipment",
+      "id": "magic_ring",
+      "subject": "one antique gold finger ring with a faceted sage gemstone and ivory highlight"
+    },
+    {
+      "category": "equipment",
+      "id": "holy_tome",
+      "subject": "a closed ivory Holy Bible with sage spine and one antique gold cross on the cover, no lettering"
+    },
+    {
+      "category": "equipment",
+      "id": "silver_boots",
+      "subject": "a pair of elegant ivory silver boots with sage folded cuffs and antique gold clasps"
+    },
+    {
+      "category": "equipment",
+      "id": "sage_crystal",
+      "subject": "a large faceted sage crystal with ivory highlights resting in a small antique gold base"
+    },
+    {
+      "category": "equipment",
+      "id": "pilgrim_robe",
+      "subject": "a humble forest-green pilgrim cloak with ivory hood lining, antique gold clasp"
+    },
+    {
+      "category": "equipment",
+      "id": "berserker_axe",
+      "subject": "a broad single ivory steel battle axe with sage grip and antique gold carved socket"
+    },
+    {
+      "category": "equipment",
+      "id": "truth_lantern",
+      "subject": "a small antique gold hanging lantern with sage metal frame and warm ivory flame"
+    },
+    {
+      "category": "equipment",
+      "id": "dragon_sword",
+      "subject": "a grand ivory sword with a sage dragon-head guard and antique gold pommel, no separate dragon"
+    },
+    {
+      "category": "equipment",
+      "id": "enchanted_armor",
+      "subject": "an ivory breastplate with forest inset panels, antique gold seams and a central sage crystal"
+    },
+    {
+      "category": "equipment",
+      "id": "mana_crystal",
+      "subject": "a rounded glowing sage gemstone within an antique gold claw setting, ivory facets"
+    },
+    {
+      "category": "equipment",
+      "id": "crown_seeker",
+      "subject": "a modest antique gold circlet with three sage leaf points and a small ivory stone"
+    },
+    {
+      "category": "equipment",
+      "id": "angelic_wings",
+      "subject": "one symmetrical pair of ivory feathered angel wings with sage shadow and small gold clasp"
+    },
+    {
+      "category": "equipment",
+      "id": "rune_gauntlets",
+      "subject": "a pair of sage gauntlets with ivory engraved geometric inlay and antique gold cuffs, no written runes"
+    },
+    {
+      "category": "equipment",
+      "id": "sanctuary_amulet",
+      "subject": "an ivory cross pendant inside a simple antique gold oval with sage backing"
+    },
+    {
+      "category": "equipment",
+      "id": "phoenix_cape",
+      "subject": "a flowing forest and muted gold feather-edge cape with warm ivory lining, no bird"
+    },
+    {
+      "category": "equipment",
+      "id": "knight_shield",
+      "subject": "a broad sage heater shield with a diagonal ivory band and antique gold rim"
+    },
+    {
+      "category": "equipment",
+      "id": "oracle_lens",
+      "subject": "a round sage glass magnifying lens in antique gold frame, ivory star reflection, short handle"
+    },
+    {
+      "category": "equipment",
+      "id": "prophet_mantle",
+      "subject": "an ivory ceremonial shoulder mantle with sage border and a small antique gold sun clasp"
+    },
+    {
+      "category": "equipment",
+      "id": "celestial_blade",
+      "subject": "an elegant ivory sword with a crescent gold guard and sage star-shaped pommel"
+    },
+    {
+      "category": "equipment",
+      "id": "legendary_boots",
+      "subject": "a pair of forest green tall boots with ivory wing-shaped side ornaments and gold buckles"
+    },
+    {
+      "category": "equipment",
+      "id": "seraph_blade",
+      "subject": "an ivory blade with a small feathered gold wing guard and sage wrapped handle"
+    },
+    {
+      "category": "equipment",
+      "id": "infinity_gem",
+      "subject": "an ivory faceted gemstone with a sage center encircled by one gold infinity loop"
+    },
+    {
+      "category": "equipment",
+      "id": "sacred_scripture",
+      "subject": "an unfurled ivory parchment scroll with sage rollers and antique gold ribbon, no text"
+    },
+    {
+      "category": "equipment",
+      "id": "warlord_armor",
+      "subject": "a strong forest breastplate with ivory metal shoulders and antique gold central sun emblem"
+    },
+    {
+      "category": "equipment",
+      "id": "divine_crown",
+      "subject": "an ornate antique gold crown with ivory star points and sage jewels"
+    },
+    {
+      "category": "equipment",
+      "id": "archangel_wings",
+      "subject": "a grand pair of layered ivory feathered wings with sage shadows and antique gold central star"
+    },
+    {
+      "category": "equipment",
+      "id": "timeless_relic",
+      "subject": "a small elegant antique gold hourglass with sage glass and warm ivory sand"
+    },
+    {
+      "category": "equipment",
+      "id": "genesis_blade",
+      "subject": "a broad ivory sword with sage celestial inlay and an antique gold ring-shaped guard"
+    },
+    {
+      "category": "equipment",
+      "id": "eternity_ring",
+      "subject": "an antique gold ring with an ivory orbiting star and sage central gemstone"
+    },
+    {
+      "category": "equipment",
+      "id": "omega_robe",
+      "subject": "an ivory ceremonial robe with forest trim and antique gold arched embroidery, no rainbow colors"
+    },
+    {
+      "category": "equipment",
+      "id": "shadow_cloak",
+      "subject": "a deep forest hooded cloak with sage interior and a small antique gold crescent clasp"
+    },
+    {
+      "category": "equipment",
+      "id": "void_crown",
+      "subject": "a dark forest crown with ivory crescent points and thin antique gold edges"
+    },
+    {
+      "category": "equipment",
+      "id": "blood_chalice",
+      "subject": "an antique gold chalice with sage stem and muted terracotta liquid, ivory light at the rim"
+    },
+    {
+      "category": "equipment",
+      "id": "crimson_crown",
+      "subject": "a low antique gold crown with sage leaf engraving, ivory points, muted terracotta central jewel"
+    },
+    {
+      "category": "equipment",
+      "id": "cosmic_orb",
+      "subject": "a sage celestial orb within two antique gold orbital rings with three ivory stars"
+    },
+    {
+      "category": "equipment",
+      "id": "infinite_scroll",
+      "subject": "a rolled ivory parchment with a sage infinity knot seal and antique gold endcaps"
+    },
+    {
+      "category": "equipment",
+      "id": "divine_circlet",
+      "subject": "an open antique gold circlet with an ivory sun in the center, sage inset leaves"
+    },
+    {
+      "category": "equipment",
+      "id": "sovereign_scepter",
+      "subject": "an ivory and forest royal scepter topped by a small antique gold crown and sage stone"
+    }
+  ]
+}

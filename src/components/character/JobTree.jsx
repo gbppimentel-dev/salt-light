@@ -1,8 +1,4 @@
-import React, { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { JOB_TREE, getJobById } from "@/lib/gameData";
-import { cn } from "@/lib/utils";
-import { ChevronRight, Lock, CheckCircle2, HelpCircle } from "lucide-react";
+import RpgIcon from "@/components/character/RpgIcon";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,6 +7,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { JOB_TREE, getJobById } from "@/lib/game-data";
+import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import { CheckCircle2, ChevronRight, ClipboardList, HelpCircle, Lock, Zap } from "lucide-react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 const TIER_NAMES = [
@@ -29,10 +30,7 @@ export default function JobTree({ character, onChangeJob }) {
   const [showHelp, setShowHelp] = useState(false);
 
   const jobHistory = useMemo(() => {
-    return new Set([
-      ...(character?.job_history || []),
-      currentJobId,
-    ].filter(Boolean));
+    return new Set([...(character?.job_history || []), currentJobId].filter(Boolean));
   }, [character?.job_history, currentJobId]);
 
   const canReachRequiredJob = (requiredJobId) => {
@@ -47,11 +45,11 @@ export default function JobTree({ character, onChangeJob }) {
     return canReachRequiredJob(job.requiredJob);
   };
 
-  const handleChange = (job) => {
+  const handleChange = async (job) => {
     if (!canChangeTo(job)) return;
 
     try {
-      onChangeJob(job.id);
+      await onChangeJob(job.id);
       toast.success(`Job changed to ${job.name}!`);
     } catch (error) {
       console.error(error);
@@ -68,9 +66,7 @@ export default function JobTree({ character, onChangeJob }) {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <p className="text-xs text-muted-foreground">
-          Explore all job paths available to you.
-        </p>
+        <p className="text-xs text-muted-foreground">Explore all job paths available to you.</p>
         <button
           onClick={() => setShowHelp(true)}
           className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
@@ -101,7 +97,8 @@ export default function JobTree({ character, onChangeJob }) {
             <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 space-y-2">
               <p className="font-semibold text-foreground">Tier 2 (Lv 10)</p>
               <p className="text-xs text-muted-foreground">
-                Knight (→ Warrior) • Berserker (→ Warrior) • Sage (→ Scholar) • Scribe (→ Scholar) • Priest (→ Devotee) • Paladin (→ Devotee)
+                Knight (→ Warrior) • Berserker (→ Warrior) • Sage (→ Scholar) • Scribe (→ Scholar) •
+                Priest (→ Devotee) • Paladin (→ Devotee)
               </p>
             </div>
             <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 space-y-2">
@@ -113,19 +110,22 @@ export default function JobTree({ character, onChangeJob }) {
             <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 space-y-2">
               <p className="font-semibold text-foreground">Tier 4 (Lv 25)</p>
               <p className="text-xs text-muted-foreground">
-                Dark Knight (→ Knight) • Blood Mage (→ Berserker) • Arch Sage (→ Oracle) • Sanctifier (→ Prophet)
+                Dark Knight (→ Knight) • Blood Mage (→ Berserker) • Arch Sage (→ Oracle) •
+                Sanctifier (→ Prophet)
               </p>
             </div>
             <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 space-y-2">
               <p className="font-semibold text-foreground">Tier 5 (Lv 35)</p>
               <p className="text-xs text-muted-foreground">
-                Shadow Lord (→ Dark Knight) • Blood Lord (→ Blood Mage) • Mystic (→ Arch Sage) • Ascended (→ Sanctifier)
+                Shadow Lord (→ Dark Knight) • Blood Lord (→ Blood Mage) • Mystic (→ Arch Sage) •
+                Ascended (→ Sanctifier)
               </p>
             </div>
             <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 space-y-2">
               <p className="font-semibold text-foreground">Tier 6 (Lv 50)</p>
               <p className="text-xs text-muted-foreground">
-                Void Master (→ Shadow Lord) • Crimson King (→ Blood Lord) • Cosmic Sage (→ Mystic) • Divine Sovereign (→ Ascended)
+                Void Master (→ Shadow Lord) • Crimson King (→ Blood Lord) • Cosmic Sage (→ Mystic) •
+                Divine Sovereign (→ Ascended)
               </p>
             </div>
           </div>
@@ -150,7 +150,8 @@ export default function JobTree({ character, onChangeJob }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {jobs.map((job, i) => {
                   const isCurrent = job.id === currentJobId;
-                  const accessible = level >= job.requiredLevel && canReachRequiredJob(job.requiredJob);
+                  const accessible =
+                    level >= job.requiredLevel && canReachRequiredJob(job.requiredJob);
                   const canChange = canChangeTo(job);
                   const reqJob = job.requiredJob ? getJobById(job.requiredJob) : null;
 
@@ -161,17 +162,17 @@ export default function JobTree({ character, onChangeJob }) {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.05 }}
                       className={cn(
-                        "rounded-xl border-2 p-4 transition-all",
+                        "rounded-[20px] border p-5 transition-colors",
                         isCurrent
                           ? "border-primary bg-primary/5 shadow-md shadow-primary/10"
                           : canChange
                             ? "border-border bg-card hover:border-primary/40 cursor-pointer"
-                            : "border-border/50 bg-muted/30 opacity-60"
+                            : "border-border/50 bg-muted/30 opacity-60",
                       )}
                     >
                       <div className="flex items-start gap-3">
-                        <span className={cn("text-3xl shrink-0", !accessible && "opacity-50")}>
-                          {job.icon}
+                        <span className={cn("rpg-artwork", !accessible && "opacity-60")}>
+                          <RpgIcon src={job.icon} size={52} />
                         </span>
 
                         <div className="flex-1 min-w-0">
@@ -198,14 +199,14 @@ export default function JobTree({ character, onChangeJob }) {
                           <div className="mt-2 space-y-1">
                             {reqJob && (
                               <p className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                <span className="text-[8px]">📋</span>
+                                <ClipboardList size={10} aria-hidden="true" />
                                 Requires: <span className="font-medium">{reqJob.name}</span>
                               </p>
                             )}
 
                             {job.requiredLevel > 1 && (
                               <p className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                <span className="text-[8px]">⚡</span>
+                                <Zap size={10} aria-hidden="true" />
                                 Level {job.requiredLevel}+
                               </p>
                             )}
@@ -215,7 +216,13 @@ export default function JobTree({ character, onChangeJob }) {
                             {job.bonuses.map((b, bi) => (
                               <li key={bi} className="text-[11px] flex items-start gap-1">
                                 <CheckCircle2 className="w-3 h-3 text-primary mt-0.5 shrink-0" />
-                                <span className={isCurrent ? "text-foreground font-medium" : "text-muted-foreground"}>
+                                <span
+                                  className={
+                                    isCurrent
+                                      ? "text-foreground font-medium"
+                                      : "text-muted-foreground"
+                                  }
+                                >
                                   {b}
                                 </span>
                               </li>

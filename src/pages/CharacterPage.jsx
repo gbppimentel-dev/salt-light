@@ -1,927 +1,646 @@
-import db from "@/api/base44Client";
-import React, { useEffect, useRef, useState } from "react";
-import { useCharacter } from "@/lib/useCharacter";
-import { getJobById, getTitle } from "@/lib/gameData";
-import CharacterAvatar from "@/components/character/CharacterAvatar";
-import CharacterSetup from "@/components/character/CharacterSetup";
-import XPBar from "@/components/character/XPBar";
-import EquipmentGrid from "@/components/character/EquipmentGrid";
-import JobTree from "@/components/character/JobTree";
-import SkillTree from "@/components/character/SkillTree";
-import FriendsPanel from "@/components/character/FriendsPanel";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Tooltip from "@/components/ui/tooltip";
+import { celebrate } from "@/lib/celebrations";
+import { moveViewport } from "@/lib/viewport";
+import ChoiceSelect from "@/components/ui/ChoiceSelect";
+import { useEffect, useRef, useState } from "react";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
-  Trophy,
-  Swords,
-  Sparkles,
-  Trash2,
-  Zap,
   BookOpen,
-  Flame,
-  Shield,
-  Sun,
-  Moon,
-  Brain,
-  LogOut,
-  Pencil,
+  Check,
+  Compass,
+  Copy,
   Download,
+  Eye,
+  EyeOff,
+  Feather,
+  Pencil,
+  Plus,
+  Shield,
+  Sparkles,
+  Trophy,
+  Users,
+  X,
+  Zap,
 } from "lucide-react";
-import { EQUIPMENT, SKILLS } from "@/lib/gameData";
-import { motion } from "framer-motion";
-import { useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { useAuth } from "@/lib/AuthContext";
 import { Link } from "react-router-dom";
-
-function StatBox({ icon: Icon, label, value, color = "text-primary" }) {
-  return (
-    <div className="text-center p-3 rounded-xl bg-card border">
-      <Icon className={`w-4 h-4 mx-auto mb-1 ${color}`} />
-      <p className="font-display font-bold text-lg leading-none">{value}</p>
-      <p className="text-[10px] text-muted-foreground mt-0.5">{label}</p>
-    </div>
-  );
-}
-
-function ExportSectionTitle({ children }) {
-  return (
-    <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-      {children}
-    </p>
-  );
-}
-
-const BIBLE_VERSION_CHOICES = [
-  { key: "nlt", name: "New Living Translation", abbreviation: "NLT", language: "English", matches: ["nlt", "new living translation"] },
-  { key: "niv", name: "New International Version", abbreviation: "NIV", language: "English", matches: ["niv", "new international version"] },
-  { key: "message", name: "The Message", abbreviation: "MSG", language: "English", matches: ["msg", "the message", "message bible"] },
-  { key: "kjv", name: "King James Version", abbreviation: "KJV", language: "English", matches: ["kjv", "king james version"] },
-];
-
-function matchesBibleVersion(bible, choice) {
-  const details = [
-    bible?.abbreviation,
-    bible?.abbreviationLocal,
-    bible?.name,
-    bible?.nameLocal,
-    bible?.description,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  return choice.matches.some((match) => details.includes(match));
-}
+import { useQueryClient } from "@tanstack/react-query";
+import db from "@/api/db";
+import { useAuth } from "@/lib/AuthContext";
+import { isDemo } from "@/lib/demo";
+import { EQUIPMENT, SKILLS, TITLES, getJobById, getTitle } from "@/lib/game-data";
+import { PROFILE_PALETTES, renderJourneyCard } from "@/lib/journey-card";
+import { useCharacter } from "@/hooks/useCharacter";
+import RpgIcon from "@/components/character/RpgIcon";
+import CharacterSetup from "@/components/character/CharacterSetup";
+import EquipmentGrid from "@/components/character/EquipmentGrid";
+import VocationStudio from "@/components/character/VocationStudio";
+import FriendsPanel from "@/components/character/FriendsPanel";
+import AnimatedNumber from "@/components/dashboard/AnimatedNumber";
+import {
+  ActionButton,
+  ChapterIntro,
+  EmptyChapter,
+  Reveal,
+  StatusNote,
+} from "@/components/ui/Atelier";
+import "@/styles/journey.css";
 
 export default function CharacterPage() {
   const {
     character,
     levelInfo,
     achievementState,
-    achievementCompletionPercent,
-    achievementUnlockedCount,
-    achievementTotalCount,
     isLoading,
+    error,
+    refetch,
     createCharacter,
     toggleEquip,
     buyEquipment,
     unlockSkill,
     changeJob,
-    MAX_EQUIPPED,
   } = useCharacter();
-
-  const queryClient = useQueryClient();
-  const { signOut } = useAuth();
-  const exportRef = useRef(null);
-
-  const [deleting, setDeleting] = useState(false);
-  const [renaming, setRenaming] = useState(false);
-  const [newName, setNewName] = useState("");
-  const [isDark, setIsDark] = useState(() =>
-    typeof window !== "undefined" &&
-    document.documentElement.classList.contains("dark")
-  );
-  const [bibleVersion, setBibleVersion] = useState({ key: "nlt", name: "New Living Translation", abbreviation: "NLT" });
-  const [availableBibleVersions, setAvailableBibleVersions] = useState([]);
-  const [bibleVersionsLoading, setBibleVersionsLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadBibleVersions() {
+  const { user } = useAuth();
+  const client = useQueryClient();
+  const initial =
+    user?.user_metadata?.journey_profile ||
+    (() => {
       try {
-        const user = await db.auth.me();
-        const savedVersion = user?.user_metadata?.bible_version;
-        if (savedVersion?.id && !cancelled) {
-          setBibleVersion(savedVersion);
-        }
-
-        const apiKey = import.meta.env.VITE_API_BIBLE_KEY;
-        if (!apiKey) return;
-
-        const response = await fetch("https://rest.api.bible/v1/bibles", {
-          headers: { "api-key": apiKey },
-        });
-        if (!response.ok) throw new Error("Could not load Bible versions.");
-
-        const data = await response.json();
-        const bibles = data?.data || [];
-        const available = BIBLE_VERSION_CHOICES.map((choice) => {
-          const bible = bibles.find((item) => matchesBibleVersion(item, choice));
-          return {
-            ...choice,
-            id: bible?.id || "",
-          };
-        });
-
-        if (!cancelled) setAvailableBibleVersions(available);
-      } catch (error) {
-        console.warn("Could not load Bible versions", error);
-        if (!cancelled) {
-          setAvailableBibleVersions(BIBLE_VERSION_CHOICES.map((choice) => ({ ...choice, id: "" })));
-        }
-      } finally {
-        if (!cancelled) setBibleVersionsLoading(false);
+        return JSON.parse(localStorage.getItem(`salt-light-profile-${user?.id}`)) || {};
+      } catch {
+        return {};
       }
+    })();
+  const [profile, setProfile] = useState(initial),
+    [customizing, setCustomizing] = useState(false),
+    [name, setName] = useState(""),
+    [bio, setBio] = useState(initial.bio || ""),
+    [palette, setPalette] = useState(initial.palette || "forest"),
+    [title, setTitle] = useState(initial.title || ""),
+    [featured, setFeatured] = useState(initial.featured || []),
+    [pending, setPending] = useState(false),
+    [failure, setFailure] = useState(""),
+    [note, setNote] = useState("");
+  const [spoilers, setSpoilers] = useState(false),
+    [focusedItem, setFocusedItem] = useState(null),
+    [badgeSearch, setBadgeSearch] = useState(""),
+    [badgeLimit, setBadgeLimit] = useState(24),
+    [cardPending, setCardPending] = useState(false),
+    [effects, setEffects] = useState(false);
+  const customizer = useRef(null);
+  useEffect(() => {
+    if (customizing) {
+      setName(character?.name || "");
+      requestAnimationFrame(() => moveViewport(customizer.current, { nearest: true }));
     }
-
-    loadBibleVersions();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const handleBibleVersionChange = async (choiceKey) => {
-    const selected = availableBibleVersions.find((choice) => choice.key === choiceKey);
-    if (!selected?.id) {
-      toast.error("That Bible version is not available with your current API.Bible key.");
-      return;
-    }
-
-    const nextVersion = {
-      key: selected.key,
-      id: selected.id,
-      name: selected.name,
-      abbreviation: selected.abbreviation,
-      language: selected.language,
-    };
-
-    try {
-      const user = await db.auth.me();
-      await db.auth.updateUser({
-        data: {
-          ...(user?.user_metadata || {}),
-          bible_version: nextVersion,
-        },
-      });
-      setBibleVersion(nextVersion);
-      toast.success(`${nextVersion.abbreviation} is now your Bible version.`);
-    } catch (error) {
-      console.error("Failed to save Bible version", error);
-      toast.error("Could not save your Bible version.");
-    }
-  };
-
-  const toggleTheme = () => {
-    const next = !isDark;
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-    setIsDark(next);
-  };
-
-  const handleRename = async () => {
-    if (!newName.trim() || !character) return;
-    try {
-      await db.entities.Character.update(character.id, { name: newName.trim() });
-      queryClient.invalidateQueries({ queryKey: ["character"] });
-      toast.success("Character renamed!");
-      setRenaming(false);
-      setNewName("");
-    } catch (e) {
-      toast.error("Failed to rename character");
-    }
-  };
-
-  const handleDeleteAccount = async () => {
-    setDeleting(true);
-    try {
-      if (character) await db.entities.Character.delete(character.id);
-      queryClient.invalidateQueries({ queryKey: ["character"] });
-      toast.success("Character deleted. Start fresh!");
-    } finally {
-      setDeleting(false);
-    }
-  };
-
-  const exportProfileCard = async () => {
-    const html2canvas = (await import("html2canvas")).default;
-    const element = exportRef.current;
-    if (!element) return;
-
-    try {
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        backgroundColor: "#ffffff",
-        logging: false,
-        useCORS: true,
-      });
-      const link = document.createElement("a");
-      link.href = canvas.toDataURL("image/png");
-      link.download = `${character.name}-profile.png`;
-      link.click();
-      toast.success("Profile card downloaded!");
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to export profile");
-    }
-  };
-
-  if (isLoading) {
+  }, [customizing, character?.name]);
+  if (isLoading)
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+      <div className="empty-state" role="status">
+        <span className="loading-orbit" aria-label="Loading journey" />
       </div>
     );
-  }
-
+  if (error)
+    return (
+      <EmptyChapter
+        icon={Compass}
+        title="Your Journey Couldn’t Load"
+        action={<ActionButton onClick={refetch}>Try Again</ActionButton>}
+      />
+    );
   if (!character) return <CharacterSetup onSetup={createCharacter} />;
+  const job = getJobById(character.current_job),
+    ink =
+      PROFILE_PALETTES.find((item) => item.id === (profile.palette || "forest"))?.ink ||
+      PROFILE_PALETTES[0].ink;
+  const gear = EQUIPMENT.filter((item) => character.equipped_items?.includes(item.id));
+  const learned = SKILLS.filter((item) => character.unlocked_skills?.includes(item.id));
+  const earned = achievementState.evaluated.filter((item) => item.unlocked);
+  const favourites = (profile.featured || [])
+    .map((id) => earned.find((item) => item.id === id))
+    .filter(Boolean);
+  const progress = Math.round((levelInfo.currentXP / levelInfo.neededXP) * 100);
+  async function saveProfile(event) {
+    event.preventDefault();
+    if (pending || !name.trim()) return;
+    setPending(true);
+    setFailure("");
+    const next = {
+      bio: bio.trim().slice(0, 180),
+      palette,
+      title: title || getTitle(levelInfo.level),
+      featured: featured.filter((id) => earned.some((item) => item.id === id)).slice(0, 3),
+    };
+    let nameSaved = false;
+    try {
+      await db.entities.Character.update(character.id, { name: name.trim().slice(0, 40) });
+      nameSaved = true;
+      if (!isDemo()) {
+        const result = await db.auth.updateUser({
+          data: { ...(user.user_metadata || {}), journey_profile: next },
+        });
+        if (result.error) throw result.error;
+      }
+      localStorage.setItem(`salt-light-profile-${user.id}`, JSON.stringify(next));
+      setProfile(next);
 
-  const currentJob = getJobById(character.current_job || "seeker");
-  const equippedCount = character.equipped_items?.length || 0;
-  const title = getTitle(levelInfo.level);
-
+      setCustomizing(false);
+      await client.invalidateQueries({ queryKey: ["character"] });
+      requestAnimationFrame(() =>
+        moveViewport(document.querySelector(".journey-identity"), { nearest: true }),
+      );
+      celebrate({
+        kind: "profile",
+        title: "Ready to Shine!",
+        label: "CHARACTER CARD SAVED",
+        art: job.icon,
+        description: `${next.featured.length} ${next.featured.length === 1 ? "medal" : "medals"} on display · ${PROFILE_PALETTES.find((item) => item.id === palette)?.name}`,
+      });
+    } catch (err) {
+      if (nameSaved) await db.entities.Character.update(character.id, { name: character.name });
+      setFailure(err.message || "Could not update your profile.");
+    } finally {
+      setPending(false);
+    }
+  }
+  async function shareCard() {
+    if (cardPending) return;
+    setCardPending(true);
+    setFailure("");
+    try {
+      const href = await renderJourneyCard(character, profile);
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = `${character.name.replace(/[^a-z0-9-]/gi, "-")}-salt-light.png`;
+      link.click();
+    } catch {
+      setFailure("Your card couldn’t render. Please try again once the artwork has loaded.");
+    } finally {
+      setCardPending(false);
+    }
+  }
+  async function copyID() {
+    try {
+      await navigator.clipboard.writeText(character.public_id || "");
+      setNote("Your Public ID is copied.");
+    } catch {
+      setFailure("Copy isn’t available. You can select your Public ID below.");
+    }
+  }
   return (
-    <div className="space-y-5">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-bold">Character</h1>
-          <p className="text-sm text-muted-foreground">
-            Level up, equip, and advance your path
-          </p>
-        </div>
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={exportProfileCard}
-          className="shrink-0"
-          title="Download profile card"
-        >
-          <Download className="w-4 h-4" />
-        </Button>
-      </div>
-
-      {/* Hero Card */}
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-        <Card className="bg-gradient-to-br from-primary/5 via-accent/5 to-background">
-          <CardContent className="p-5 flex flex-col sm:flex-row items-center gap-5">
-            <CharacterAvatar character={character} size="lg" />
-            <div className="flex-1 space-y-4 w-full">
-              <div className="flex items-start gap-2 flex-wrap">
-                <span className="text-xl mt-0.5">{currentJob.icon}</span>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="font-display font-bold text-base leading-none">
-                      {character.name}
-                    </p>
-                    <Dialog open={renaming} onOpenChange={setRenaming}>
-                      <button
-                        onClick={() => {
-                          setNewName(character.name);
-                          setRenaming(true);
-                        }}
-                        className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-                        aria-label="Rename character"
-                        type="button"
-                      >
-                        <Pencil className="w-4 h-4" />
-                      </button>
-                      <DialogContent>
-                        <DialogHeader>
-                          <DialogTitle>Rename Character</DialogTitle>
-                          <DialogDescription>
-                            Enter a new name for your character
-                          </DialogDescription>
-                        </DialogHeader>
-                        <Input
-                          value={newName}
-                          onChange={(e) => setNewName(e.target.value)}
-                          placeholder="Enter new name..."
-                          autoFocus
-                          onKeyDown={(e) => e.key === "Enter" && handleRename()}
-                        />
-                        <DialogFooter>
-                          <Button variant="outline" onClick={() => setRenaming(false)}>
-                            Cancel
-                          </Button>
-                          <Button onClick={handleRename} disabled={!newName.trim()}>
-                            Rename
-                          </Button>
-                        </DialogFooter>
-                      </DialogContent>
-                    </Dialog>
-                  </div>
-                  <p className="text-xs text-muted-foreground">{currentJob.name}</p>
-                  {currentJob.bonuses?.length > 0 && (
-                    <div className="flex flex-wrap gap-1 mt-1">
-                      {currentJob.bonuses.map((b, i) => (
-                        <span
-                          key={i}
-                          className="text-[10px] bg-primary/10 text-primary rounded px-1.5 py-0.5 font-medium"
-                        >
-                          {b}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <XPBar
-                currentXP={levelInfo.currentXP}
-                neededXP={levelInfo.neededXP}
-                level={levelInfo.level}
-              />
-
-              <div className="grid grid-cols-3 gap-2">
-                <StatBox
-                  icon={Trophy}
-                  label="Goals Done"
-                  value={character.goals_completed || 0}
-                  color="text-accent"
-                />
-                <StatBox
-                  icon={Zap}
-                  label="Total XP"
-                  value={character.total_xp || 0}
-                  color="text-chart-2"
-                />
-                <StatBox
-                  icon={BookOpen}
-                  label="Faith"
-                  value={character.faith || 0}
-                  color="text-primary"
-                />
-                <StatBox
-                  icon={Sparkles}
-                  label="Skill Pts"
-                  value={character.skill_points || 0}
-                  color="text-chart-4"
-                />
-                <StatBox
-                  icon={Swords}
-                  label="Equipped"
-                  value={`${equippedCount}/${MAX_EQUIPPED}`}
-                  color="text-chart-3"
-                />
-                <StatBox
-                  icon={Flame}
-                  label="Total Faith"
-                  value={character.total_faith || 0}
-                  color="text-orange-500"
-                />
-              </div>
-
-              <Card className="bg-muted/30 border-dashed">
-                <CardContent className="p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2">
-                      <div className="w-4 h-4 mt-0.5 text-primary">🏅</div>
-                      <div>
-                        <p className="text-sm font-semibold">Achievements</p>
-                        <p className="text-xs text-muted-foreground">
-                          {achievementUnlockedCount}/{achievementTotalCount} unlocked
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-sm font-bold text-primary">
-                      {achievementCompletionPercent}%
-                    </span>
-                  </div>
-
-                  <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-primary transition-all"
-                      style={{ width: `${achievementCompletionPercent}%` }}
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs text-muted-foreground">
-                      Track milestones for level, devotion, equipment, skills, and job progress.
-                    </p>
-                    <Button asChild variant="outline" size="sm" className="shrink-0 min-h-[44px]">
-                      <Link to="/achievements">View</Link>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {equippedCount > 0 && (
-                <div className="space-y-1.5">
-                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1">
-                    <Shield className="w-3 h-3" /> Equipped Effects
-                  </p>
-                  <div className="space-y-1">
-                    {EQUIPMENT.filter((e) => character.equipped_items?.includes(e.id)).map((item) => (
-                      <div key={item.id} className="flex items-center gap-2 text-xs">
-                        <span>{item.icon}</span>
-                        <span className="font-medium text-foreground">{item.name}</span>
-                        <span className="text-muted-foreground">—</span>
-                        <span className={item.passive ? "text-primary font-medium" : "text-muted-foreground italic"}>
-                          {item.passive || "No passive"}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {character.unlocked_skills?.length > 0 && (
-                <div className="space-y-1.5">
-                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1">
-                    <Brain className="w-3 h-3" /> Active Skills ({character.unlocked_skills.length})
-                  </p>
-                  <div className="max-h-32 overflow-y-auto pr-2 space-y-1">
-                    {SKILLS.filter((s) => character.unlocked_skills.includes(s.id)).map((skill) => (
-                      <div key={skill.id} className="flex items-center gap-2 text-xs flex-wrap">
-                        <span className="shrink-0">{skill.icon}</span>
-                        <span className="font-medium text-foreground">{skill.name}</span>
-                        <span className="text-muted-foreground shrink-0">—</span>
-                        <span className="text-chart-4 font-medium">{skill.description}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-
-      <Tabs defaultValue="equipment">
-        <TabsList className="w-full grid grid-cols-2 sm:grid-cols-4 h-auto">
-          <TabsTrigger value="equipment" className="font-display text-xs min-h-[44px]">
-            ⚔️ Equipment
-          </TabsTrigger>
-          <TabsTrigger value="jobs" className="font-display text-xs min-h-[44px]">
-            🗺️ Jobs
-          </TabsTrigger>
-          <TabsTrigger value="skills" className="font-display text-xs min-h-[44px]">
-            ✨ Skills
-          </TabsTrigger>
-          <TabsTrigger value="friends" className="font-display text-xs min-h-[44px]">
-            👥 Friends
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="equipment">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="font-display text-base">Equipment Shop</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <EquipmentGrid character={character} onEquip={toggleEquip} onBuy={buyEquipment} />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="jobs">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="font-display text-base">Job Tree</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <JobTree character={character} onChangeJob={changeJob} />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="skills">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="font-display text-base">Skill Tree</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <SkillTree character={character} onUnlockSkill={unlockSkill} />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="friends">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="font-display text-base">Friends</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <FriendsPanel />
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="font-display text-base">Appearance</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div>
-              <p className="text-sm font-medium">Theme</p>
-              <p className="text-xs text-red-600 mt-1">Dark mode is currently disabled due to bugs.</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                This is temporary while the styling is being refined.
-              </p>
-            </div>
-
-            <Button
-              variant="outline"
-              size="sm"
-              className="min-h-[44px] gap-2 font-display opacity-60 cursor-not-allowed"
-              disabled
-              title="Dark mode is temporarily disabled"
+    <div className="atelier-page journey-page">
+      <ChapterIntro
+        eyebrow="A Person · A Calling · A Story"
+        title="My Journey"
+        art={job.icon}
+        icon={Compass}
+        actions={
+          <>
+            <ActionButton
+              icon={Pencil}
+              className="quiet"
+              onClick={() => {
+                if (!customizing) {
+                  setBio(profile.bio || "");
+                  setPalette(profile.palette || "forest");
+                  setTitle(profile.title || getTitle(levelInfo.level));
+                  setFeatured(
+                    (profile.featured?.length
+                      ? profile.featured
+                      : earned.slice(-3).map((item) => item.id)
+                    )
+                      .filter((id) => earned.some((item) => item.id === id))
+                      .slice(0, 3),
+                  );
+                  setBadgeSearch("");
+                  setBadgeLimit(24);
+                }
+                setCustomizing(!customizing);
+              }}
             >
-              {isDark ? (
-                <>
-                  <Sun className="w-4 h-4" /> Light Mode
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4" /> Dark Mode
-                </>
-              )}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="font-display text-base">Bible Version</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div>
-            <p className="text-sm font-medium">Preferred translation</p>
-            <p className="text-xs text-muted-foreground mt-1">
-              This version is used automatically for your Devotion passage previews.
-            </p>
-          </div>
-
-          <Select
-            value={bibleVersion.key || "nlt"}
-            onValueChange={handleBibleVersionChange}
-            disabled={bibleVersionsLoading}
-          >
-            <SelectTrigger className="min-h-[44px]">
-              <SelectValue placeholder="Choose a Bible version" />
-            </SelectTrigger>
-            <SelectContent>
-              {availableBibleVersions.map((choice) => (
-                <SelectItem key={choice.key} value={choice.key} disabled={!choice.id}>
-                  {choice.abbreviation} — {choice.name} ({choice.language})
-                  {!choice.id ? " — unavailable" : ""}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <p className="text-xs text-muted-foreground">
-            Current version: <span className="font-semibold text-foreground">{bibleVersion.abbreviation || "NLT"}</span>
-            {bibleVersion.name ? ` — ${bibleVersion.name}` : ""}
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card className="border-primary/20">
-        <CardContent className="p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-4 flex-col sm:flex-row">
-            <div>
-              <p className="text-sm font-medium">Feedback / Bug Report</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Send a bug report or suggestion.</p>
-            </div>
-
-            <Button asChild className="w-full sm:w-auto min-h-[44px] px-4 sm:px-5">
-              <Link to="/feedback">Open Form</Link>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card className="border-destructive/20">
-        <CardHeader className="pb-3">
-          <CardTitle className="font-display text-base text-destructive">Danger Zone</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium">Log Out</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Sign out of your account.</p>
-            </div>
-            <Button variant="outline" size="sm" className="min-h-[44px] shrink-0" onClick={() => signOut()}>
-              <LogOut className="w-4 h-4 mr-2" /> Log Out
-            </Button>
-          </div>
-
-          <div className="border-t" />
-
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium">Delete Character</p>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Permanently delete all progress. Cannot be undone.
-              </p>
-            </div>
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button variant="destructive" size="sm" className="min-h-[44px] shrink-0" disabled={deleting}>
-                  <Trash2 className="w-4 h-4 mr-2" /> Delete
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Delete Character?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    This will permanently delete <strong>{character.name}</strong> and all progress. This cannot be undone.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel className="min-h-[44px]">Cancel</AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={handleDeleteAccount}
-                    className="min-h-[44px] bg-destructive hover:bg-destructive/90"
-                  >
-                    Yes, Delete Forever
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Export-only profile card */}
-      <div
-        ref={exportRef}
-        className="fixed -left-[99999px] top-0 w-[1480px] p-8 bg-[#f7f6f1]"
-        style={{
-          border: "2px solid #dfddd4",
-          borderRadius: "24px",
-          pointerEvents: "none",
-        }}
+              Make It Yours
+            </ActionButton>
+            <ActionButton icon={Download} pending={cardPending} onClick={shareCard}>
+              Journey Card
+            </ActionButton>
+          </>
+        }
       >
-        <div className="flex gap-8">
-          {/* Left profile column */}
-          <div className="w-[320px] shrink-0">
-            <div className="h-full rounded-[28px] border border-[#d9d7ce] bg-gradient-to-b from-white via-[#f7f5ef] to-[#efe9dc] p-5 shadow-sm">
-              <div className="text-center">
-                <div className="inline-flex items-center rounded-full border border-[#d7d5ca] bg-white px-3 py-1 text-[12px] font-semibold text-[#6c6f7d] shadow-sm">
-                  {currentJob.name}
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center justify-center">
-                <div className="h-[230px] w-[230px] rounded-[28px] border border-[#d7d5ca] bg-white/70 flex items-center justify-center shadow-inner">
-                  <CharacterAvatar character={character} size="xl" />
-                </div>
-              </div>
-
-              <div className="mt-5 text-center">
-                <div className="flex items-center justify-center gap-2">
-                  <h2 className="text-[34px] font-extrabold leading-none tracking-tight text-[#1d2230]">
-                    {character.name}
-                  </h2>
-                  <Pencil className="w-5 h-5 text-[#7e8394] opacity-80" />
-                </div>
-
-                <p className="mt-2 text-[14px] font-medium text-[#6f7384]">
-                  {title}
-                </p>
-
-                {currentJob.bonuses?.length > 0 && (
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    {currentJob.bonuses.slice(0, 3).map((b, i) => (
-                      <span
-                        key={i}
-                        className="rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-[#2b6f3d] border border-[#dfe6d8]"
-                      >
-                        {b}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-6 grid grid-cols-2 gap-2">
-                <div className="rounded-2xl border border-[#dedbd1] bg-white p-3 text-center">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#8a8e9d]">
-                    Level
-                  </p>
-                  <p className="mt-1 text-2xl font-bold text-[#1d2230]">
-                    {levelInfo.level}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-[#dedbd1] bg-white p-3 text-center">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#8a8e9d]">
-                    Title
-                  </p>
-                  <p className="mt-1 text-xl font-bold text-[#1d2230]">
-                    {title}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Main content */}
-          <div className="flex-1 space-y-5">
-            {/* Header */}
-            <div className="rounded-[28px] border border-[#dedbd1] bg-white/90 p-6 shadow-sm">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7f8393]">
-                    Character Profile
-                  </p>
-                  <h3 className="mt-2 text-4xl font-extrabold tracking-tight text-[#1d2230]">
-                    {character.name}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#6f7384]">
-                    {currentJob.icon} {currentJob.name}
-                  </p>
-                </div>
-
-                <div className="text-right">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7f8393]">
-                    Progress
-                  </p>
-                  <p className="mt-2 text-2xl font-bold text-[#1d2230]">
-                    {levelInfo.currentXP} / {levelInfo.neededXP} XP
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-5">
-                <div className="flex items-center justify-between text-sm mb-2">
-                  <span className="font-semibold text-[#2c6f3e]">Level {levelInfo.level}</span>
-                  <span className="text-[#6f7384]">{character.total_xp || 0} total XP</span>
-                </div>
-
-                <div className="h-4 rounded-full bg-[#eef0ea] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#2a7a43] via-[#7f9827] to-[#f6b731]"
-                    style={{
-                      width: `${Math.max(
-                        8,
-                        Math.min(100, (levelInfo.currentXP / Math.max(levelInfo.neededXP, 1)) * 100)
-                      )}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-[24px] border border-[#dedbd1] bg-white p-4 text-center shadow-sm">
-                <Trophy className="mx-auto h-5 w-5 text-[#f4b000]" />
-                <p className="mt-2 text-3xl font-extrabold text-[#1d2230]">
-                  {character.goals_completed || 0}
-                </p>
-                <p className="mt-1 text-sm text-[#6f7384]">Goals Done</p>
-              </div>
-
-              <div className="rounded-[24px] border border-[#dedbd1] bg-white p-4 text-center shadow-sm">
-                <Zap className="mx-auto h-5 w-5 text-[#f4b000]" />
-                <p className="mt-2 text-3xl font-extrabold text-[#1d2230]">
-                  {character.total_xp || 0}
-                </p>
-                <p className="mt-1 text-sm text-[#6f7384]">Total XP</p>
-              </div>
-
-              <div className="rounded-[24px] border border-[#dedbd1] bg-white p-4 text-center shadow-sm">
-                <BookOpen className="mx-auto h-5 w-5 text-[#2c7a3f]" />
-                <p className="mt-2 text-3xl font-extrabold text-[#1d2230]">
-                  {character.faith || 0}
-                </p>
-                <p className="mt-1 text-sm text-[#6f7384]">Faith</p>
-              </div>
-
-              <div className="rounded-[24px] border border-[#dedbd1] bg-white p-4 text-center shadow-sm">
-                <Sparkles className="mx-auto h-5 w-5 text-[#ff4f88]" />
-                <p className="mt-2 text-3xl font-extrabold text-[#1d2230]">
-                  {character.skill_points || 0}
-                </p>
-                <p className="mt-1 text-sm text-[#6f7384]">Skill Pts</p>
-              </div>
-
-              <div className="rounded-[24px] border border-[#dedbd1] bg-white p-4 text-center shadow-sm">
-                <Swords className="mx-auto h-5 w-5 text-[#1ea97f]" />
-                <p className="mt-2 text-3xl font-extrabold text-[#1d2230]">
-                  {equippedCount}/{MAX_EQUIPPED}
-                </p>
-                <p className="mt-1 text-sm text-[#6f7384]">Equipped</p>
-              </div>
-
-              <div className="rounded-[24px] border border-[#dedbd1] bg-white p-4 text-center shadow-sm">
-                <Flame className="mx-auto h-5 w-5 text-[#f27128]" />
-                <p className="mt-2 text-3xl font-extrabold text-[#1d2230]">
-                  {character.total_faith || 0}
-                </p>
-                <p className="mt-1 text-sm text-[#6f7384]">Total Faith</p>
-              </div>
-            </div>
-
-            {/* Achievements */}
-            <div className="rounded-[28px] border border-dashed border-[#d9d7ce] bg-white/80 p-6 shadow-sm">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">🏅</span>
-                    <h4 className="text-2xl font-extrabold text-[#1d2230]">
-                      Achievements
-                    </h4>
-                  </div>
-                  <p className="mt-1 text-sm text-[#6f7384]">
-                    {achievementUnlockedCount}/{achievementTotalCount} unlocked
-                  </p>
-                </div>
-
-                <p className="text-2xl font-extrabold text-[#2c6f3e]">
-                  {achievementCompletionPercent}%
-                </p>
-              </div>
-
-              <div className="mt-5 h-3 rounded-full bg-[#eef0ea] overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#2c6f3e]"
-                  style={{ width: `${achievementCompletionPercent}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Equipment */}
-            <div className="rounded-[28px] border border-[#dedbd1] bg-white/90 p-6 shadow-sm">
-              <ExportSectionTitle>Equipped Items</ExportSectionTitle>
-
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                {EQUIPMENT.filter((e) => character.equipped_items?.includes(e.id)).map((item) => (
-                  <div
-                    key={item.id}
-                    className="rounded-2xl border border-[#e1ded4] bg-[#fbfaf7] p-3"
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-[#e2dfd5]">
-                        <span className="text-lg">{item.icon}</span>
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-semibold text-[#1d2230]">{item.name}</p>
-                        <p className="mt-0.5 text-xs text-[#6f7384]">
-                          {item.type}
-                        </p>
-                        <p
-                          className={`mt-1 text-sm ${
-                            item.passive ? "text-[#2c6f3e]" : "text-[#7e8394] italic"
-                          }`}
-                        >
-                          {item.passive || "No passive"}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Footer line */}
-            <div className="text-center text-[10px] text-[#7a7e8d]">
-              <p>Salt &amp; Light • Character Profile</p>
-              <p className="mt-1">{new Date().toLocaleDateString()}</p>
-            </div>
+        A growing collection of the things you practice, the tools you carry, and the person you’re
+        becoming.
+      </ChapterIntro>
+      <StatusNote error onDismiss={() => setFailure("")}>
+        {failure}
+      </StatusNote>
+      <StatusNote onDismiss={() => setNote("")}>{note}</StatusNote>
+      <Reveal className="journey-identity" style={{ "--profile-ink": ink }}>
+        <svg className="profile-contours" viewBox="0 0 1000 300" fill="none" aria-hidden="true">
+          <path
+            d="M200 360C400 60 700 390 1040 50M200 340C400 40 700 370 1040 30M200 320C400 20 700 350 1040 10"
+            stroke="currentColor"
+          />
+          <circle cx="820" cy="90" r="140" stroke="currentColor" />
+          <circle cx="820" cy="90" r="118" stroke="currentColor" />
+        </svg>
+        <div className="profile-portrait">
+          <RpgIcon src={job.icon} size={120} eager />
+          <span className="profile-level">
+            <small>Level</small>
+            <strong>{levelInfo.level}</strong>
+          </span>
+        </div>
+        <div className="profile-identity-copy">
+          <p>{profile.title || getTitle(levelInfo.level)}</p>
+          <h2>{character.name}</h2>
+          <h3>
+            {job.name}
+            <span>Current Job</span>
+          </h3>
+          <p className="profile-bio">
+            {profile.bio ||
+              "A little more faith, a little more courage. One meaningful step at a time."}
+          </p>
+          <div className="profile-public-id">
+            <span>Public ID</span>
+            <code>{character.public_id || "Preparing Your ID"}</code>
+            <button aria-label="Copy public ID" onClick={copyID} disabled={!character.public_id}>
+              <Copy size={13} />
+            </button>
           </div>
         </div>
+        <div className="profile-featured">
+          <Link className="profile-trophies-link" to="/achievements">
+            <Trophy size={13} /> Trophy Shelf ↗
+          </Link>
+          {(favourites.length ? favourites : earned.slice(-3)).map((item) => (
+            <Tooltip
+              key={item.id}
+              content={
+                <>
+                  <strong>{item.name}</strong>
+                  <br />
+                  {item.description}
+                </>
+              }
+            >
+              <Link to="/achievements" aria-label={item.name}>
+                <RpgIcon src={item.icon} size={58} />
+              </Link>
+            </Tooltip>
+          ))}
+          {!earned.length && <Feather size={45} strokeWidth={0.8} />}
+        </div>
+      </Reveal>
+      {customizing && (
+        <form ref={customizer} className="profile-customizer folio" onSubmit={saveProfile}>
+          <div className="folio-heading">
+            <h2>A Little More You</h2>
+            <button
+              type="button"
+              aria-label="Close profile customization"
+              disabled={pending}
+              onClick={() => setCustomizing(false)}
+            >
+              <X size={17} />
+            </button>
+          </div>
+          <div className="folio-fields">
+            <label className="folio-field">
+              Your Name
+              <input
+                aria-label="Character name"
+                value={name}
+                maxLength={40}
+                onChange={(event) => setName(event.target.value)}
+                required
+              />
+            </label>
+            <label className="folio-field">
+              Earned Title
+              <ChoiceSelect
+                aria-label="Profile title"
+                value={title || getTitle(levelInfo.level)}
+                onChange={(event) => setTitle(event.target.value)}
+              >
+                {TITLES.filter((item) => item.level <= levelInfo.level).map((item) => (
+                  <option key={item.title} value={item.title}>
+                    {item.title}
+                  </option>
+                ))}
+              </ChoiceSelect>
+            </label>
+          </div>
+          <label className="folio-field">
+            A Few Words About Your Journey
+            <textarea
+              aria-label="Profile biography"
+              value={bio}
+              maxLength={180}
+              onChange={(event) => setBio(event.target.value)}
+              rows={2}
+            />
+            <small>{bio.length}/180</small>
+          </label>
+          <div className="profile-palette-picker" role="group" aria-label="Profile card palette">
+            {PROFILE_PALETTES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={palette === item.id}
+                onClick={() => setPalette(item.id)}
+              >
+                <i style={{ background: item.ink }} />
+                {item.name}
+                {palette === item.id && <Check size={12} />}
+              </button>
+            ))}
+          </div>
+          <div className="profile-pin-picker">
+            <p>
+              Your Trophy Shelf <small>{featured.length}/3 pinned</small>
+            </p>
+            <div className="profile-pin-slots">
+              {Array.from({ length: 3 }, (_, i) => {
+                const medal = earned.find((item) => item.id === featured[i]);
+                return (
+                  <button
+                    type="button"
+                    key={i}
+                    aria-label={
+                      medal ? `Remove ${medal.name} from display` : `Empty showcase slot ${i + 1}`
+                    }
+                    onClick={() =>
+                      medal && setFeatured((old) => old.filter((id) => id !== medal.id))
+                    }
+                  >
+                    {medal ? (
+                      <>
+                        <RpgIcon src={medal.icon} size={46} />
+                        <strong>{medal.name}</strong>
+                        <X size={12} />
+                      </>
+                    ) : (
+                      <>
+                        <Plus size={24} />
+                        <span>Pin a Medal</span>
+                      </>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+            <label className="folio-search">
+              <Trophy size={14} />
+              <input
+                aria-label="Find an earned milestone"
+                placeholder="Find your favourite medal…"
+                value={badgeSearch}
+                onChange={(event) => {
+                  setBadgeSearch(event.target.value);
+                  setBadgeLimit(24);
+                }}
+              />
+            </label>
+            <div>
+              {earned
+                .filter((item) =>
+                  `${item.name} ${item.description}`
+                    .toLowerCase()
+                    .includes(badgeSearch.toLowerCase()),
+                )
+                .slice(0, badgeLimit)
+                .map((item) => (
+                  <button
+                    type="button"
+                    key={item.id}
+                    aria-label={`Feature ${item.name}`}
+                    disabled={pending || (featured.length >= 3 && !featured.includes(item.id))}
+                    aria-pressed={featured.includes(item.id)}
+                    onClick={() =>
+                      setFeatured((old) =>
+                        old.includes(item.id)
+                          ? old.filter((id) => id !== item.id)
+                          : old.length < 3
+                            ? [...old, item.id]
+                            : old,
+                      )
+                    }
+                  >
+                    <RpgIcon src={item.icon} size={37} />
+                    <span>
+                      {item.name}
+                      <small>{item.reference || item.rarity}</small>
+                    </span>
+                    <i>{featured.includes(item.id) ? <Check size={12} /> : <Plus size={12} />}</i>
+                  </button>
+                ))}
+            </div>
+            {earned.filter((item) =>
+              `${item.name} ${item.description}`.toLowerCase().includes(badgeSearch.toLowerCase()),
+            ).length > badgeLimit && (
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => setBadgeLimit(badgeLimit + 24)}
+              >
+                More Medals
+              </button>
+            )}
+          </div>
+          <div className="profile-customizer-footer">
+            <ActionButton
+              className="quiet"
+              onClick={() => setCustomizing(false)}
+              disabled={pending}
+            >
+              Cancel
+            </ActionButton>
+            <ActionButton type="submit" icon={Check} pending={pending}>
+              Save Profile
+            </ActionButton>
+          </div>
+        </form>
+      )}
+      <section className="journey-progression">
+        <div className="journey-level-path">
+          <div>
+            <span>Experience</span>
+            <strong>
+              <AnimatedNumber value={levelInfo.currentXP} />
+              <small>/ {levelInfo.neededXP} XP</small>
+            </strong>
+            <span>
+              Level {levelInfo.level + 1}
+              <i>↗</i>
+            </span>
+          </div>
+          <div
+            className="journey-progress-track"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+            aria-label="Experience toward next level"
+          >
+            <span style={{ "--fill": `${progress}%` }} />
+          </div>
+          <p>{levelInfo.neededXP - levelInfo.currentXP} XP to your next level</p>
+        </div>
+        <dl className="journey-stat-ledger">
+          {[
+            [Zap, "Total XP", character.total_xp || 0],
+            [Sparkles, "Current Faith", character.faith || 0],
+            [Trophy, "Goals Completed", character.goals_completed || 0],
+            [BookOpen, "Skill Points", character.skill_points || 0],
+          ].map(([Icon, label, value], index) => (
+            <div key={label}>
+              <dt>
+                <Icon size={13} />
+                {label}
+              </dt>
+              <dd>
+                <AnimatedNumber value={value} delay={index * 0.07} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <nav className="journey-section-links" aria-label="Journey sections">
+        <a
+          href="#vocation"
+          onClick={(event) => {
+            event.preventDefault();
+            moveViewport(document.getElementById("vocation"), { extra: 80 });
+          }}
+        >
+          <Compass size={15} />
+          Jobs & Skills
+        </a>
+        <a
+          href="#equipment"
+          onClick={(event) => {
+            event.preventDefault();
+            moveViewport(document.getElementById("equipment"), { extra: 80 });
+          }}
+        >
+          <Shield size={15} />
+          Equipment
+        </a>
+        <a
+          href="#companions"
+          onClick={(event) => {
+            event.preventDefault();
+            moveViewport(document.getElementById("companions"), { extra: 80 });
+          }}
+        >
+          <Users size={15} />
+          Companions
+        </a>
+      </nav>
+      <Reveal className="journey-loadout">
+        <div className="folio-heading">
+          <div>
+            <p className="atelier-eyebrow">What You Carry</p>
+            <h2>Ready for the Road</h2>
+          </div>
+          <span>{gear.length} of 6 Slots</span>
+          <button
+            className="loadout-effects-toggle"
+            aria-expanded={effects}
+            onClick={() => setEffects(!effects)}
+          >
+            {effects ? "Close Effects" : "Active Effects"}
+          </button>
+        </div>
+        <div className="loadout-rail">
+          {Array.from({ length: 6 }, (_, index) => {
+            const item = gear[index];
+            return item ? (
+              <button
+                key={item.id}
+                className="loadout-slot"
+                onClick={() => setFocusedItem({ id: item.id, key: Date.now() })}
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <RpgIcon src={item.icon} size={60} />
+                <strong>{item.name}</strong>
+                <small>{item.type}</small>
+              </button>
+            ) : (
+              <a key={index} href="#equipment" className="loadout-slot" data-empty="true">
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <Plus size={24} strokeWidth={1} />
+                <strong>Room for More</strong>
+                <small>Choose Equipment</small>
+              </a>
+            );
+          })}
+        </div>
+        {effects && (
+          <div className="journey-effects">
+            <div>
+              <h3>
+                <Compass size={14} />
+                {job.name}
+              </h3>
+              {job.bonuses.map((bonus) => (
+                <p key={bonus}>{bonus}</p>
+              ))}
+            </div>
+            {gear
+              .filter((item) => item.passive)
+              .map((item) => (
+                <div key={item.id}>
+                  <h3>
+                    <RpgIcon src={item.icon} size={25} />
+                    {item.name}
+                  </h3>
+                  <p>{item.passive}</p>
+                </div>
+              ))}
+            {learned.map((skill) => (
+              <div key={skill.id}>
+                <h3>
+                  <RpgIcon src={skill.icon} size={25} />
+                  {skill.name}
+                </h3>
+                <p>{skill.description}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </Reveal>
+      <div className="journey-discovery">
+        <button type="button" aria-pressed={spoilers} onClick={() => setSpoilers(!spoilers)}>
+          {spoilers ? <EyeOff size={14} /> : <Eye size={14} />}{" "}
+          {spoilers ? "Hide Spoilers" : "Reveal All Content"}
+        </button>
       </div>
+      <Reveal>
+        <VocationStudio
+          character={character}
+          spoilers={spoilers}
+          onChangeJob={changeJob}
+          onUnlockSkill={unlockSkill}
+        />
+      </Reveal>
+      <Reveal>
+        <EquipmentGrid
+          character={character}
+          spoilers={spoilers}
+          focusedItem={focusedItem}
+          onEquip={toggleEquip}
+          onBuy={buyEquipment}
+        />
+      </Reveal>
+      <Reveal className="journey-companions" id="companions">
+        <div className="folio-heading">
+          <div>
+            <p className="atelier-eyebrow">Better Alongside One Another</p>
+            <h2>Fellow Travellers</h2>
+          </div>
+          <Link to="/mail">Community ↗</Link>
+        </div>
+        <FriendsPanel compact />
+      </Reveal>
     </div>
   );
 }

@@ -1,0 +1,278 @@
+.reflection-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  min-width: 0;
+}
+.reading-leaf {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--play-gold) 6%, transparent), transparent 55%),
+    hsl(var(--background) / 0.25);
+}
+.reading-leaf-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: hsl(var(--primary));
+  font-size: 10px;
+  font-weight: 750;
+}
+.reading-leaf-heading > a {
+  margin-left: auto;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  font-size: 9px;
+}
+.church-reading-plan {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+.church-reading-plan > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--play-gold);
+  font-weight: 650;
+}
+.church-reading-plan > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.church-reading-plan > a:hover {
+  color: hsl(var(--primary));
+}
+.reading-reference-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 13px 0 18px;
+}
+.reading-reference-row > h2 {
+  font: 700 clamp(25px, 2.5vw, 34px)/1.2 var(--font-editorial);
+  letter-spacing: -0.5px;
+}
+.reading-reference-row > h2 em {
+  color: var(--play-gold);
+  font-style: normal;
+  white-space: nowrap;
+}
+.reading-change {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 9px;
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.05);
+  font-size: 10px;
+  font-weight: 700;
+}
+.reading-change:hover {
+  background: hsl(var(--primary) / 0.12);
+}
+.reading-change:hover > svg {
+  animation: icon-victory 600ms both;
+}
+.reading-relock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: -5px 0 14px;
+  color: hsl(var(--primary));
+  font-size: 10px;
+  border-bottom: 1px dashed hsl(var(--primary) / 0.3);
+  padding-bottom: 3px;
+}
+.passage-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.65fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 13px;
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 12px;
+  background: hsl(var(--primary) / 0.035);
+  animation: workshop-open 250ms both;
+}
+.passage-picker .folio-field {
+  min-width: 0;
+  gap: 6px;
+  font-size: 10px;
+}
+.passage-picker .folio-fields {
+  gap: 8px;
+}
+.passage-picker .choice-select-trigger {
+  width: 100%;
+  min-width: 0;
+  font-size: 11px;
+}
+.reading-passage {
+  max-width: 72ch;
+  margin-inline: auto;
+  color: hsl(var(--foreground));
+  font: 450 18px/1.9 var(--font-editorial);
+  overflow-wrap: anywhere;
+}
+.reading-passage p + p {
+  margin-top: 14px;
+}
+.reading-passage h3,
+.reading-passage h4 {
+  font: 800 13px/1.5 var(--font-display);
+  margin: 15px 0 8px;
+  color: hsl(var(--primary));
+}
+.reading-passage sup {
+  color: var(--play-gold);
+  font: 800 10px var(--font-display);
+  padding-right: 5px;
+  vertical-align: super;
+}
+.passage-copyright {
+  max-width: 85ch;
+  padding-top: 15px;
+  margin-top: 18px;
+  border-top: 1px solid hsl(var(--primary) / 0.12);
+  font: 400 10px/1.7 var(--font-body);
+  color: hsl(var(--muted-foreground));
+}
+.reading-unavailable {
+  padding: 12px;
+  border-radius: 10px;
+  background: hsl(var(--primary) / 0.04);
+  font: 400 12px/1.7 var(--font-body);
+}
+.reading-unavailable .atelier-button {
+  margin-top: 10px;
+  font-size: 10px;
+}
+.passage-skeleton {
+  display: grid;
+  gap: 15px;
+  padding: 15px 0;
+}
+.passage-skeleton i {
+  height: 11px;
+  border-radius: 6px;
+  background: hsl(var(--primary) / 0.08);
+}
+.passage-skeleton i:last-child {
+  width: 65%;
+}
+.writing-leaf {
+  display: grid;
+  min-width: 0;
+  gap: 13px;
+}
+.writing-leaf-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: hsl(var(--primary));
+}
+.writing-leaf-heading h3 {
+  font: 700 23px/1.2 var(--font-editorial);
+}
+.writing-leaf-heading > span {
+  margin-left: auto;
+  flex: none;
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.reflection-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.reflection-prompts > button {
+  padding: 6px 9px;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 9px;
+  background: hsl(var(--primary) / 0.04);
+  color: hsl(var(--primary));
+  font-size: 10px;
+  transition: background-color 180ms;
+}
+.reflection-prompts > button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--play-gold) 15%, hsl(var(--card)));
+}
+.writing-leaf textarea {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  padding: 15px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 13px;
+  background: hsl(var(--background) / 0.3);
+  color: hsl(var(--foreground));
+  font: 450 13px/1.9 var(--font-body);
+}
+.writing-leaf textarea:focus {
+  outline: 2px solid hsl(var(--primary) / 0.35);
+  outline-offset: 3px;
+}
+.reflection-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 1px;
+}
+.reflection-composer-footer > span {
+  margin-right: auto;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+}
+.reflection-composer-footer .atelier-button {
+  min-height: 37px;
+  font-size: 11px;
+}
+@media (max-width: 620px) {
+  .reading-leaf {
+    padding: 16px;
+  }
+  .reading-passage {
+    font-size: 17px;
+    line-height: 1.85;
+  }
+  .passage-picker {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
+  }
+  .passage-picker > .folio-fields {
+    grid-column: 1/-1;
+  }
+  .writing-leaf-heading h3 {
+    font-size: 21px;
+  }
+  .writing-leaf-heading {
+    flex-wrap: wrap;
+  }
+  .reflection-composer-footer > span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-change > svg,
+  .passage-picker {
+    animation: none !important;
+  }
+}

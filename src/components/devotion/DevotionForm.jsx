@@ -1,29 +1,22 @@
-import React, { useEffect, useState } from "react";
-import db from "@/api/base44Client";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { BookOpen, Sparkles, X, ChevronDown, ChevronUp, Lock, Unlock } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { format } from "date-fns";
-import { BIBLE_BOOKS } from "@/lib/bibleData";
-
-const API_BIBLE_BOOK_IDS = {
-  Genesis: "GEN", Exodus: "EXO", Leviticus: "LEV", Numbers: "NUM", Deuteronomy: "DEU",
-  Joshua: "JOS", Judges: "JDG", Ruth: "RUT", "1 Samuel": "1SA", "2 Samuel": "2SA",
-  "1 Kings": "1KI", "2 Kings": "2KI", "1 Chronicles": "1CH", "2 Chronicles": "2CH",
-  Ezra: "EZR", Nehemiah: "NEH", Esther: "EST", Job: "JOB", Psalms: "PSA", Proverbs: "PRO",
-  Ecclesiastes: "ECC", "Song of Solomon": "SNG", Isaiah: "ISA", Jeremiah: "JER", Lamentations: "LAM",
-  Ezekiel: "EZK", Daniel: "DAN", Hosea: "HOS", Joel: "JOL", Amos: "AMO", Obadiah: "OBA",
-  Jonah: "JON", Micah: "MIC", Nahum: "NAM", Habakkuk: "HAB", Zephaniah: "ZEP", Haggai: "HAG",
-  Zechariah: "ZEC", Malachi: "MAL", Matthew: "MAT", Mark: "MRK", Luke: "LUK", John: "JHN",
-  Acts: "ACT", Romans: "ROM", "1 Corinthians": "1CO", "2 Corinthians": "2CO", Galatians: "GAL",
-  Ephesians: "EPH", Philippians: "PHP", Colossians: "COL", "1 Thessalonians": "1TH",
-  "2 Thessalonians": "2TH", "1 Timothy": "1TI", "2 Timothy": "2TI", Titus: "TIT", Philemon: "PHM",
-  Hebrews: "HEB", James: "JAS", "1 Peter": "1PE", "2 Peter": "2PE", "1 John": "1JN",
-  "2 John": "2JN", "3 John": "3JN", Jude: "JUD", Revelation: "REV",
-};
+import ChoiceSelect from "@/components/ui/ChoiceSelect";
+import { useEffect, useRef, useState } from "react";
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  LockKeyhole,
+  UnlockKeyhole,
+  PenLine,
+  RefreshCw,
+  ArrowUpRight,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import db from "@/api/db";
+import { BIBLE_BOOKS } from "@/lib/bible-data";
+import { cleanPassage, parsePassage, passageId } from "@/lib/bible-reader";
+import { ActionButton, StatusNote } from "@/components/ui/Atelier";
+import { initialDevotionReading } from "@/lib/devotion-schedule";
+import "@/styles/devotion-reader.css";
 
 export default function DevotionForm({
   onSubmit,
@@ -32,418 +25,357 @@ export default function DevotionForm({
   isEditing,
   initialVerse = "",
   initialNotes = "",
+  draftKey,
+  scheduled,
 }) {
-  const [notes, setNotes] = useState(initialNotes);
-  const [showPreview, setShowPreview] = useState(true);
-  const [passagePreview, setPassagePreview] = useState("");
-  const [passageLoading, setPassageLoading] = useState(false);
-  const [passageError, setPassageError] = useState("");
-  const [isVerseLocked, setIsVerseLocked] = useState(Boolean(initialVerse));
-  const [bibleVersion, setBibleVersion] = useState({
+  const draft = useRef(null);
+  if (draft.current === null) {
+    try {
+      const raw = draftKey ? localStorage.getItem(draftKey) : null;
+      let value;
+      try {
+        value = JSON.parse(raw);
+      } catch {
+        value = { notes: raw };
+      }
+      draft.current = value && typeof value === "object" ? value : {};
+    } catch {
+      draft.current = {};
+    }
+  }
+  const initialReading = initialDevotionReading({
+    scheduled,
+    initialVerse,
+    draft: draft.current,
+    editing: isEditing,
+  });
+  const initial = initialReading.passage;
+  const [customPassage, setCustomPassage] = useState(initialReading.custom);
+  const [book, setBook] = useState(initial.book),
+    [chapter, setChapter] = useState(initial.chapter),
+    [start, setStart] = useState(initial.start),
+    [end, setEnd] = useState(initial.end);
+  const [notes, setNotes] = useState(draft.current.notes || initialNotes),
+    [choose, setChoose] = useState(false),
+    [passage, setPassage] = useState(""),
+    [copyright, setCopyright] = useState(""),
+    [loading, setLoading] = useState(false),
+    [readerError, setReaderError] = useState(""),
+    [error, setError] = useState("");
+  const [readerAttempt, setReaderAttempt] = useState(0);
+  const [bible, setBible] = useState({
     id: import.meta.env.VITE_NLT_BIBLE_ID || "",
-    name: "New Living Translation",
     abbreviation: "NLT",
   });
-
-  const today = format(new Date(), "MMMM d, yyyy");
-
-  const parseInitialVerse = () => {
-    if (!initialVerse) return { book: "", chapter: "", verseStart: "", verseEnd: "" };
-    const match = initialVerse.match(/^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$/);
-    if (match) {
-      return {
-        book: match[1],
-        chapter: match[2],
-        verseStart: match[3],
-        verseEnd: match[4] || "",
-      };
-    }
-    return { book: initialVerse, chapter: "", verseStart: "", verseEnd: "" };
-  };
-
-  const parsed = parseInitialVerse();
-  const [selectedBook, setSelectedBook] = useState(parsed.book);
-  const [selectedChapter, setSelectedChapter] = useState(parsed.chapter);
-  const [verseStart, setVerseStart] = useState(parsed.verseStart);
-  const [verseEnd, setVerseEnd] = useState(parsed.verseEnd);
-
+  const lock = useRef(false);
+  const locked = Boolean(scheduled && !customPassage && !isEditing);
+  const reference = `${book} ${chapter}:${start}${end > start ? `-${end}` : ""}`;
+  const data = BIBLE_BOOKS.find((item) => item.name === book),
+    verses = data.chapters[chapter - 1];
+  const words = notes.trim() ? notes.trim().split(/\s+/).length : 0;
   useEffect(() => {
-    const nextVerse = parseInitialVerse();
-    setSelectedBook(nextVerse.book);
-    setSelectedChapter(nextVerse.chapter);
-    setVerseStart(nextVerse.verseStart);
-    setVerseEnd(nextVerse.verseEnd);
-    setNotes(initialNotes);
-    setIsVerseLocked(Boolean(initialVerse));
-  }, [initialVerse, initialNotes]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadBibleVersion() {
-      try {
-        const user = await db.auth.me();
-        const savedVersion = user?.user_metadata?.bible_version;
-        if (savedVersion?.id && !cancelled) setBibleVersion(savedVersion);
-      } catch (error) {
-        console.warn("Could not load preferred Bible version", error);
-      }
-    }
-
-    loadBibleVersion();
+    let active = true;
+    db.auth
+      .me()
+      .then((user) => {
+        if (active && user.user_metadata?.bible_version?.id)
+          setBible(user.user_metadata.bible_version);
+      })
+      .catch(() => {});
     return () => {
-      cancelled = true;
+      active = false;
     };
   }, []);
-
-  const bookData = BIBLE_BOOKS.find((b) => b.name === selectedBook);
-  const chapterCount = bookData?.chapters?.length || 0;
-  const verseCount =
-    bookData && selectedChapter ? bookData.chapters[parseInt(selectedChapter) - 1] || 0 : 0;
-
-  const handleBookChange = (val) => {
-    setSelectedBook(val);
-    setSelectedChapter("");
-    setVerseStart("");
-    setVerseEnd("");
-  };
-
-  const handleChapterChange = (val) => {
-    setSelectedChapter(val);
-    setVerseStart("");
-    setVerseEnd("");
-  };
-
-  const getVerseString = () => {
-    if (!selectedBook || !selectedChapter || !verseStart) return "";
-    return verseEnd
-      ? `${selectedBook} ${selectedChapter}:${verseStart}-${verseEnd}`
-      : `${selectedBook} ${selectedChapter}:${verseStart}`;
-  };
-
-  const verse = getVerseString();
-
-  const getApiBiblePassageId = () => {
-    const bookId = API_BIBLE_BOOK_IDS[selectedBook];
-    if (!bookId || !selectedChapter || !verseStart) return "";
-
-    const start = `${bookId}.${selectedChapter}.${verseStart}`;
-    return verseEnd ? `${start}-${bookId}.${selectedChapter}.${verseEnd}` : start;
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!verse || !notes.trim()) return;
-    onSubmit({ verse, notes: notes.trim() });
-  };
-
-  const verseOptions = verseCount > 0 ? Array.from({ length: verseCount }, (_, i) => i + 1) : [];
-
   useEffect(() => {
-    let cancelled = false;
-
-    async function fetchPassage() {
-      if (!verse) {
-        setPassagePreview("");
-        setPassageError("");
-        setPassageLoading(false);
-        return;
-      }
-
-      const apiKey = import.meta.env.VITE_API_BIBLE_KEY;
-      const bibleId = bibleVersion.id || import.meta.env.VITE_NLT_BIBLE_ID;
-
-      if (!apiKey || !bibleId) {
-        setPassagePreview("");
-        setPassageError("Missing API.Bible environment variables.");
-        setPassageLoading(false);
-        return;
-      }
-
-      setPassageLoading(true);
-      setPassageError("");
-
-      try {
-        const headers = { "api-key": apiKey };
-        const passageId = getApiBiblePassageId();
-        let text = "";
-
-        if (passageId) {
-          const url = new URL(`https://rest.api.bible/v1/bibles/${bibleId}/passages/${passageId}`);
-          url.searchParams.set("content-type", "html");
-          url.searchParams.set("include-notes", "false");
-          url.searchParams.set("include-titles", "true");
-          url.searchParams.set("include-chapter-numbers", "false");
-          url.searchParams.set("include-verse-numbers", "true");
-
-          const response = await fetch(url.toString(), { headers });
-          if (response.ok) {
-            const data = await response.json();
-            text = data?.data?.content || "";
-          }
-        }
-
-        if (!text) {
-          const searchUrl = new URL(`https://rest.api.bible/v1/bibles/${bibleId}/search`);
-          searchUrl.searchParams.set("query", verse);
-          searchUrl.searchParams.set("content-type", "html");
-
-          const res = await fetch(searchUrl.toString(), {
-          headers: {
-            "api-key": apiKey,
-          },
-          });
-
-          if (!res.ok) {
-            throw new Error(`Passage lookup failed (${res.status})`);
-          }
-
-          const data = await res.json();
-          text =
-            data?.data?.passages?.[0]?.content ||
-            data?.data?.passages?.[0]?.text ||
-            data?.data?.verses?.[0]?.content ||
-            data?.data?.verses?.[0]?.text ||
-            "";
-        }
-
-        if (cancelled) return;
-
-        setPassagePreview(text || "No passage text returned.");
-      } catch (err) {
-        if (!cancelled) {
-          setPassagePreview("");
-          setPassageError(err?.message || "Could not load passage.");
-        }
-      } finally {
-        if (!cancelled) setPassageLoading(false);
-      }
+    if (!draftKey || isEditing) return;
+    try {
+      if (notes.trim() || customPassage)
+        localStorage.setItem(
+          draftKey,
+          JSON.stringify({ version: 3, notes, verse: reference, customPassage }),
+        );
+      else localStorage.removeItem(draftKey);
+    } catch {}
+  }, [draftKey, isEditing, notes, reference, customPassage]);
+  useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+    setReaderError("");
+    setPassage("");
+    setCopyright("");
+    const key = import.meta.env.VITE_API_BIBLE_KEY;
+    if (!key || !bible.id) {
+      setReaderError(
+        "Passage preview is unavailable. You can still read in your Bible and reflect here.",
+      );
+      setLoading(false);
+      return () => controller.abort();
     }
-
-    const timer = setTimeout(fetchPassage, 350);
+    let timeout;
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      timeout = setTimeout(() => controller.abort(), 10000);
+      try {
+        const url = new URL(
+          `https://rest.api.bible/v1/bibles/${bible.id}/passages/${passageId(reference)}`,
+        );
+        url.searchParams.set("content-type", "html");
+        url.searchParams.set("include-notes", "false");
+        url.searchParams.set("include-verse-numbers", "true");
+        const response = await fetch(url, {
+          headers: { "api-key": key },
+          signal: controller.signal,
+        });
+        if (!response.ok)
+          throw new Error("The passage couldn’t load. Try again by choosing the passage.");
+        const body = await response.json(),
+          entry = body.data;
+        if (active) {
+          setPassage(cleanPassage(entry?.content || entry?.text || ""));
+          setCopyright(body.data?.copyright || entry?.copyright || "");
+          if (!entry)
+            setReaderError("No passage returned. Check the reference or read in your Bible.");
+        }
+      } catch (failure) {
+        if (active)
+          setReaderError(
+            failure.name === "AbortError"
+              ? "The reading is taking too long. Try again, or read in your Bible while your draft stays here."
+              : failure.message,
+          );
+      } finally {
+        clearTimeout(timeout);
+        if (active) setLoading(false);
+      }
+    }, 250);
     return () => {
-      cancelled = true;
+      active = false;
       clearTimeout(timer);
+      clearTimeout(timeout);
+      controller.abort();
     };
-  }, [verse, bibleVersion.id]);
-
-  const formattedPassage = passagePreview.replace(
-  /<span[^>]*class="v"[^>]*>(\d+)<\/span>/g,
-  '<span class="font-semibold text-primary mr-2 inline-block min-w-[1.25rem]">$1</span>'
-);
-
+  }, [reference, bible.id, readerAttempt]);
   return (
-    <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border-primary/20">
-        <CardHeader className="pb-3">
-          <div className="flex items-center justify-between gap-3">
-            <CardTitle className="font-display flex items-center gap-2 text-lg">
-              <BookOpen className="w-5 h-5 text-primary" />
-              {isEditing ? "Edit Devotion" : "Today's Devotion"}
-            </CardTitle>
-            <div className="flex items-center gap-2">
-              {onCancel && (
-                <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={onCancel}>
-                  <X className="w-4 h-4" />
-                </Button>
-              )}
+    <form
+      noValidate
+      className="reflection-composer"
+      aria-label={isEditing ? "Edit reflection" : "Write your reflection"}
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (lock.current || isSubmitting || !notes.trim() || !parsePassage(reference)) return;
+        lock.current = true;
+        setError("");
+        try {
+          await onSubmit({ verse: reference, notes: notes.trim() });
+        } catch (failure) {
+          setError(
+            failure.message || "Your reflection couldn’t be saved. Your draft is still here.",
+          );
+        } finally {
+          lock.current = false;
+        }
+      }}
+    >
+      <div className="reading-leaf">
+        <div className="reading-leaf-heading">
+          <BookOpen size={19} />
+          <span>{locked ? "Church Reading" : "Your Reading"}</span>
+          <Link to="/settings#bible">{bible.abbreviation}</Link>
+        </div>
+        {scheduled && !isEditing && (
+          <div className="church-reading-plan">
+            <span>
+              {locked ? <LockKeyhole size={13} /> : <UnlockKeyhole size={13} />}
+              {locked ? scheduled.title : "Your Own Passage"}
+            </span>
+            <a href={scheduled.poster} target="_blank" rel="noreferrer">
+              {scheduled.monthLabel} Plan <ArrowUpRight size={12} />
+            </a>
+          </div>
+        )}
+        <div className="reading-reference-row">
+          <h2>
+            {book}{" "}
+            <em>
+              {chapter}:{start}
+              {end > start ? `–${end}` : ""}
+            </em>
+          </h2>
+          <button
+            type="button"
+            className="reading-change"
+            aria-expanded={choose}
+            onClick={() => {
+              if (locked) setCustomPassage(true);
+              setChoose(!choose);
+            }}
+            disabled={isSubmitting}
+          >
+            {locked ? <UnlockKeyhole size={13} /> : <ChevronDown size={13} />}
+            {locked ? "Choose My Own" : "Choose a Passage"}
+          </button>
+        </div>
+        {scheduled && customPassage && !isEditing && (
+          <button
+            className="reading-relock"
+            type="button"
+            disabled={isSubmitting}
+            onClick={() => {
+              setBook(scheduled.book);
+              setChapter(scheduled.chapter);
+              setStart(scheduled.start);
+              setEnd(scheduled.end);
+              setCustomPassage(false);
+              setChoose(false);
+            }}
+          >
+            <LockKeyhole size={12} />
+            Use Church Reading
+          </button>
+        )}
+        {choose && !locked && (
+          <div className="passage-picker">
+            <label className="folio-field">
+              Book
+              <ChoiceSelect
+                aria-label="Bible book"
+                value={book}
+                onChange={(event) => {
+                  setBook(event.target.value);
+                  setChapter(1);
+                  setStart(1);
+                  setEnd(1);
+                }}
+              >
+                {BIBLE_BOOKS.map((item) => (
+                  <option key={item.name} value={item.name}>
+                    {item.name}
+                  </option>
+                ))}
+              </ChoiceSelect>
+            </label>
+            <label className="folio-field">
+              Chapter
+              <ChoiceSelect
+                aria-label="Bible chapter"
+                value={chapter}
+                onChange={(event) => {
+                  setChapter(Number(event.target.value));
+                  setStart(1);
+                  setEnd(1);
+                }}
+              >
+                {data.chapters.map((_, i) => (
+                  <option key={i} value={i + 1}>
+                    {i + 1}
+                  </option>
+                ))}
+              </ChoiceSelect>
+            </label>
+            <div className="folio-fields">
+              <label className="folio-field">
+                From Verse
+                <ChoiceSelect
+                  aria-label="First verse"
+                  value={start}
+                  onChange={(event) => {
+                    setStart(Number(event.target.value));
+                    setEnd(Number(event.target.value));
+                  }}
+                >
+                  {Array.from({ length: verses }, (_, i) => (
+                    <option key={i} value={i + 1}>
+                      {i + 1}
+                    </option>
+                  ))}
+                </ChoiceSelect>
+              </label>
+              <label className="folio-field">
+                Through
+                <ChoiceSelect
+                  aria-label="Last verse"
+                  value={end}
+                  onChange={(event) => setEnd(Number(event.target.value))}
+                >
+                  {Array.from({ length: verses - start + 1 }, (_, i) => (
+                    <option key={i} value={start + i}>
+                      {start + i}
+                    </option>
+                  ))}
+                </ChoiceSelect>
+              </label>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground">{today}</p>
-        </CardHeader>
-
-        <CardContent className="space-y-5">
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Bible Verse</label>
-
-              {initialVerse && (
-                <button
+        )}
+        <div className="reading-passage" aria-live="polite">
+          {loading ? (
+            <div className="passage-skeleton" aria-label="Loading passage">
+              <i />
+              <i />
+              <i />
+            </div>
+          ) : readerError ? (
+            <div className="reading-unavailable">
+              <p>{readerError}</p>
+              {import.meta.env.VITE_API_BIBLE_KEY && bible.id && (
+                <ActionButton
                   type="button"
-                  role="switch"
-                  aria-checked={isVerseLocked}
-                  onClick={() => setIsVerseLocked((current) => !current)}
-                  className="w-full flex items-center justify-between gap-3 rounded-xl border bg-muted/30 px-3 py-2.5 text-left transition-colors hover:bg-muted/50"
+                  icon={RefreshCw}
+                  onClick={() => setReaderAttempt((value) => value + 1)}
                 >
-                  <span className="flex items-center gap-2 text-sm">
-                    {isVerseLocked ? (
-                      <Lock className="w-4 h-4 text-muted-foreground" />
-                    ) : (
-                      <Unlock className="w-4 h-4 text-amber-600" />
-                    )}
-                    <span>
-                      <span className="block font-medium">
-                        {isVerseLocked ? "Book, Chapter, and Verses are Locked" : "Bible passage override enabled"}
-                      </span>
-                      <span className="block text-xs text-muted-foreground mt-0.5">
-                        {isVerseLocked
-                          ? "Reading is based on Endure 2026, Superbook. Turn this off if you want to change or extend today's assigned reading."
-                          : "You can choose a different or longer passage."}
-                      </span>
-                    </span>
-                  </span>
-                  <span
-                    className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                      isVerseLocked ? "bg-primary" : "bg-muted-foreground/30"
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-5 w-5 rounded-full bg-background shadow-sm transition-transform ${
-                        isVerseLocked ? "translate-x-5" : "translate-x-1"
-                      }`}
-                    />
-                  </span>
-                </button>
+                  Try Reading Again
+                </ActionButton>
               )}
-
-              <Select value={selectedBook} onValueChange={handleBookChange} disabled={isVerseLocked}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select Book…" />
-                </SelectTrigger>
-                <SelectContent className="max-h-64">
-                  {BIBLE_BOOKS.map((b) => (
-                    <SelectItem key={b.name} value={b.name}>
-                      {b.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              {selectedBook && (
-                <Select value={selectedChapter} onValueChange={handleChapterChange} disabled={isVerseLocked}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select Chapter…" />
-                  </SelectTrigger>
-                  <SelectContent className="max-h-56">
-                    {Array.from({ length: chapterCount }, (_, i) => i + 1).map((c) => (
-                      <SelectItem key={c} value={String(c)}>
-                        Chapter {c}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-
-              {selectedChapter && verseCount > 0 && (
-                <div className="flex items-center gap-2">
-                  <Select
-                    value={verseStart}
-                    disabled={isVerseLocked}
-                    onValueChange={(v) => {
-                      setVerseStart(v);
-                      setVerseEnd("");
-                    }}
-                  >
-                    <SelectTrigger className="flex-1">
-                      <SelectValue placeholder="Verse" />
-                    </SelectTrigger>
-                    <SelectContent className="max-h-48">
-                      {verseOptions.map((v) => (
-                        <SelectItem key={v} value={String(v)}>
-                          v. {v}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  {verseStart && (
-                    <>
-                      <span className="text-sm text-muted-foreground shrink-0">to (optional)</span>
-                      <Select
-                        value={verseEnd || "__none__"}
-                        disabled={isVerseLocked}
-                        onValueChange={(v) => setVerseEnd(v === "__none__" ? "" : v)}
-                      >
-                        <SelectTrigger className="flex-1">
-                          <SelectValue placeholder="End verse" />
-                        </SelectTrigger>
-                        <SelectContent className="max-h-48">
-                          <SelectItem value="__none__">—</SelectItem>
-                          {verseOptions
-                            .filter((v) => v > parseInt(verseStart))
-                            .map((v) => (
-                              <SelectItem key={v} value={String(v)}>
-                                v. {v}
-                              </SelectItem>
-                            ))}
-                        </SelectContent>
-                      </Select>
-                    </>
-                  )}
-                </div>
-              )}
-
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="w-full justify-between"
-                onClick={() => setShowPreview((s) => !s)}
-                disabled={!verse}
-              >
-                <span className="flex items-center gap-2">
-                  {showPreview ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                  {showPreview ? "Hide Passage Preview" : "Show Passage Preview"}
-                </span>
-                <span className="text-xs text-muted-foreground">{bibleVersion.abbreviation || "NLT"}</span>
-              </Button>
-
-              <AnimatePresence>
-                {showPreview && verse && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -6, height: 0 }}
-                    animate={{ opacity: 1, y: 0, height: "auto" }}
-                    exit={{ opacity: 0, y: -6, height: 0 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="rounded-xl border bg-muted/20 p-4 space-y-2">
-                      <p className="text-sm font-semibold text-foreground">Selected Passage</p>
-
-                      <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary rounded-full px-3 py-1 text-xs font-medium flex-wrap">
-                        📖 {verse}
-                      </div>
-
-                      {passageLoading ? (
-                        <p className="text-sm text-muted-foreground">Loading passage...</p>
-                      ) : passageError ? (
-                        <p className="text-sm text-red-600">{passageError}</p>
-                      ) : (
-                       <div className="rounded-xl border bg-muted/20 p-4">
-  <div
-    className="prose prose-slate max-w-none text-sm leading-7 text-justify"
-    dangerouslySetInnerHTML={{
-      __html: formattedPassage || "<p>Passage preview will appear here.</p>",
-    }}
-  />
-</div>
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Devotion Notes</label>
-              <Textarea
-                placeholder="What did God speak to you today? Write your reflections, prayers, or insights..."
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                className="min-h-[420px] resize-y leading-7 text-base p-4"
-              />
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full font-display"
-              disabled={!verse || !notes.trim() || isSubmitting}
+          ) : (
+            <div dangerouslySetInnerHTML={{ __html: passage }} />
+          )}
+        </div>
+        {copyright && <p className="passage-copyright">{copyright.replace(/<[^>]*>/g, "")}</p>}
+      </div>
+      <div className="writing-leaf">
+        <div className="writing-leaf-heading">
+          <PenLine size={17} />
+          <h3>{isEditing ? "Return to Your Words" : "Make Room to Reflect"}</h3>
+          <span>{words} words</span>
+        </div>
+        <div className="reflection-prompts">
+          {["What stood out?", "How will I live this?", "A prayer to carry."].map((prompt) => (
+            <button
+              key={prompt}
+              type="button"
+              disabled={isSubmitting}
+              onClick={() => setNotes((value) => `${value}${value ? "\n\n" : ""}${prompt}\n`)}
             >
-              <Sparkles className="w-4 h-4 mr-2" />
-              {isSubmitting ? "Saving..." : isEditing ? "Save Changes" : "Complete Devotion"}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </motion.div>
+              {prompt}
+            </button>
+          ))}
+        </div>
+        <label className="sr-only" htmlFor="reflection-notes">
+          Your reflection
+        </label>
+        <textarea
+          id="reflection-notes"
+          aria-label="Your reflection"
+          value={notes}
+          onChange={(event) => setNotes(event.target.value)}
+          placeholder="Let your thoughts find their way onto the page…"
+          disabled={isSubmitting}
+          required
+        />
+        <StatusNote error>{error}</StatusNote>
+        <div className="reflection-composer-footer">
+          <span>{isEditing ? "Rewards already collected" : "Your next small win"}</span>
+          {onCancel && (
+            <ActionButton className="quiet" onClick={onCancel} disabled={isSubmitting}>
+              Cancel
+            </ActionButton>
+          )}
+          <ActionButton type="submit" icon={Check} pending={isSubmitting} disabled={!notes.trim()}>
+            {isEditing ? "Save Reflection" : "Complete Devotion"}
+          </ActionButton>
+        </div>
+      </div>
+    </form>
   );
 }

@@ -1,280 +1,159 @@
-import React, { useState } from "react";
-import { X, ChevronRight, ChevronLeft } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-
-const sections = [
+import { useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Target,
+  BookOpen,
+  Swords,
+  Shield,
+  Trophy,
+  Users,
+} from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ActionButton } from "@/components/ui/Atelier";
+import RpgIcon from "@/components/character/RpgIcon";
+import SpringCheck from "@/components/ui/SpringCheck";
+const steps = [
   {
-    emoji: "⚡",
-    title: "Welcome to Salt & Light",
-    color: "from-primary/10 to-accent/10",
-    content: (
-      <div className="space-y-3 text-sm text-foreground/80 leading-relaxed">
-        <p><strong className="text-foreground">Salt & Light</strong> is a gamified life tracker that turns your daily habits, goals, and faith journey into an RPG adventure.</p>
-        <p>Complete goals → earn <strong className="text-yellow-500">⚡ XP</strong> → level up → unlock equipment & skills. Stay devoted → earn <strong className="text-primary">🌳 Faith</strong> → unlock faith-based gear & bonuses.</p>
-      </div>
-    )
+    icon: Target,
+    title: "Your Real Life. Your Quest.",
+    art: "/rpg/v2/equipment/wooden_sword.png",
+    copy: "A homework sprint, a tough project, a little act of care. Give it a name and put it on your board.",
+    bits: [
+      "Daily · small wins",
+      "Weekly · bigger plans",
+      "Long Term · the long game",
+      "Boss Quest · face the hard thing",
+    ],
   },
   {
-    emoji: "🎯",
-    title: "Goals & Quests",
-    color: "from-blue-500/10 to-sky-500/10",
-    content: (
-      <div className="space-y-2 text-sm leading-relaxed">
-        <p className="text-muted-foreground text-xs">4 goal types with increasing rewards:</p>
-        {[
-          { icon: "☀️", name: "Daily Goals", xp: "+15 XP", desc: "Short tasks every day. Auto-reset each morning." },
-          { icon: "📅", name: "Weekly Goals", xp: "+40 XP", desc: "Bigger commitments for the week. Reset weekly." },
-          { icon: "🛡️", name: "Elite Quests", xp: "+100 XP", desc: "Long-term goals — major milestones in your journey." },
-          { icon: "⚔️", name: "Boss Fights", xp: "+250 XP", desc: "Your biggest challenges. Massive XP reward." },
-        ].map(g => (
-          <div key={g.name} className="flex items-start gap-2.5 bg-muted/40 rounded-lg p-2">
-            <span className="text-base leading-none mt-0.5">{g.icon}</span>
-            <div>
-              <p className="font-semibold text-foreground text-xs">{g.name} <span className="text-yellow-500 font-normal">{g.xp}</span></p>
-              <p className="text-[11px] text-muted-foreground">{g.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    )
+    icon: Check,
+    title: "Do the Thing. Feel the Win.",
+    art: "/rpg/v2/achievements/goals_1.png",
+    copy: "Check off a finished goal. Watch your XP grow and see exactly which jobs, skills, and items boosted your reward.",
+    bits: [
+      "XP grows your level",
+      "Faith powers your equipment",
+      "Reopening reverses that goal’s rewards",
+    ],
+    practice: true,
   },
   {
-  emoji: "📆",
-  title: "Goal Calendar",
-  color: "from-accent/10 to-yellow-500/10",
-  content: (
-    <div className="space-y-3 text-sm leading-relaxed">
-      <p className="text-muted-foreground text-xs">
-        The calendar gives a quick view of your progress across the month, so you can see completed goals at a glance.
-      </p>
-
-      <div className="space-y-2">
-        {[
-          {
-            color: "hsl(var(--primary))",
-            label: "Completed",
-            desc: "Goal finished on that day.",
-          },
-          {
-            color: "transparent",
-            border: "2px solid hsl(var(--primary) / 0.4)",
-            label: "Today",
-            desc: "Current day on the calendar.",
-          },
-          {
-            color: "hsl(var(--muted))",
-            label: "Past / future",
-            desc: "Not completed yet or unavailable.",
-          },
-        ].map((l) => (
-          <div key={l.label} className="flex items-center gap-2">
-            <div
-              className="w-5 h-5 rounded flex-shrink-0"
-              style={{
-                background: l.color,
-                border: l.border || "none",
-              }}
-            />
-            <p className="text-xs text-muted-foreground">
-              <strong className="text-foreground">{l.label}</strong> {l.desc}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <p className="text-xs text-muted-foreground">
-        Tap any day to view goals. Copy goals forward to another day when needed.
-      </p>
-    </div>
-  ),
-},
-  {
-    emoji: "⚡",
-    title: "XP & Leveling Up",
-    color: "from-yellow-500/10 to-orange-500/10",
-    content: (
-      <div className="space-y-3 text-sm leading-relaxed">
-        <p className="text-muted-foreground text-xs">Completing goals earns <strong className="text-yellow-500">XP</strong>. Accumulate enough to level up your character.</p>
-        <div className="bg-muted/40 rounded-lg p-3 space-y-1.5">
-          <p className="font-semibold text-foreground text-xs">XP is boosted by:</p>
-          {["🎯 Active Job (unique XP bonuses per class)", "🥊 Equipped Items with XP passives", "🌟 Unlocked Skills in your skill tree", "✅ Completing goals on time (before due date)"].map(t => (
-            <p key={t} className="text-xs text-muted-foreground">{t}</p>
-          ))}
-        </div>
-      </div>
-    )
+    icon: BookOpen,
+    title: "A Little Time in the Word.",
+    art: "/rpg/v2/equipment/devotee_rosary.png",
+    copy: "Choose a passage, reflect, and keep your daily devotion streak glowing. Your journal powers your character too.",
+    bits: [
+      "One rewarded reflection each day",
+      "Editing is always welcome",
+      "Protection bridges one missed day",
+    ],
   },
   {
-    emoji: "🌳",
-    title: "Faith Currency",
-    color: "from-primary/10 to-green-500/10",
-    content: (
-      <div className="space-y-3 text-sm leading-relaxed">
-        <p className="text-muted-foreground text-xs"><strong className="text-foreground">Faith</strong> is earned through devotion and used for faith-based gear.</p>
-        <div className="bg-muted/40 rounded-lg p-3 space-y-1.5">
-          <p className="font-semibold text-foreground text-xs">How to earn Faith:</p>
-          {["📖 Complete a Devotion entry daily", "🔥 Build your devotion streak for bonus faith", "⚙️ Equip faith-boosting items", "🛡️ Unlock faith skills in devotee/priest tree"].map(t => (
-            <p key={t} className="text-xs text-muted-foreground">{t}</p>
-          ))}
-        </div>
-      </div>
-    )
+    icon: Swords,
+    title: "Choose Your Job. Build Your Style.",
+    art: "/rpg/v2/jobs/warrior.png",
+    copy: "At level 5, choose a branch. Warrior tackles tasks, Scholar grows through devotion, and Devotee balances both. Follow the connected job tree as you level up.",
+    bits: [
+      "Spend SP to learn skills",
+      "Pack up to six items",
+      "Job branches have their own upgrades",
+    ],
   },
   {
-    emoji: "📖",
-    title: "Devotions & Streaks",
-    color: "from-violet-500/10 to-purple-500/10",
-    content: (
-      <div className="space-y-3 text-sm leading-relaxed">
-        <p className="text-muted-foreground text-xs">Daily spiritual journal. Each entry earns XP and Faith.</p>
-        <div className="bg-muted/40 rounded-lg p-3 space-y-1.5">
-          {["1. Select a Bible verse or enter your own", "2. Write your reflection notes", "3. Submit — earn XP and Faith instantly"].map(t => (
-            <p key={t} className="text-xs text-muted-foreground">{t}</p>
-          ))}
-        </div>
-        <div className="flex items-center gap-2 bg-orange-500/10 rounded-lg p-2.5">
-          <span className="text-xl">🔥</span>
-          <p className="text-xs text-muted-foreground"><strong className="text-foreground">Streaks matter!</strong> Every consecutive day you complete a devotion, your streak grows, giving bonus Faith rewards.</p>
-        </div>
-      </div>
-    )
+    icon: Trophy,
+    title: "Small Steps. A Trophy Story.",
+    art: "/rpg/v2/achievements/story_ark.svg",
+    copy: "Find medals inspired by Bible stories and real habits. Check each requirement, celebrate an unlock, and pin your favourites to your character card.",
+    bits: [
+      "Browse Stories Along the Way",
+      "Show off three earned medals",
+      "Download your personal journey card",
+    ],
   },
   {
-    emoji: "🛡️",
-    title: "Equipment & Shop",
-    color: "from-slate-500/10 to-gray-500/10",
-    content: (
-      <div className="space-y-3 text-sm leading-relaxed">
-        <p className="text-muted-foreground text-xs">Equipment gives passive bonuses that boost XP, Faith, and skill points automatically.</p>
-        <div className="bg-muted/40 rounded-lg p-3 space-y-1.5">
-          {["🎒 Equip up to 6 items at once", "🔓 Free items at certain levels — just equip them", "💰 Paid items cost XP or Faith to unlock", "🏷️ Some items are class-restricted", "🔐 Higher tiers require higher levels"].map(t => (
-            <p key={t} className="text-xs text-muted-foreground">{t}</p>
-          ))}
-        </div>
-      </div>
-    )
+    icon: Users,
+    title: "Bring a Friend Along.",
+    art: "/rpg/v2/achievements/story_emmaus.svg",
+    copy: "Share your Public ID in Community. Invite friends, accept their invitation, and follow each other’s growing characters.",
+    bits: [
+      "Your reflections stay personal",
+      "You choose your circle",
+      "Settings keeps account tools together",
+    ],
   },
-  {
-    emoji: "⚔️",
-    title: "Jobs & Class System",
-    color: "from-red-500/10 to-orange-500/10",
-    content: (
-      <div className="space-y-3 text-sm leading-relaxed">
-        <p className="text-muted-foreground text-xs">Your <strong className="text-foreground">Job</strong> defines playstyle and gives unique passive bonuses.</p>
-        <div className="space-y-1.5">
-          {[
-            { icon: "🌱", name: "Seeker", desc: "Starting class. Balanced bonuses." },
-            { icon: "⚔️", name: "Warrior path", desc: "Best XP on weekly & boss fights. Lv 5." },
-            { icon: "📚", name: "Scholar path", desc: "Best XP on long-term goals. Lv 5." },
-            { icon: "🕊️", name: "Devotee path", desc: "Best Faith gains. Lv 5." },
-          ].map(j => (
-            <div key={j.name} className="flex items-start gap-2">
-              <span>{j.icon}</span>
-              <p className="text-xs"><strong className="text-foreground">{j.name}</strong> — {j.desc}</p>
-            </div>
-          ))}
-        </div>
-        <p className="text-xs text-muted-foreground bg-muted/40 rounded p-2">💡 Each path branches further at Lv 10 and Lv 20 into elite classes.</p>
-      </div>
-    )
-  },
-  {
-    emoji: "🌟",
-    title: "Skills & Skill Points",
-    color: "from-chart-1/10 to-violet-500/10",
-    content: (
-      <div className="space-y-3 text-sm leading-relaxed">
-        <p className="text-muted-foreground text-xs"><strong className="text-foreground">Skill Points (SP)</strong> are earned on level-up. Spend them on powerful passive skills.</p>
-        <div className="bg-muted/40 rounded-lg p-3 space-y-1.5">
-          {["📈 Earn 1 SP per level by default", "🎒 Certain items give bonus SP on level-up", "🔮 Sage job gives discounts on skill costs (−1 SP)", "🧠 Skills are permanent — carry over when changing jobs"].map(t => (
-            <p key={t} className="text-xs text-muted-foreground">{t}</p>
-          ))}
-        </div>
-      </div>
-    )
-  },
-  {
-    emoji: "🎨",
-    title: "Appearance & Themes",
-    color: "from-pink-500/10 to-rose-500/10",
-    content: (
-      <div className="space-y-3 text-sm leading-relaxed">
-        <p className="text-muted-foreground text-xs">Customize the look in the <strong className="text-foreground">Character</strong> page under Settings.</p>
-        <div className="bg-muted/40 rounded-lg p-3 space-y-1.5">
-          {["🌙 Dark / Light mode — toggle anytime", "👤 Character name — shown on dashboard", "⚔️ Job & class — changes avatar and gear"].map(t => (
-            <p key={t} className="text-xs text-muted-foreground">{t}</p>
-          ))}
-        </div>
-        <div className="bg-destructive/10 rounded-lg p-2.5">
-          <p className="text-xs text-destructive font-medium">⚠️ Danger Zone</p>
-          <p className="text-xs text-muted-foreground mt-0.5">The Character page has a <strong className="text-foreground">delete character</strong> option. Irreversible — use with caution.</p>
-        </div>
-      </div>
-    )
-  }
 ];
-
-export default function TutorialModal({ onClose }) {
-  const [page, setPage] = useState(0);
-  const current = sections[page];
-  const isFirst = page === 0;
-  const isLast = page === sections.length - 1;
-
+export default function TutorialModal({ open, onOpenChange }) {
+  const [index, setIndex] = useState(0),
+    [checked, setChecked] = useState(false);
+  const step = steps[index];
   return (
-    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center" onClick={onClose}>
-      <div className="absolute inset-0 bg-black/50" />
-      <div
-        onClick={e => e.stopPropagation()}
-        className="relative w-full max-w-md bg-card border rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col"
-        style={{ maxHeight: "85dvh" }}
-      >
-        {/* Header */}
-        <div className={cn("bg-gradient-to-br shrink-0 p-4 rounded-t-2xl sm:rounded-t-2xl", current.color)}>
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="text-2xl">{current.emoji}</span>
-              <div>
-                <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide">{page + 1} / {sections.length}</p>
-                <h2 className="font-display font-bold text-base leading-tight">{current.title}</h2>
-              </div>
-            </div>
-            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-black/10 transition-colors text-muted-foreground">
-              <X className="w-4 h-4" />
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="game-guide-dialog">
+        <nav className="game-guide-map" aria-label="Guide steps">
+          {steps.map((item, i) => (
+            <button
+              key={item.title}
+              aria-label={`Step ${i + 1}: ${item.title}`}
+              aria-current={i === index ? "step" : undefined}
+              onClick={() => setIndex(i)}
+            >
+              <item.icon size={18} />
+              {i < index && (
+                <i>
+                  <Check size={9} />
+                </i>
+              )}
             </button>
-          </div>
-          {/* Progress dots */}
-          <div className="flex gap-1 mt-2.5">
-            {sections.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setPage(i)}
-                className={cn("h-1 rounded-full transition-all", i === page ? "bg-primary w-4" : "bg-muted-foreground/30 w-2")}
-              />
+          ))}
+        </nav>
+        <div className="game-guide-scene" key={`art-${index}`}>
+          <span className="guide-orbit" />
+          <RpgIcon src={step.art} size={104} />
+          <b>{String(index + 1).padStart(2, "0")}</b>
+        </div>
+        <div key={index} className="game-guide-step">
+          <span className="atelier-eyebrow">
+            HOW TO PLAY · {index + 1} / {steps.length}
+          </span>
+          <DialogTitle>{step.title}</DialogTitle>
+          <DialogDescription>{step.copy}</DialogDescription>
+          <ul>
+            {step.bits.map((bit) => (
+              <li key={bit}>
+                <Shield size={13} />
+                {bit}
+              </li>
             ))}
-          </div>
-        </div>
-
-        {/* Content — scrollable */}
-        <div className="flex-1 overflow-y-auto p-4 min-h-0">
-          {current.content}
-        </div>
-
-        {/* Navigation — always visible */}
-        <div className="shrink-0 px-4 py-3 border-t flex items-center gap-2 bg-card rounded-b-2xl"
-          style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
-          <Button variant="outline" size="sm" onClick={() => setPage(p => p - 1)} disabled={isFirst} className="flex items-center gap-1">
-            <ChevronLeft className="w-4 h-4" /> Back
-          </Button>
-          {isLast ? (
-            <Button size="sm" onClick={onClose} className="flex-1">Got it! Let's go ⚡</Button>
-          ) : (
-            <Button size="sm" onClick={() => setPage(p => p + 1)} className="flex-1">
-              Next <ChevronRight className="w-4 h-4" />
-            </Button>
+          </ul>
+          {step.practice && (
+            <div className="guide-practice">
+              <SpringCheck
+                checked={checked}
+                onChange={setChecked}
+                ariaLabel="Try completing the practice quest"
+              />
+              <span>
+                {checked ? "There it is. A little victory!" : "Try it: finish this practice quest"}
+              </span>
+              <b>{checked ? "+ GOOD FEELING" : "PRACTICE"}</b>
+            </div>
           )}
         </div>
-      </div>
-    </div>
+        <footer>
+          <button className="text-link" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+            <ArrowLeft size={14} />
+            Back
+          </button>
+          <ActionButton
+            icon={index === steps.length - 1 ? Check : ArrowRight}
+            onClick={() => (index === steps.length - 1 ? onOpenChange(false) : setIndex(index + 1))}
+          >
+            {index === steps.length - 1 ? "Let’s Play" : "Next"}
+          </ActionButton>
+        </footer>
+      </DialogContent>
+    </Dialog>
   );
 }

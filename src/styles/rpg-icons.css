@@ -1,0 +1,27 @@
+.rpg-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  vertical-align: middle;
+  user-select: none;
+}
+.rpg-icon-fallback {
+  color: hsl(var(--primary));
+}
+.rpg-icon[data-family="skills"][data-art-version="2"] {
+  border-radius: 50%;
+  background: #91a88c;
+}
+.rpg-artwork {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+}
+.rpg-item-artwork {
+  display: flex;
+  justify-content: center;
+  min-height: 76px;
+  margin: 0 auto 5px;
+}

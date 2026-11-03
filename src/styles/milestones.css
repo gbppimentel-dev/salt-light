@@ -1,0 +1,518 @@
+.milestone-cabinet {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  padding: 25px 0 30px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.18);
+}
+.milestone-cabinet-count {
+  flex: 0 0 280px;
+}
+.milestone-cabinet-count > strong {
+  font: 450 69px/1 var(--font-editorial);
+  letter-spacing: -2.5px;
+}
+.milestone-cabinet-count > strong > .milestone-total {
+  font-size: 28px;
+  color: hsl(var(--muted-foreground));
+  margin-left: 8px;
+  letter-spacing: -1px;
+}
+.milestone-cabinet-count > span {
+  display: block;
+  font-size: 10px;
+  color: hsl(var(--primary));
+  margin-top: 12px;
+}
+.milestone-completion-line {
+  margin-top: 20px;
+  height: 5px;
+  border-radius: 10px;
+  background: hsl(var(--primary) / 0.13);
+}
+.milestone-completion-line > i {
+  display: block;
+  width: var(--progress);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+  transform-origin: left;
+  animation: medal-fill 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.milestone-cabinet-count > p {
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 9px;
+}
+.milestone-collection-display {
+  flex: 1;
+  padding-left: 35px;
+  border-left: 1px solid hsl(var(--primary) / 0.18);
+}
+.milestone-collection-display > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.milestone-collection-display > div > .rpg-icon {
+  filter: drop-shadow(0 9px 5px #102e2120);
+  transition: transform 0.35s;
+}
+.milestone-collection-display > div > .rpg-icon:nth-child(2) {
+  transform: translateY(-8px);
+}
+.milestone-collection-display > div > .rpg-icon:hover {
+  transform: translateY(-6px) scale(1.12);
+}
+.milestone-collection-display > p {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.8;
+  margin-top: 18px;
+}
+.milestone-next {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+  padding: 5px 0 20px;
+}
+.milestone-next .atelier-eyebrow {
+  font-size: 7px;
+  margin-bottom: 7px;
+}
+.milestone-next h2 {
+  font: 450 28px var(--font-editorial);
+  letter-spacing: -0.5px;
+}
+.milestone-next > div:last-child {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.milestone-next button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  min-width: 180px;
+  flex: 1;
+  border-bottom: 1px solid hsl(var(--primary) / 0.2);
+  padding: 9px 0;
+}
+.milestone-next button > span {
+  flex: 1;
+}
+.milestone-next strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+.milestone-next small {
+  display: block;
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 5px;
+}
+.milestone-next b {
+  font: 500 22px var(--font-editorial);
+  color: hsl(var(--primary));
+}
+.milestone-collection {
+  scroll-margin-top: 111px;
+}
+.milestone-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 18px;
+}
+.milestone-toolbar .folio-search {
+  flex: 1;
+  max-width: 460px;
+}
+.milestone-toolbar > select {
+  margin-left: auto;
+  font-size: 10px;
+  background: transparent;
+  border: 0;
+}
+.milestone-categories {
+  padding-bottom: 18px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.17);
+}
+.milestone-ranks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 17px 0 30px;
+}
+.milestone-ranks > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 8px;
+}
+.milestone-ranks i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  width: 19px;
+  height: 22px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary));
+  clip-path: polygon(20% 0, 80% 0, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0 80%, 0 20%);
+  font-size: 7px;
+  background: hsl(var(--primary) / 0.055);
+}
+.milestone-ranks > span:nth-child(n + 4) i {
+  background: hsl(var(--accent) / 0.13);
+  border-color: hsl(var(--accent) / 0.4);
+  color: hsl(var(--accent));
+}
+.milestone-thread {
+  position: relative;
+  padding: 23px 0 25px;
+  border-top: 2px solid hsl(var(--primary) / 0.22);
+  margin-top: 18px;
+}
+.milestone-thread--stories {
+  padding: 25px 22px;
+  margin-bottom: 32px;
+  border-radius: 5px 40px 5px 5px;
+  background: linear-gradient(150deg, hsl(var(--accent) / 0.05), hsl(var(--primary) / 0.02));
+  border-color: hsl(var(--accent) / 0.4);
+}
+.milestone-thread > header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+.milestone-thread > header .atelier-eyebrow {
+  font-size: 7px;
+  margin-bottom: 8px;
+  letter-spacing: 1.3px;
+}
+.milestone-thread > header h2 {
+  font: 450 29px var(--font-editorial);
+  letter-spacing: -0.6px;
+}
+.milestone-thread > header > span {
+  margin-left: auto;
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+  white-space: nowrap;
+}
+.milestone-thread > header > span strong {
+  font: 600 21px var(--font-editorial);
+  color: hsl(var(--primary));
+}
+.medal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.medal-record {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 16px;
+  border: 1px solid hsl(var(--primary) / 0.13);
+  border-radius: 42px 42px 9px 9px;
+  background: hsl(var(--card) / 0.45);
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+}
+.medal-record:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 17px 26px -26px hsl(var(--primary));
+}
+.medal-record[data-next="true"] {
+  border-color: hsl(var(--accent) / 0.45);
+}
+.medal-art {
+  position: relative;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 105px;
+  height: 105px;
+  margin-top: -11px;
+  margin-bottom: 13px;
+}
+.medal-art > span {
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed hsl(var(--primary) / 0.2);
+  border-radius: 50%;
+  z-index: 0;
+}
+.medal-art > .rpg-icon {
+  position: relative;
+  z-index: 1;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.4s;
+  filter: grayscale(0.5) opacity(0.65);
+}
+.medal-record[data-earned="true"] .medal-art > .rpg-icon {
+  filter: drop-shadow(0 8px 5px #173d2519);
+}
+.medal-record:hover .medal-art > .rpg-icon {
+  transform: scale(1.12);
+  filter: grayscale(0);
+}
+.medal-art > i {
+  position: absolute;
+  right: -3px;
+  bottom: 9px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  background: hsl(var(--card));
+  border-radius: 50%;
+  color: hsl(var(--muted-foreground));
+  z-index: 2;
+}
+.medal-record[data-earned="true"] .medal-art > i {
+  color: hsl(var(--primary));
+}
+.medal-copy > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 7px;
+  color: hsl(var(--muted-foreground));
+}
+.medal-copy > div > span:first-child {
+  color: hsl(var(--accent));
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.medal-copy h3 {
+  font: 500 22px/1.15 var(--font-editorial);
+  letter-spacing: -0.4px;
+  margin-top: 11px;
+}
+.medal-copy p {
+  font-size: 10px;
+  line-height: 1.75;
+  color: hsl(var(--muted-foreground));
+  margin-top: 10px;
+}
+.medal-copy > small {
+  display: block;
+  color: hsl(var(--primary));
+  font-size: 8px;
+  line-height: 1.7;
+  margin-top: 11px;
+}
+.medal-record > footer {
+  margin-top: auto;
+  padding-top: 21px;
+}
+.medal-record > footer > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+}
+.medal-record > footer strong {
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.medal-progress {
+  height: 3px;
+  background: hsl(var(--primary) / 0.12);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+.medal-progress > span {
+  display: block;
+  width: var(--progress);
+  height: 100%;
+  border-radius: inherit;
+  background: hsl(var(--primary) / 0.65);
+  transform-origin: left;
+  animation: medal-fill 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.medal-record[data-earned="true"] .medal-progress > span {
+  background: hsl(var(--accent) / 0.7);
+}
+.milestone-thread-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 23px auto 0;
+  padding: 6px 0;
+  border-bottom: 1px solid hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary));
+  font-size: 10px;
+}
+.milestone-thread-more[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.milestone-signoff {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 25px 0;
+  border-top: 1px solid hsl(var(--primary) / 0.17);
+}
+.milestone-signoff > p {
+  font: 450 31px/1.3 var(--font-editorial);
+}
+.milestone-signoff em {
+  color: hsl(var(--primary));
+  font-weight: 400;
+}
+.milestone-signoff > a {
+  margin-left: auto;
+  max-width: 270px;
+  color: hsl(var(--primary));
+  font-size: 11px;
+  line-height: 1.8;
+}
+@keyframes medal-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 1250px) {
+  .medal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .milestone-cabinet {
+    gap: 30px;
+  }
+  .milestone-cabinet-count {
+    flex-basis: 210px;
+  }
+  .milestone-collection-display > div {
+    gap: 13px;
+  }
+  .milestone-collection-display .rpg-icon {
+    width: 65px !important;
+    height: 65px !important;
+  }
+  .milestone-next {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .milestone-cabinet {
+    flex-wrap: wrap;
+    gap: 25px;
+  }
+  .milestone-cabinet-count {
+    flex-basis: 100%;
+  }
+  .milestone-cabinet-count > strong {
+    font-size: 59px;
+  }
+  .milestone-collection-display {
+    padding-left: 0;
+    border-left: 0;
+    flex-basis: 100%;
+  }
+  .milestone-collection-display > div {
+    justify-content: space-around;
+    gap: 15px;
+  }
+  .milestone-collection-display .rpg-icon {
+    width: 61px !important;
+    height: 61px !important;
+  }
+  .milestone-collection-display > p {
+    font-size: 9px;
+  }
+  .milestone-toolbar {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .milestone-toolbar > select {
+    margin-left: 0;
+    max-width: 170px;
+  }
+  .milestone-toolbar .folio-search {
+    flex-basis: 100%;
+  }
+  .milestone-categories {
+    gap: 3px;
+  }
+  .milestone-categories > button {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+  .milestone-ranks {
+    gap: 7px 13px;
+    margin-bottom: 20px;
+  }
+  .milestone-ranks > span {
+    font-size: 7px;
+  }
+  .medal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 27px 12px;
+  }
+  .milestone-thread--stories {
+    padding: 22px 13px;
+  }
+  .medal-record {
+    padding: 0 11px 13px;
+    border-radius: 32px 32px 7px 7px;
+  }
+  .medal-art {
+    width: 83px;
+    height: 88px;
+    margin-bottom: 10px;
+  }
+  .medal-art > .rpg-icon {
+    width: 75px !important;
+    height: 75px !important;
+  }
+  .medal-copy h3 {
+    font-size: 21px;
+  }
+  .medal-copy p {
+    font-size: 9px;
+  }
+  .medal-copy > div {
+    font-size: 6px;
+  }
+  .medal-copy > small {
+    font-size: 7px;
+  }
+  .milestone-thread > header h2 {
+    font-size: 26px;
+  }
+  .milestone-thread > header > span {
+    font-size: 8px;
+  }
+  .milestone-thread > header .atelier-eyebrow {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+  .milestone-signoff > a {
+    margin-left: 0;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .milestone-completion-line > i,
+  .medal-progress > span {
+    animation: none;
+  }
+}

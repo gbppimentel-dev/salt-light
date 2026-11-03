@@ -1,648 +1,356 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { supabase } from "@/lib/supabase";
-import { useAuth } from "@/lib/AuthContext";
-import { useCharacter } from "@/lib/useCharacter";
-import { getJobById } from "@/lib/gameData";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { useRef, useState } from "react";
 import {
-  Users,
-  Search,
-  UserPlus,
-  Mail,
   Check,
-  X,
   Copy,
+  Trophy,
+  Zap,
+  HeartHandshake,
+  Search,
+  Send,
   UserMinus,
-  Loader2,
+  Users,
+  X,
 } from "lucide-react";
-import { toast } from "sonner";
+import { Link } from "react-router-dom";
+import { useCharacter } from "@/hooks/useCharacter";
+import useCommunity from "@/hooks/useCommunity";
+import { relationshipFor, validateFriendTarget } from "@/lib/community";
+import { EQUIPMENT, getJobById } from "@/lib/game-data";
+import RpgIcon from "./RpgIcon";
+import { ActionButton, EmptyChapter, StatusNote } from "@/components/ui/Atelier";
+import "@/styles/community.css";
 
-function ProfileCard({ profile, actionSlot, subtitle }) {
-  if (!profile) return null;
-
-  const job = getJobById(profile.current_job || "seeker");
-  const equippedCount = Array.isArray(profile.equipped_items)
-    ? profile.equipped_items.length
-    : 0;
-
+export function TravellerCard({ profile, children, caption = "Fellow Traveller" }) {
+  const job = getJobById(profile?.current_job);
+  const gear = EQUIPMENT.filter((item) => profile?.equipped_items?.includes(item.id));
   return (
-    <div className="rounded-xl border bg-card p-4 space-y-3">
-      <div className="flex items-start justify-between gap-3 flex-wrap">
-        <div className="min-w-0">
-          <p className="font-display font-bold text-base leading-none truncate">
-            {profile.name}
-          </p>
-          <p className="text-[11px] text-muted-foreground mt-1">
-            {subtitle || profile.public_id}
-          </p>
-        </div>
-
-        {actionSlot}
+    <article className="traveller-card">
+      <div className="traveller-portrait">
+        <RpgIcon src={job.icon} size={52} />
+        <span>{profile?.level || "—"}</span>
       </div>
-
-      <div className="flex flex-wrap gap-2">
-        <span className="text-[10px] rounded-full bg-primary/10 text-primary px-2 py-1">
-          {job.icon} {job.name}
-        </span>
-        <span className="text-[10px] rounded-full bg-muted px-2 py-1">
-          Level {profile.level || 1}
-        </span>
-        <span className="text-[10px] rounded-full bg-muted px-2 py-1">
-          Faith {profile.faith || 0}
-        </span>
-        <span className="text-[10px] rounded-full bg-muted px-2 py-1">
-          XP {profile.total_xp || 0}
-        </span>
-        <span className="text-[10px] rounded-full bg-muted px-2 py-1">
-          {equippedCount} gear
-        </span>
+      <div className="traveller-identity">
+        <span>{caption}</span>
+        <h3>{profile?.name || "Profile Unavailable"}</h3>
+        <p>{profile ? job.name : "This connection is saved. The profile couldn’t refresh."}</p>
+        {profile && (
+          <div className="traveller-player-stats">
+            {typeof profile.goals_completed === "number" && (
+              <span>
+                <Trophy size={10} />
+                {profile.goals_completed} goals
+              </span>
+            )}
+            {typeof profile.total_xp === "number" && (
+              <span>
+                <Zap size={10} />
+                {profile.total_xp} XP
+              </span>
+            )}
+            <span>{gear.length} equipped</span>
+          </div>
+        )}
+        {profile && (
+          <div className="traveller-gear">
+            {gear.slice(0, 4).map((item) => (
+              <RpgIcon key={item.id} src={item.icon} size={24} />
+            ))}
+            <small>{profile.public_id}</small>
+          </div>
+        )}
       </div>
-    </div>
+      {children && <div className="traveller-actions">{children}</div>}
+    </article>
   );
 }
 
-export default function FriendsPanel() {
-  const { user } = useAuth();
+export default function FriendsPanel({ compact = false }) {
   const { character } = useCharacter();
-
-  const [requestSent, setRequestSent] = useState("");
-  const [searchId, setSearchId] = useState("");
-  const [searching, setSearching] = useState(false);
-  const [searchError, setSearchError] = useState("");
-  const [searchNotice, setSearchNotice] = useState("");
-  const [searchNoticeType, setSearchNoticeType] = useState("info");
-  const [searchResult, setSearchResult] = useState(null);
-
-  const [friendships, setFriendships] = useState([]);
-  const [loadingFriends, setLoadingFriends] = useState(true);
-  const [actionLoadingId, setActionLoadingId] = useState(null);
-  const [profilesByUserId, setProfilesByUserId] = useState({});
-
-  const loadFriendships = async () => {
-    if (!user) return;
-
-    setLoadingFriends(true);
-    const { data, error } = await supabase
-      .from("friendships")
-      .select("*")
-      .or(`requester_id.eq.${user.id},addressee_id.eq.${user.id}`)
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      toast.error(error.message);
-      setFriendships([]);
-      setLoadingFriends(false);
-      return;
-    }
-
-    setFriendships(data || []);
-    setLoadingFriends(false);
-  };
-
-  const loadProfile = async (userId) => {
-    if (!userId || profilesByUserId[userId]) return;
-
-    const { data, error } = await supabase.rpc(
-      "get_character_public_profile_by_user_id",
-      { p_user_id: userId }
-    );
-
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    const profile = Array.isArray(data) ? data[0] : data?.[0] || data || null;
-    if (profile) {
-      setProfilesByUserId((prev) => ({ ...prev, [userId]: profile }));
-    }
-  };
-
-  useEffect(() => {
-    loadFriendships();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.id]);
-
-  const incomingRequests = useMemo(
-    () =>
-      friendships.filter(
-        (f) => f.status === "pending" && f.addressee_id === user?.id
-      ),
-    [friendships, user?.id]
-  );
-
-  const outgoingRequests = useMemo(
-    () =>
-      friendships.filter(
-        (f) => f.status === "pending" && f.requester_id === user?.id
-      ),
-    [friendships, user?.id]
-  );
-
-  const acceptedFriends = useMemo(
-    () => friendships.filter((f) => f.status === "accepted"),
-    [friendships]
-  );
-
-  const friendUserIds = useMemo(() => {
-    const ids = acceptedFriends.map((f) =>
-      f.requester_id === user?.id ? f.addressee_id : f.requester_id
-    );
-    return [...new Set(ids)];
-  }, [acceptedFriends, user?.id]);
-
-  const requestUserIds = useMemo(() => {
-    const ids = [
-      ...incomingRequests.map((f) => f.requester_id),
-      ...outgoingRequests.map((f) => f.addressee_id),
-    ];
-    return [...new Set(ids)];
-  }, [incomingRequests, outgoingRequests]);
-
-  useEffect(() => {
-    [...friendUserIds, ...requestUserIds].forEach((id) => loadProfile(id));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [friendUserIds.join(","), requestUserIds.join(",")]);
-
-  const handleCopyPublicId = async () => {
-    if (!character?.public_id) return;
-    try {
-      await navigator.clipboard.writeText(character.public_id);
-      toast.success("Public ID copied!");
-    } catch {
-      toast.error("Could not copy ID");
-    }
-  };
-
-  const resolveTargetUserId = (result) => {
-    return (
-      result?.target_user_id ||
-      result?.targetUserId ||
-      result?.user_id ||
-      result?.addressee_id ||
-      null
-    );
-  };
-
-  const getRelationship = (targetUserId) => {
-    if (!targetUserId) return null;
-
-    const existing = friendships.find(
-      (f) =>
-        (f.requester_id === user?.id && f.addressee_id === targetUserId) ||
-        (f.requester_id === targetUserId && f.addressee_id === user?.id)
-    );
-
-    return existing?.status || null;
-  };
-
-  const handleSearch = async () => {
-    if (!searchId.trim()) return;
-
+  const community = useCommunity();
+  const [tab, setTab] = useState("friends"),
+    [term, setTerm] = useState(""),
+    [result, setResult] = useState(null),
+    [searching, setSearching] = useState(false),
+    [error, setError] = useState(""),
+    [note, setNote] = useState(""),
+    [removing, setRemoving] = useState(null);
+  const generation = useRef(0);
+  async function find(event) {
+    event?.preventDefault();
+    if (searching || !term.trim()) return;
     setSearching(true);
-    setSearchError("");
-    setSearchResult(null);
-    setSearchNotice("");
-    setRequestSent("");
-
+    setError("");
+    setNote("");
+    setResult(null);
+    const turn = ++generation.current;
     try {
-      const publicId = searchId.trim().toUpperCase();
-      const { data, error } = await supabase.rpc(
-        "search_character_by_public_id",
-        { p_public_id: publicId }
-      );
-
-      if (error) throw error;
-
-      const rawResult = Array.isArray(data) ? data[0] : data?.[0] || data || null;
-
-      if (!rawResult) {
-        setSearchError("No character found with that ID.");
-        return;
-      }
-
-      const targetUserId = resolveTargetUserId(rawResult);
-
-      const normalized = {
-        ...rawResult,
-        targetUserId,
-      };
-
-      if (!normalized.targetUserId) {
-        setSearchError("That profile could not be opened right now.");
-        return;
-      }
-
-      if (
-        normalized.targetUserId === user?.id ||
-        normalized.public_id === character?.public_id
-      ) {
-        setSearchError("You cannot add yourself as a friend.");
-        setSearchResult(null);
-        return;
-      }
-
-      setSearchResult(normalized);
-
-      const relationship = getRelationship(normalized.targetUserId);
-      if (relationship === "accepted") {
-        setSearchNoticeType("success");
-        setSearchNotice("You are already friends.");
-      } else if (relationship === "pending") {
-        setSearchNoticeType("info");
-        setSearchNotice("Friend request already exists.");
-      }
-    } catch (err) {
-      setSearchError(err.message || "Search failed");
+      const profile = await community.search(term);
+      if (turn !== generation.current) return;
+      if (!profile)
+        throw new Error("No traveller found. Double-check the Public ID with your friend.");
+      validateFriendTarget(community.user.id, profile);
+      setResult(profile);
+    } catch (failure) {
+      if (turn === generation.current) setError(failure.message);
     } finally {
-      setSearching(false);
+      if (turn === generation.current) setSearching(false);
     }
-  };
-
-  const sendRequest = async (target) => {
-    const targetUserId = target?.targetUserId;
-
-    if (!user || !targetUserId) {
-      toast.error("Could not determine who to send the request to.");
-      return;
-    }
-
-    if (
-      targetUserId === user?.id ||
-      target.public_id === character?.public_id
-    ) {
-      toast.error("You cannot send a friend request to yourself.");
-      return;
-    }
-
-    const relationship = getRelationship(targetUserId);
-
-    if (relationship === "accepted") {
-      toast.info("You are already friends.");
-      setSearchNoticeType("success");
-      setSearchNotice("You are already friends.");
-      return;
-    }
-
-    if (relationship === "pending") {
-      toast.info("Friend request already exists.");
-      setSearchNoticeType("info");
-      setSearchNotice("Friend request already exists.");
-      return;
-    }
-
-    setActionLoadingId(targetUserId);
-
-    try {
-      const { error } = await supabase.from("friendships").insert([
-        {
-          requester_id: user.id,
-          addressee_id: targetUserId,
-          status: "pending",
-        },
-      ]);
-
-      if (error) throw error;
-
-      toast.success("Friend request sent!");
-      setRequestSent(`Friend request sent to ${target.name || target.public_id}.`);
-      setSearchNoticeType("info");
-      setSearchNotice("Friend request sent.");
-      await loadFriendships();
-      window.dispatchEvent(new Event("friendships-updated"));
-    } catch (err) {
-      toast.error(err.message || "Could not send request");
-    } finally {
-      setActionLoadingId(null);
-    }
-  };
-
-  const respondToRequest = async (requestId, status) => {
-    setActionLoadingId(requestId);
-
-    try {
-      const { error } = await supabase
-        .from("friendships")
-        .update({
-          status,
-          responded_at: new Date().toISOString(),
-        })
-        .eq("id", requestId);
-
-      if (error) throw error;
-
-      toast.success(
-        status === "accepted" ? "Request accepted!" : "Request declined"
-      );
-      window.dispatchEvent(new Event("friendships-updated"));
-      await loadFriendships();
-    } catch (err) {
-      toast.error(err.message || "Could not update request");
-    } finally {
-      setActionLoadingId(null);
-    }
-  };
-
-  const removeFriend = async (friendshipId) => {
-    setActionLoadingId(friendshipId);
-
-    try {
-      const { error } = await supabase
-        .from("friendships")
-        .delete()
-        .eq("id", friendshipId);
-
-      if (error) throw error;
-
-      toast.success("Friend removed");
-      window.dispatchEvent(new Event("friendships-updated"));
-      await loadFriendships();
-    } catch (err) {
-      toast.error(err.message || "Could not remove friend");
-    } finally {
-      setActionLoadingId(null);
-    }
-  };
-
-  if (loadingFriends) {
-    return (
-      <div className="flex items-center justify-center py-8">
-        <div className="w-7 h-7 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-      </div>
-    );
   }
-
-  const renderPublicId = character?.public_id || "Loading...";
-
-  const currentRelationship = searchResult
-    ? getRelationship(searchResult.targetUserId)
+  async function act(payload, message) {
+    setError("");
+    try {
+      await community.action.mutateAsync(payload);
+      setNote(message);
+      setRemoving(null);
+    } catch (failure) {
+      setError(failure.message || "The connection couldn’t be updated.");
+    }
+  }
+  const currentRelation = result
+    ? relationshipFor(community.rows, community.user?.id, result.targetUserId)
     : null;
-
-  const searchActionLabel =
-    currentRelationship === "accepted"
-      ? "Already Friends"
-      : currentRelationship === "pending"
-      ? "Request Exists"
-      : "Send Request";
-
-  const searchActionDisabled =
-    !searchResult ||
-    actionLoadingId === searchResult.targetUserId ||
-    searchResult.targetUserId === user?.id ||
-    searchResult.public_id === character?.public_id ||
-    currentRelationship === "accepted" ||
-    currentRelationship === "pending";
-
+  const list = compact
+    ? community.friends.slice(0, 3)
+    : tab === "friends"
+      ? community.friends
+      : tab === "incoming"
+        ? community.incoming
+        : community.outgoing;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(character?.public_id || "");
+      setNote("Your Public ID is copied. Share it with a friend.");
+    } catch {
+      setError("Copy isn’t available. You can select the ID directly.");
+    }
+  }
   return (
-    <div className="space-y-5">
-      <Card>
-        <CardContent className="p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div>
-              <p className="text-sm font-medium">Your Public ID</p>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Share this ID so others can add you.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <code className="rounded-lg bg-muted px-3 py-2 text-sm font-mono">
-                {renderPublicId}
-              </code>
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                className="h-10 w-10"
-                onClick={handleCopyPublicId}
-                title="Copy public ID"
-              >
-                <Copy className="w-4 h-4" />
-              </Button>
-            </div>
+    <div
+      id={compact ? undefined : "connections"}
+      className={`community-workspace${compact ? " community-workspace--compact" : ""}`}
+    >
+      <section className="connection-desk">
+        <div className="connection-id">
+          <div>
+            <p className="atelier-eyebrow">Find Your Party</p>
+            <h2>Invite a Companion</h2>
+            <p>Find a friend by their Public ID.</p>
           </div>
-
-          <div className="flex flex-col sm:flex-row gap-2">
-            <Input
-              value={searchId}
-              onChange={(e) => {
-                setSearchId(e.target.value);
-                setRequestSent("");
-                setSearchNotice("");
-                setSearchError("");
-              }}
-              placeholder="Search by Public ID (e.g. SL-ABC12345)"
-              className="font-mono"
-              onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-            />
-            <Button
-              type="button"
-              onClick={handleSearch}
-              disabled={searching || !searchId.trim()}
-              className="sm:min-w-[140px]"
+          <div>
+            <span>Your Public ID</span>
+            <code>{character?.public_id || "Preparing Your ID"}</code>
+            <button
+              aria-label="Copy your public ID"
+              onClick={copy}
+              disabled={!character?.public_id}
             >
-              {searching ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Searching...
-                </>
-              ) : (
-                <>
-                  <Search className="w-4 h-4 mr-2" />
-                  Search
-                </>
-              )}
-            </Button>
+              <Copy size={14} />
+            </button>
           </div>
-
-          {searchError && <p className="text-sm text-red-600">{searchError}</p>}
-
-          {searchNotice && (
-            <p
-              className={
-                searchNoticeType === "success"
-                  ? "text-sm text-green-600"
-                  : "text-sm text-blue-600"
-              }
-            >
-              {searchNotice}
-            </p>
-          )}
-
-          {requestSent && <p className="text-sm text-green-600">{requestSent}</p>}
-
-          {searchResult && (
-            <ProfileCard
-              profile={searchResult}
-              subtitle={`Public ID: ${searchResult.public_id}`}
-              actionSlot={
-                <Button
-                  type="button"
-                  onClick={() => sendRequest(searchResult)}
-                  disabled={searchActionDisabled}
-                  className="min-h-[40px]"
-                >
-                  <UserPlus className="w-4 h-4 mr-2" />
-                  {searchActionLabel}
-                </Button>
-              }
-            />
-          )}
-        </CardContent>
-      </Card>
-
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="font-display text-sm font-semibold flex items-center gap-2">
-            <Mail className="w-4 h-4" />
-            Inbox
-          </h3>
-
-          {incomingRequests.length > 0 && (
-            <span className="inline-flex items-center rounded-full bg-red-500 px-2.5 py-1 text-[10px] font-semibold text-white">
-              {incomingRequests.length} new
-            </span>
-          )}
         </div>
-
-        {incomingRequests.length === 0 ? (
-          <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-            No incoming requests yet.
+        <form onSubmit={find} className="connection-search">
+          <Search size={16} />
+          <input
+            aria-label="Friend Public ID"
+            placeholder="SL-…"
+            value={term}
+            maxLength={60}
+            onChange={(event) => {
+              generation.current++;
+              setSearching(false);
+              setTerm(event.target.value.toUpperCase());
+              setResult(null);
+              setError("");
+            }}
+          />
+          <ActionButton type="submit" icon={Search} pending={searching} disabled={!term.trim()}>
+            Find Friend
+          </ActionButton>
+        </form>
+        <StatusNote error onDismiss={() => setError("")}>
+          {error}
+        </StatusNote>
+        <StatusNote onDismiss={() => setNote("")}>{note}</StatusNote>
+        {result && (
+          <TravellerCard profile={result} caption="A Familiar Light">
+            <ActionButton
+              icon={Send}
+              pending={community.action.isPending}
+              disabled={["pending", "accepted"].includes(currentRelation?.status)}
+              onClick={() =>
+                act(
+                  { type: "send", target: result },
+                  `An invitation is on its way to ${result.name}.`,
+                )
+              }
+            >
+              {currentRelation?.status === "accepted"
+                ? "Already Connected"
+                : currentRelation?.status === "pending"
+                  ? "Invitation Pending"
+                  : "Send Invitation"}
+            </ActionButton>
+          </TravellerCard>
+        )}
+      </section>
+      <section className="connections-collection">
+        {!compact ? (
+          <div className="folio-tabs" role="group" aria-label="Community connections">
+            {[
+              ["friends", "Your Circle", Users, community.friends.length],
+              ["incoming", "Invitations", HeartHandshake, community.incoming.length],
+              ["outgoing", "Sent", Send, community.outgoing.length],
+            ].map(([id, label, Icon, count]) => (
+              <button
+                key={id}
+                aria-pressed={tab === id}
+                onClick={() => {
+                  setTab(id);
+                  setRemoving(null);
+                }}
+              >
+                <Icon size={14} />
+                {label}
+                <b>{count}</b>
+              </button>
+            ))}
           </div>
         ) : (
-          <div className="space-y-3">
-            {incomingRequests.map((request) => {
-              const profile = profilesByUserId[request.requester_id];
-
-              return profile ? (
-                <ProfileCard
-                  key={request.id}
-                  profile={profile}
-                  subtitle="Incoming request"
-                  actionSlot={
-                    <div className="flex items-center gap-2">
-                      <Button
-                        type="button"
-                        size="sm"
-                        onClick={() => respondToRequest(request.id, "accepted")}
-                        disabled={actionLoadingId === request.id}
+          <div className="connections-compact-heading">
+            <span>Your Circle · {community.friends.length}</span>
+            <Link to="/mail">View All Connections ↗</Link>
+          </div>
+        )}
+        {community.isLoading ? (
+          <div className="empty-chapter" role="status">
+            <span className="loading-orbit" aria-label="Loading connections" />
+          </div>
+        ) : community.error ? (
+          <EmptyChapter
+            icon={Users}
+            title="Your Circle Couldn’t Refresh"
+            action={
+              <ActionButton className="quiet" onClick={community.refetch}>
+                Try Again
+              </ActionButton>
+            }
+          >
+            Your saved connections are still there.
+          </EmptyChapter>
+        ) : list.length ? (
+          <div className="traveller-grid">
+            {list.map((row) => {
+              const other =
+                  row.requester_id === community.user.id ? row.addressee_id : row.requester_id,
+                profile = community.profilesById[other],
+                incoming = row.addressee_id === community.user.id && row.status === "pending";
+              return (
+                <div key={row.id}>
+                  <TravellerCard
+                    profile={profile}
+                    caption={
+                      row.status === "accepted"
+                        ? "Fellow Traveller"
+                        : incoming
+                          ? "Would Like to Walk Alongside You"
+                          : "Invitation Sent"
+                    }
+                  >
+                    {incoming ? (
+                      <>
+                        <ActionButton
+                          icon={Check}
+                          pending={
+                            community.action.isPending && community.action.variables?.id === row.id
+                          }
+                          disabled={community.action.isPending}
+                          onClick={() =>
+                            act(
+                              { type: "respond", id: row.id, status: "accepted" },
+                              "Your circle has a little more light.",
+                            )
+                          }
+                        >
+                          Accept
+                        </ActionButton>
+                        <button
+                          className="connection-decline"
+                          aria-label={`Decline invitation from ${profile?.name || "this traveller"}`}
+                          disabled={community.action.isPending}
+                          onClick={() =>
+                            act(
+                              { type: "respond", id: row.id, status: "declined" },
+                              "Invitation declined.",
+                            )
+                          }
+                        >
+                          <X size={15} />
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        className="connection-decline"
+                        aria-label={
+                          row.status === "accepted"
+                            ? `Remove ${profile?.name || "friend"}`
+                            : "Cancel sent invitation"
+                        }
+                        disabled={community.action.isPending}
+                        onClick={() => setRemoving(removing === row.id ? null : row.id)}
                       >
-                        <Check className="w-4 h-4 mr-2" />
-                        Accept
-                      </Button>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => respondToRequest(request.id, "declined")}
-                        disabled={actionLoadingId === request.id}
+                        {row.status === "accepted" ? <UserMinus size={15} /> : <X size={15} />}
+                      </button>
+                    )}
+                  </TravellerCard>
+                  {removing === row.id && (
+                    <div className="connection-remove">
+                      <p>
+                        {row.status === "accepted"
+                          ? "Remove this traveller from your circle?"
+                          : "Cancel this invitation?"}
+                      </p>
+                      <ActionButton className="quiet" onClick={() => setRemoving(null)}>
+                        Keep
+                      </ActionButton>
+                      <ActionButton
+                        className="danger"
+                        pending={community.action.isPending}
+                        onClick={() =>
+                          act(
+                            { type: "remove", id: row.id },
+                            row.status === "accepted"
+                              ? "Connection removed."
+                              : "Invitation cancelled.",
+                          )
+                        }
                       >
-                        <X className="w-4 h-4 mr-2" />
-                        Decline
-                      </Button>
+                        {row.status === "accepted" ? "Remove" : "Cancel Invitation"}
+                      </ActionButton>
                     </div>
-                  }
-                />
-              ) : (
-                <div
-                  key={request.id}
-                  className="rounded-xl border bg-card p-4 text-sm text-muted-foreground"
-                >
-                  Incoming request loading...
+                  )}
                 </div>
               );
             })}
-          </div>
-        )}
-      </div>
-
-      <div className="space-y-3">
-        <h3 className="font-display text-sm font-semibold flex items-center gap-2">
-          <Users className="w-4 h-4" />
-          Friends
-        </h3>
-
-        {acceptedFriends.length === 0 ? (
-          <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-            No friends yet.
           </div>
         ) : (
-          <div className="space-y-3">
-            {acceptedFriends.map((friendship) => {
-              const friendId =
-                friendship.requester_id === user?.id
-                  ? friendship.addressee_id
-                  : friendship.requester_id;
-              const profile = profilesByUserId[friendId];
-
-              return profile ? (
-                <ProfileCard
-                  key={friendship.id}
-                  profile={profile}
-                  subtitle="Accepted friend"
-                  actionSlot={
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => removeFriend(friendship.id)}
-                      disabled={actionLoadingId === friendship.id}
-                    >
-                      <UserMinus className="w-4 h-4 mr-2" />
-                      Remove
-                    </Button>
-                  }
-                />
-              ) : (
-                <div
-                  key={friendship.id}
-                  className="rounded-xl border bg-card p-4 text-sm text-muted-foreground"
-                >
-                  Friend profile loading...
-                </div>
-              );
-            })}
-          </div>
+          <EmptyChapter
+            icon={HeartHandshake}
+            title={
+              tab === "incoming"
+                ? "A Little Quiet in the Inbox"
+                : tab === "outgoing"
+                  ? "No Invitations Waiting"
+                  : "Make Room for Someone"
+            }
+          >
+            {tab === "incoming"
+              ? "New invitations will find their way here."
+              : tab === "outgoing"
+                ? "Find a familiar face and invite them to your circle."
+                : "A Public ID is all you need to begin. Search for someone above."}
+          </EmptyChapter>
         )}
-      </div>
-
-      <div className="space-y-3">
-        <h3 className="font-display text-sm font-semibold">Sent Requests</h3>
-
-        {outgoingRequests.length === 0 ? (
-          <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-            No outgoing requests.
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {outgoingRequests.map((request) => {
-              const profile = profilesByUserId[request.addressee_id];
-
-              return profile ? (
-                <ProfileCard
-                  key={request.id}
-                  profile={profile}
-                  subtitle="Request sent"
-                  actionSlot={
-                    <span className="rounded-full bg-amber-500/10 px-3 py-1 text-[10px] font-semibold text-amber-700">
-                      Pending
-                    </span>
-                  }
-                />
-              ) : (
-                <div
-                  key={request.id}
-                  className="rounded-xl border bg-card p-4 text-sm text-muted-foreground"
-                >
-                  Sent request loading...
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      </section>
     </div>
   );
 }

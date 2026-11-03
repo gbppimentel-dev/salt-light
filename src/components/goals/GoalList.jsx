@@ -1,9 +1,16 @@
-import React from "react";
 import GoalCard from "./GoalCard";
 import { AnimatePresence } from "framer-motion";
 import { Target } from "lucide-react";
+import React from "react";
 
-export default function GoalList({ goals, onComplete, onDelete, onEdit, onCopy, emptyMessage = "No goals yet" }) {
+export default function GoalList({
+  goals,
+  onComplete,
+  onDelete,
+  onEdit,
+  onCopy,
+  emptyMessage = "No goals yet",
+}) {
   if (!goals || goals.length === 0) {
     return (
       <div className="text-center py-10 text-muted-foreground">

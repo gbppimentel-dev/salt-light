@@ -1,0 +1,44 @@
+.tooltip-anchor {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.app-tooltip {
+  position: fixed;
+  z-index: 200;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 9px 12px;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 12px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: 0 8px 28px -12px #15372d4d;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 450;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  visibility: hidden;
+}
+.app-tooltip[data-positioned="true"] {
+  visibility: visible;
+  animation: tooltip-in 0.14s ease both;
+}
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-tooltip {
+    animation: none !important;
+  }
+}

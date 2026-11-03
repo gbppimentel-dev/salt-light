@@ -1,0 +1,156 @@
+.daily-verse-card {
+  position: relative;
+  z-index: 4;
+  grid-area: 2 / 1;
+  display: grid;
+  grid-template-rows: 29px minmax(0, 1fr);
+  gap: 7px;
+  height: 114px;
+  margin: -41px 28px 0;
+  padding: 11px 22px 16px;
+  border: 1px solid hsl(var(--accent) / 0.19);
+  border-left: 3px solid hsl(var(--accent) / 0.6);
+  border-radius: 3px 20px 20px 3px;
+  background: hsl(var(--card));
+  box-shadow: 0 13px 25px -24px #16372d80;
+  animation: today-reveal 0.85s 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transition: border-color 0.3s;
+}
+.daily-verse-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.daily-verse-heading .eyebrow {
+  color: hsl(var(--accent));
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+.daily-verse-reference {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.daily-verse-reference cite {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-style: normal;
+  color: hsl(var(--muted-foreground));
+  text-align: right;
+}
+.daily-verse-reference cite a {
+  transition: color 0.2s;
+}
+.daily-verse-reference cite a:hover {
+  color: hsl(var(--primary));
+}
+.verse-shuffle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 9px;
+  border: 1px solid hsl(var(--primary) / 0.12);
+  background: hsl(var(--primary) / 0.04);
+  color: hsl(var(--primary));
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+.verse-shuffle svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.verse-shuffle:is(:hover, :focus-visible) {
+  background: hsl(var(--primary) / 0.12);
+}
+.verse-shuffle:is(:hover, :focus-visible) svg {
+  transform: translateX(2px);
+}
+.verse-shuffle:active {
+  transform: scale(0.93);
+}
+.daily-verse-copy,
+.daily-verse-copy blockquote {
+  min-height: 0;
+  height: 100%;
+}
+.daily-verse-copy blockquote p {
+  --verse-font-max: 19;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: 19px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  animation: verse-change 0.3s ease backwards;
+}
+.verse-text-body {
+  display: block;
+  width: 100%;
+  flex: 0 0 100%;
+}
+.verse-storage-note {
+  position: absolute;
+  left: 22px;
+  bottom: 2px;
+  color: hsl(var(--muted-foreground));
+  font-size: 8px;
+}
+@media (hover: hover) {
+  .daily-verse-card:hover {
+    border-color: hsl(var(--accent) / 0.35);
+  }
+}
+@media (max-width: 860px) {
+  .daily-verse-card {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+@media (max-width: 620px) {
+  .daily-verse-card {
+    height: 156px;
+    margin: -37px 12px 0;
+    padding: 12px 17px 16px;
+    gap: 8px;
+    grid-template-rows: 29px minmax(0, 1fr);
+  }
+  .daily-verse-heading {
+    gap: 6px;
+  }
+  .daily-verse-heading .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+  .daily-verse-reference {
+    gap: 6px;
+  }
+  .daily-verse-reference cite {
+    font-size: 8px;
+  }
+  .daily-verse-copy blockquote p {
+    --verse-font-max: 18;
+    font-size: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .daily-verse-card {
+    height: 164px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .daily-verse-heading .eyebrow {
+    font-size: 6.5px;
+    letter-spacing: 0.5px;
+  }
+}

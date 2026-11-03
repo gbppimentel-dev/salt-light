@@ -1,100 +1,74 @@
-import * as React from "react"
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
+import { useRef } from "react";
+import { moveViewport } from "@/lib/viewport";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import "@/styles/pagination.css";
 
-import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/components/ui/button";
-
-const Pagination = ({
-  className,
-  ...props
-}) => (
-  <nav
-    role="navigation"
-    aria-label="pagination"
-    className={cn("mx-auto flex w-full justify-center", className)}
-    {...props} />
-)
-Pagination.displayName = "Pagination"
-
-const PaginationContent = React.forwardRef(({ className, ...props }, ref) => (
-  <ul
-    ref={ref}
-    className={cn("flex flex-row items-center gap-1", className)}
-    {...props} />
-))
-PaginationContent.displayName = "PaginationContent"
-
-const PaginationItem = React.forwardRef(({ className, ...props }, ref) => (
-  <li ref={ref} className={cn("", className)} {...props} />
-))
-PaginationItem.displayName = "PaginationItem"
-
-const PaginationLink = ({
-  className,
-  isActive,
-  size = "icon",
-  ...props
-}) => (
-  <a
-    aria-current={isActive ? "page" : undefined}
-    className={cn(buttonVariants({
-      variant: isActive ? "outline" : "ghost",
-      size,
-    }), className)}
-    {...props} />
-)
-PaginationLink.displayName = "PaginationLink"
-
-const PaginationPrevious = ({
-  className,
-  ...props
-}) => (
-  <PaginationLink
-    aria-label="Go to previous page"
-    size="default"
-    className={cn("gap-1 pl-2.5", className)}
-    {...props}>
-    <ChevronLeft className="h-4 w-4" />
-    <span>Previous</span>
-  </PaginationLink>
-)
-PaginationPrevious.displayName = "PaginationPrevious"
-
-const PaginationNext = ({
-  className,
-  ...props
-}) => (
-  <PaginationLink
-    aria-label="Go to next page"
-    size="default"
-    className={cn("gap-1 pr-2.5", className)}
-    {...props}>
-    <span>Next</span>
-    <ChevronRight className="h-4 w-4" />
-  </PaginationLink>
-)
-PaginationNext.displayName = "PaginationNext"
-
-const PaginationEllipsis = ({
-  className,
-  ...props
-}) => (
-  <span
-    aria-hidden
-    className={cn("flex h-9 w-9 items-center justify-center", className)}
-    {...props}>
-    <MoreHorizontal className="h-4 w-4" />
-    <span className="sr-only">More pages</span>
-  </span>
-)
-PaginationEllipsis.displayName = "PaginationEllipsis"
-
-export {
-  Pagination,
-  PaginationContent,
-  PaginationLink,
-  PaginationItem,
-  PaginationPrevious,
-  PaginationNext,
-  PaginationEllipsis,
+export default function Pagination({ page, pages, onChange, label = "Pages", scrollTarget }) {
+  const count = Math.max(1, pages);
+  const current = Math.min(Math.max(0, page), count - 1);
+  const slots = [...new Set([0, current - 1, current, current + 1, count - 1])]
+    .filter((n) => n >= 0 && n < count)
+    .sort((a, b) => a - b);
+  const moving = useRef(false);
+  if (count === 1) return null;
+  async function go(next) {
+    if (next === current || moving.current) return;
+    moving.current = true;
+    try {
+      if (scrollTarget) await moveViewport(document.querySelector(scrollTarget));
+      await onChange(next);
+    } finally {
+      moving.current = false;
+    }
+  }
+  return (
+    <nav className="folio-pagination" aria-label={label}>
+      <button type="button" aria-label="First page" disabled={!current} onClick={() => go(0)}>
+        <ChevronsLeft size={16} />
+      </button>
+      <button
+        type="button"
+        aria-label="Previous page"
+        disabled={!current}
+        onClick={() => go(current - 1)}
+      >
+        <ChevronLeft size={16} />
+      </button>
+      <span className="sr-only" aria-live="polite">
+        Page {current + 1} of {count}
+      </span>
+      <div>
+        {slots.map((slot, index) => (
+          <span key={slot} data-distance={Math.abs(slot - current)}>
+            {index > 0 && slot - slots[index - 1] > 1 && <i aria-hidden="true">…</i>}
+            <button
+              type="button"
+              aria-label={`Page ${slot + 1}`}
+              aria-current={slot === current ? "page" : undefined}
+              onClick={() => go(slot)}
+            >
+              {slot + 1}
+              {slot === current && <small className="folio-page-total">/ {count}</small>}
+            </button>
+          </span>
+        ))}
+      </div>
+      <button
+        type="button"
+        aria-label="Next page"
+        disabled={current === count - 1}
+        onClick={() => go(current + 1)}
+      >
+        <ChevronRight size={16} />
+      </button>
+      <button
+        type="button"
+        aria-label="Last page"
+        disabled={current === count - 1}
+        onClick={() => go(count - 1)}
+      >
+        <ChevronsRight size={16} />
+      </button>
+    </nav>
+  );
 }

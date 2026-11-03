@@ -1,201 +1,245 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Bug, Check, Feather, Lightbulb, MessageSquare, Send, WandSparkles } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { isDemo } from "@/lib/demo";
 import { supabase } from "@/lib/supabase";
-
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
-import { MessageSquare, Bug, Lightbulb, Send, CheckCircle2 } from "lucide-react";
-import { toast } from "sonner";
-
-export default function FeedbackPage() {
-  const { user, loading } = useAuth();
-  const navigate = useNavigate();
-
-  const [category, setCategory] = useState("bug");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (!loading && !user) {
-      navigate("/login", { replace: true });
-    }
-  }, [loading, user, navigate]);
-
-  const handleCategoryChange = (value) => {
-    setCategory(value);
-    setSubmitted(false);
-  };
-
-  const handleSubjectChange = (e) => {
-    setSubject(e.target.value);
-    setSubmitted(false);
-  };
-
-  const handleMessageChange = (e) => {
-    setMessage(e.target.value);
-    setSubmitted(false);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!user) return;
-    if (!subject.trim() || !message.trim()) return;
-
-    setSubmitting(true);
-
+import { ActionButton, ChapterIntro, StatusNote } from "@/components/ui/Atelier";
+import ChoiceSelect from "@/components/ui/ChoiceSelect";
+const categories = [
+  { id: "bug", name: "Something Broke", icon: Bug },
+  { id: "feature", name: "A New Idea", icon: Lightbulb },
+  { id: "improvement", name: "A Little Better", icon: WandSparkles },
+  { id: "other", name: "Just a Thought", icon: MessageSquare },
+];
+export function FeedbackForm() {
+  const { user } = useAuth();
+  const key = `salt-light-feedback-${user?.id}`;
+  const draft = useRef(null);
+  if (draft.current === null) {
     try {
-      const { error } = await supabase.from("feedback_reports").insert([
-        {
-          user_id: user.id,
-          email: user.email,
-          category,
-          subject: subject.trim(),
-          message: message.trim(),
-          page_url: window.location.href,
-          page_path: window.location.pathname,
-        },
-      ]);
-
-      if (error) throw error;
-
-      toast.success("Feedback sent. Thank you!");
-      setSubmitted(true);
-
-      setCategory("bug");
-      setSubject("");
-      setMessage("");
-    } catch (err) {
-      toast.error(err?.message || "Could not send feedback");
-      setSubmitted(false);
-    } finally {
-      setSubmitting(false);
+      draft.current = JSON.parse(localStorage.getItem(key)) || {};
+    } catch {
+      draft.current = {};
     }
-  };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-      </div>
-    );
   }
-
+  const [category, setCategory] = useState(draft.current.category || "bug"),
+    [subject, setSubject] = useState(draft.current.subject || ""),
+    [message, setMessage] = useState(draft.current.message || ""),
+    [page, setPage] = useState(draft.current.page || "/"),
+    [pending, setPending] = useState(false),
+    [error, setError] = useState(""),
+    [sent, setSent] = useState(false);
+  const lock = useRef(false);
+  const subjectInput = useRef(null),
+    messageInput = useRef(null);
+  const [invalid, setInvalid] = useState({});
+  useEffect(() => {
+    try {
+      if (subject || message)
+        localStorage.setItem(key, JSON.stringify({ category, subject, message, page }));
+      else localStorage.removeItem(key);
+    } catch {}
+  }, [key, category, subject, message, page]);
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-5 px-2 sm:px-4">
-      <div>
-        <h1 className="font-display text-2xl font-bold flex items-center gap-2">
-          <MessageSquare className="w-6 h-6 text-primary" />
-          Feedback / Bug Report
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Send a bug report, suggestion, or feature idea.
-        </p>
-      </div>
-
-      {submitted && (
-        <Card className="border-green-500/30 bg-green-500/10">
-          <CardContent className="p-4">
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold text-green-700">
-                  Feedback sent successfully
-                </p>
-                <p className="text-xs text-green-700/80 mt-0.5">
-                  Thanks — your message was submitted and saved.
-                </p>
-              </div>
+    <section className="feedback-studio" id="feedback">
+      <div className="feedback-form-leaf">
+        <div className="folio-heading">
+          <span className="settings-section-icon">
+            <MessageSquare size={22} />
+          </span>
+          <div>
+            <h2>Make It Better</h2>
+            <p>An idea, a rough edge, or something you love.</p>
+          </div>
+        </div>
+        {sent && (
+          <div className="feedback-delivered" role="status">
+            <Check size={24} />
+            <div>
+              <strong>Your Note Has Found Its Way</strong>
+              <p>Thank you for helping Salt & Light grow.</p>
             </div>
-          </CardContent>
-        </Card>
-      )}
-
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="font-display text-base">
-            Send Feedback
-          </CardTitle>
-        </CardHeader>
-
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Category</label>
-              <Select value={category} onValueChange={handleCategoryChange}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-
-                <SelectContent>
-                  <SelectItem value="bug">
-                    <div className="flex items-center gap-2">
-                      <Bug className="w-4 h-4" />
-                      Bug report
-                    </div>
-                  </SelectItem>
-
-                  <SelectItem value="feature">
-                    <div className="flex items-center gap-2">
-                      <Lightbulb className="w-4 h-4" />
-                      Feature idea
-                    </div>
-                  </SelectItem>
-
-                  <SelectItem value="improvement">
-                    Improvement
-                  </SelectItem>
-
-                  <SelectItem value="other">
-                    Other
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Subject</label>
-              <Input
+          </div>
+        )}
+        <form
+          noValidate
+          onSubmit={async (event) => {
+            event.preventDefault();
+            if (lock.current) return;
+            const missing = { subject: !subject.trim(), message: !message.trim() };
+            setInvalid(missing);
+            if (missing.subject || missing.message) {
+              (missing.subject ? subjectInput : messageInput).current?.focus();
+              return;
+            }
+            setError("");
+            setSent(false);
+            if (isDemo()) {
+              setError("Sign in to send your note. Nothing has been sent from this preview.");
+              return;
+            }
+            lock.current = true;
+            setPending(true);
+            try {
+              const result = await supabase.from("feedback_reports").insert({
+                user_id: user.id,
+                email: user.email,
+                category,
+                subject: subject.trim(),
+                message: message.trim(),
+                page_path: page,
+                page_url: `${window.location.origin}${page}`,
+              });
+              if (result.error) throw result.error;
+              setSubject("");
+              setMessage("");
+              setSent(true);
+              localStorage.removeItem(key);
+            } catch (failure) {
+              setError(failure.message || "Your note couldn’t be sent. Your draft is still here.");
+            } finally {
+              lock.current = false;
+              setPending(false);
+            }
+          }}
+        >
+          <div
+            className="feedback-categories"
+            role="radiogroup"
+            aria-label="Feedback category"
+            onKeyDown={(event) => {
+              const offset = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+              if (!offset) return;
+              event.preventDefault();
+              const index = categories.findIndex((item) => item.id === category),
+                next = (index + offset + categories.length) % categories.length;
+              setCategory(categories[next].id);
+              event.currentTarget.querySelectorAll("button")[next]?.focus();
+            }}
+          >
+            {categories.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                role="radio"
+                tabIndex={category === item.id ? 0 : -1}
+                aria-checked={category === item.id}
+                data-kind={item.id}
+                onClick={() => {
+                  setCategory(item.id);
+                  setSent(false);
+                }}
+                disabled={pending}
+              >
+                <item.icon size={16} />
+                <span>{item.name}</span>
+                <i className="feedback-choice-check">
+                  {category === item.id && <Check size={11} />}
+                </i>
+              </button>
+            ))}
+          </div>
+          <div className="folio-fields">
+            <label className="folio-field">
+              A Short Heading
+              <input
+                ref={subjectInput}
+                aria-label="Feedback subject"
+                aria-invalid={invalid.subject || undefined}
+                aria-describedby={invalid.subject ? "feedback-subject-error" : undefined}
                 value={subject}
-                onChange={handleSubjectChange}
-                placeholder="Short summary..."
+                maxLength={160}
+                onChange={(event) => {
+                  setSubject(event.target.value);
+                  setInvalid((old) => ({ ...old, subject: false }));
+                  setSent(false);
+                }}
+                placeholder="What’s on your mind?"
+                disabled={pending}
+                required
               />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Message</label>
-              <Textarea
-                value={message}
-                onChange={handleMessageChange}
-                placeholder="Describe what happened, what you expected, or what you want added..."
-                className="min-h-[220px] resize-y"
-              />
-            </div>
-
-            <Button
+              {invalid.subject && (
+                <small id="feedback-subject-error" className="field-error" role="alert">
+                  Give your feedback a short title.
+                </small>
+              )}
+            </label>
+            <label className="folio-field">
+              Where Does It Belong?
+              <ChoiceSelect
+                aria-label="Feedback page"
+                value={page}
+                onChange={(event) => setPage(event.target.value)}
+                disabled={pending}
+              >
+                {[
+                  ["/", "Today"],
+                  ["/goals", "My Goals"],
+                  ["/devotion", "Devotion"],
+                  ["/character", "My Journey"],
+                  ["/mail", "Community"],
+                  ["/achievements", "Milestones"],
+                  ["/archive", "Completed Goals"],
+                  ["/settings", "Settings / General"],
+                ].map(([path, label]) => (
+                  <option key={path} value={path}>
+                    {label}
+                  </option>
+                ))}
+              </ChoiceSelect>
+            </label>
+          </div>
+          <label className="folio-field">
+            Your Note
+            <textarea
+              ref={messageInput}
+              aria-label="Feedback message"
+              aria-invalid={invalid.message || undefined}
+              aria-describedby={invalid.message ? "feedback-message-error" : undefined}
+              value={message}
+              maxLength={5000}
+              onChange={(event) => {
+                setMessage(event.target.value);
+                setInvalid((old) => ({ ...old, message: false }));
+                setSent(false);
+              }}
+              placeholder="What happened, what you hoped for, or what could make this feel a little better…"
+              rows={4}
+              disabled={pending}
+              required
+            />
+            {invalid.message && (
+              <small id="feedback-message-error" className="field-error" role="alert">
+                Add a few words so we can understand.
+              </small>
+            )}
+          </label>
+          <StatusNote error onDismiss={() => setError("")}>
+            {error}
+          </StatusNote>
+          <div className="feedback-send">
+            <span>{message.length.toLocaleString()} / 5,000</span>
+            <ActionButton
               type="submit"
-              className="w-full font-display"
-              disabled={submitting || !subject.trim() || !message.trim()}
+              icon={Send}
+              pending={pending}
+              className="feedback-send-button"
             >
-              <Send className="w-4 h-4 mr-2" />
-              {submitting ? "Sending..." : "Send Feedback"}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+              Send Feedback
+            </ActionButton>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+export default function FeedbackPage() {
+  return (
+    <div className="atelier-page">
+      <ChapterIntro eyebrow="A Note for the Makers" title="Your Feedback" icon={Feather}>
+        A thoughtful place grows through thoughtful people.
+      </ChapterIntro>
+      <FeedbackForm />
     </div>
   );
 }

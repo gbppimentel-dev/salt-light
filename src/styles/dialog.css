@@ -1,0 +1,19 @@
+.dialog-surface {
+  translate: -50% -50%;
+}
+.dialog-surface > button:last-child {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+.dialog-surface > button:last-child:hover {
+  background: hsl(var(--primary) / 0.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog-surface {
+    animation: none !important;
+    transition: none !important;
+  }
+}

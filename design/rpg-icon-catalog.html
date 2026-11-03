@@ -1,0 +1,2738 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Salt & Light · RPG icon collection</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f2e8;
+      --ink: #254b3b;
+      --muted: #78836f;
+      --line: #d6dbc9;
+      --card: #fffdf5;
+    }
+    body.dark {
+      color-scheme: dark;
+      --bg: #17251f;
+      --ink: #f2ebd7;
+      --muted: #a7b7a0;
+      --line: #3b5043;
+      --card: #21342a;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 35px 5vw;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(26px, 4vw, 38px);
+      margin: 8px 0;
+    }
+    p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .brand {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+    }
+    button {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 17px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    .filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 15px;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      padding: 17px;
+      text-align: center;
+    }
+    .art {
+      display: grid;
+      place-items: center;
+      height: 106px;
+    }
+    img {
+      object-fit: contain;
+    }
+    figure[data-family="skills"] img {
+      border-radius: 50%;
+      background: #91a88c;
+    }
+    figcaption {
+      min-height: 47px;
+      margin: 10px 0 6px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    small {
+      display: block;
+      margin-top: 5px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+    }
+    .size-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 47px;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+    .grid[data-filter="jobs"] figure:not([data-family="jobs"]),
+    .grid[data-filter="skills"] figure:not([data-family="skills"]),
+    .grid[data-filter="equipment"] figure:not([data-family="equipment"]) {
+      display: none;
+    }
+  </style>
+  <header>
+    <img
+      class="brand"
+      src="../public/brand-mark.png"
+      width="62"
+      height="62"
+      alt="Salt & Light lighthouse"
+    />
+    <div>
+      <p>SALT & LIGHT</p>
+      <h1>RPG icon collection</h1>
+      <p>Jobs: gold crests · Skills: sage glyphs · Equipment: object silhouettes</p>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Icon categories">
+      <button data-filter="all" aria-pressed="true">All mixed · 127</button
+      ><button data-filter="jobs" aria-pressed="false">Jobs · 25</button
+      ><button data-filter="skills" aria-pressed="false">Skills · 52</button
+      ><button data-filter="equipment" aria-pressed="false">Equipment · 50</button>
+    </div>
+    <button id="theme" aria-pressed="false">Dark background</button>
+  </div>
+  <main class="grid" data-filter="all">
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/seeker.png"
+          width="96"
+          height="96"
+          alt="Seeker"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Seeker<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/seeker.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/seeker.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_focus.png"
+          width="96"
+          height="96"
+          alt="Inner Focus"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Inner Focus<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_focus.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_focus.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/wooden_sword.png"
+          width="96"
+          height="96"
+          alt="Wooden Sword"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Wooden Sword<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/wooden_sword.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/wooden_sword.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/warrior.png"
+          width="96"
+          height="96"
+          alt="Warrior"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Warrior<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/warrior.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/warrior.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_resolve.png"
+          width="96"
+          height="96"
+          alt="Resolve"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Resolve<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_resolve.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_resolve.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/leather_cap.png"
+          width="96"
+          height="96"
+          alt="Leather Cap"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Leather Cap<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/leather_cap.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/leather_cap.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/scholar.png"
+          width="96"
+          height="96"
+          alt="Scholar"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Scholar<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/scholar.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/scholar.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_roots.png"
+          width="96"
+          height="96"
+          alt="Deep Roots"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Deep Roots<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_roots.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_roots.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/cloth_cape.png"
+          width="96"
+          height="96"
+          alt="Cloth Cape"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Cloth Cape<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/cloth_cape.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/cloth_cape.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/devotee.png"
+          width="96"
+          height="96"
+          alt="Devotee"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Devotee<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/devotee.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/devotee.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_battle_cry.png"
+          width="96"
+          height="96"
+          alt="Battle Cry"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Battle Cry<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_battle_cry.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_battle_cry.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/iron_shield.png"
+          width="96"
+          height="96"
+          alt="Iron Shield"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Iron Shield<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/iron_shield.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/iron_shield.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/knight.png"
+          width="96"
+          height="96"
+          alt="Knight"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Knight<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/knight.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/knight.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_endurance.png"
+          width="96"
+          height="96"
+          alt="Endurance"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Endurance<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_endurance.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_endurance.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/seeker_staff.png"
+          width="96"
+          height="96"
+          alt="Seeker's Staff"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Seeker's Staff<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/seeker_staff.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/seeker_staff.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/berserker.png"
+          width="96"
+          height="96"
+          alt="Berserker"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Berserker<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/berserker.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/berserker.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_wrath.png"
+          width="96"
+          height="96"
+          alt="Holy Wrath"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Holy Wrath<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_wrath.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_wrath.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/novice_tome.png"
+          width="96"
+          height="96"
+          alt="Novice Tome"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Novice Tome<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/novice_tome.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/novice_tome.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/sage.png"
+          width="96"
+          height="96"
+          alt="Sage"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Sage<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/sage.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/sage.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_insight.png"
+          width="96"
+          height="96"
+          alt="Insight"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Insight<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_insight.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_insight.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/devotee_rosary.png"
+          width="96"
+          height="96"
+          alt="Devotional Journal"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Devotional Journal<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/devotee_rosary.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/devotee_rosary.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/scribe.png"
+          width="96"
+          height="96"
+          alt="Scribe"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Scribe<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/scribe.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/scribe.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_memory.png"
+          width="96"
+          height="96"
+          alt="Photographic Memory"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Photographic Memory<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_memory.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_memory.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/warrior_gauntlets.png"
+          width="96"
+          height="96"
+          alt="Warrior Gauntlets"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Warrior Gauntlets<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/warrior_gauntlets.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img
+          src="../public/rpg/v2/equipment/warrior_gauntlets.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/priest.png"
+          width="96"
+          height="96"
+          alt="Pastor"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Pastor<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/priest.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/priest.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_wisdom.png"
+          width="96"
+          height="96"
+          alt="Ancient Wisdom"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Ancient Wisdom<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_wisdom.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_wisdom.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/iron_boots.png"
+          width="96"
+          height="96"
+          alt="Iron Boots"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Iron Boots<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/iron_boots.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/iron_boots.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/paladin.png"
+          width="96"
+          height="96"
+          alt="Paladin"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Paladin<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/paladin.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/paladin.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_prayer.png"
+          width="96"
+          height="96"
+          alt="Morning Prayer"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Morning Prayer<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_prayer.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_prayer.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/prayer_beads.png"
+          width="96"
+          height="96"
+          alt="Prayer Beads"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Prayer Beads<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/prayer_beads.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/prayer_beads.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/legend.png"
+          width="96"
+          height="96"
+          alt="Legend"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Legend<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/legend.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/legend.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_communion.png"
+          width="96"
+          height="96"
+          alt="Communion"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Communion<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_communion.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_communion.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/steel_blade.png"
+          width="96"
+          height="96"
+          alt="Steel Blade"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Steel Blade<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/steel_blade.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/steel_blade.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/oracle.png"
+          width="96"
+          height="96"
+          alt="Oracle"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Oracle<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/oracle.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/oracle.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_anointed.png"
+          width="96"
+          height="96"
+          alt="Anointed"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Anointed<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_anointed.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_anointed.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/knight_helm.png"
+          width="96"
+          height="96"
+          alt="Knight Helm"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Knight Helm<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/knight_helm.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/knight_helm.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/prophet.png"
+          width="96"
+          height="96"
+          alt="Prophet"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Prophet<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/prophet.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/prophet.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_guard.png"
+          width="96"
+          height="96"
+          alt="Guardian"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Guardian<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_guard.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_guard.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/magic_ring.png"
+          width="96"
+          height="96"
+          alt="Ring of Focus"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Ring of Focus<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/magic_ring.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/magic_ring.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/dark_knight.png"
+          width="96"
+          height="96"
+          alt="Watchman"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Watchman<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/dark_knight.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/dark_knight.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_valor.png"
+          width="96"
+          height="96"
+          alt="Valor"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Valor<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_valor.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_valor.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/holy_tome.png"
+          width="96"
+          height="96"
+          alt="Holy Bible"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Holy Bible<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/holy_tome.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/holy_tome.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/blood_mage.png"
+          width="96"
+          height="96"
+          alt="Martyr"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Martyr<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/blood_mage.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/blood_mage.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_fortress.png"
+          width="96"
+          height="96"
+          alt="Fortress"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Fortress<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_fortress.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_fortress.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/silver_boots.png"
+          width="96"
+          height="96"
+          alt="Silver Boots"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Silver Boots<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/silver_boots.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/silver_boots.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/arch_sage.png"
+          width="96"
+          height="96"
+          alt="Arch Sage"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Arch Sage<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/arch_sage.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/arch_sage.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_fury.png"
+          width="96"
+          height="96"
+          alt="Fury"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Fury<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_fury.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_fury.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/sage_crystal.png"
+          width="96"
+          height="96"
+          alt="Sage Crystal"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Sage Crystal<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/sage_crystal.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/sage_crystal.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/sanctifier.png"
+          width="96"
+          height="96"
+          alt="Sanctifier"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Sanctifier<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/sanctifier.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/sanctifier.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_rampage.png"
+          width="96"
+          height="96"
+          alt="Rampage"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Rampage<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_rampage.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_rampage.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/pilgrim_robe.png"
+          width="96"
+          height="96"
+          alt="Pilgrim's Cloak"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Pilgrim's Cloak<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/pilgrim_robe.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/pilgrim_robe.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/shadow_lord.png"
+          width="96"
+          height="96"
+          alt="Night Sentinel"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Night Sentinel<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/shadow_lord.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/shadow_lord.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_clarity.png"
+          width="96"
+          height="96"
+          alt="Clarity"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Clarity<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_clarity.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_clarity.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/berserker_axe.png"
+          width="96"
+          height="96"
+          alt="Berserker Axe"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Berserker Axe<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/berserker_axe.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/berserker_axe.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/blood_lord.png"
+          width="96"
+          height="96"
+          alt="Covenant King"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Covenant King<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/blood_lord.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/blood_lord.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_mastery.png"
+          width="96"
+          height="96"
+          alt="Mastery"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Mastery<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_mastery.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_mastery.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/truth_lantern.png"
+          width="96"
+          height="96"
+          alt="Lantern of Truth"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Lantern of Truth<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/truth_lantern.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/truth_lantern.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/mystic.png"
+          width="96"
+          height="96"
+          alt="Mystic"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Mystic<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/mystic.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/mystic.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_journal.png"
+          width="96"
+          height="96"
+          alt="Daily Journal"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Daily Journal<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_journal.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_journal.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/dragon_sword.png"
+          width="96"
+          height="96"
+          alt="Dragon Blade"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Dragon Blade<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/dragon_sword.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/dragon_sword.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/ascended.png"
+          width="96"
+          height="96"
+          alt="Ascended"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Ascended<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/ascended.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/ascended.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_chronicle.png"
+          width="96"
+          height="96"
+          alt="Chronicle"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Chronicle<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_chronicle.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_chronicle.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/enchanted_armor.png"
+          width="96"
+          height="96"
+          alt="Enchanted Armor"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Enchanted Armor<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/enchanted_armor.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/enchanted_armor.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/void_master.png"
+          width="96"
+          height="96"
+          alt="Eternal Keeper"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Eternal Keeper<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/void_master.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/void_master.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_intercession.png"
+          width="96"
+          height="96"
+          alt="Intercession"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Intercession<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_intercession.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_intercession.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/mana_crystal.png"
+          width="96"
+          height="96"
+          alt="Mana Crystal"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Mana Crystal<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/mana_crystal.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/mana_crystal.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/crimson_king.png"
+          width="96"
+          height="96"
+          alt="Redeemed King"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Redeemed King<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/crimson_king.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/crimson_king.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_revival.png"
+          width="96"
+          height="96"
+          alt="Revival"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Revival<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_revival.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_revival.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/crown_seeker.png"
+          width="96"
+          height="96"
+          alt="Seeker Crown"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Seeker Crown<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/crown_seeker.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/crown_seeker.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/cosmic_sage.png"
+          width="96"
+          height="96"
+          alt="Heaven Seer"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Heaven Seer<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/cosmic_sage.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/cosmic_sage.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_holy_strike.png"
+          width="96"
+          height="96"
+          alt="Holy Strike"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Holy Strike<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_holy_strike.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_holy_strike.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/angelic_wings.png"
+          width="96"
+          height="96"
+          alt="Angelic Wings"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Angelic Wings<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/angelic_wings.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/angelic_wings.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="jobs">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/jobs/divine_sovereign.png"
+          width="96"
+          height="96"
+          alt="Divine Sovereign"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Divine Sovereign<small>Job</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/jobs/divine_sovereign.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/jobs/divine_sovereign.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_shield_faith.png"
+          width="96"
+          height="96"
+          alt="Shield of Faith"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Shield of Faith<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_shield_faith.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_shield_faith.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/rune_gauntlets.png"
+          width="96"
+          height="96"
+          alt="Rune Gauntlets"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Rune Gauntlets<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/rune_gauntlets.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/rune_gauntlets.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_ascend.png"
+          width="96"
+          height="96"
+          alt="Ascendance"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Ascendance<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_ascend.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_ascend.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/sanctuary_amulet.png"
+          width="96"
+          height="96"
+          alt="Covenant Emblem"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Covenant Emblem<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/sanctuary_amulet.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img
+          src="../public/rpg/v2/equipment/sanctuary_amulet.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_foresight.png"
+          width="96"
+          height="96"
+          alt="Foresight"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Foresight<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_foresight.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_foresight.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/phoenix_cape.png"
+          width="96"
+          height="96"
+          alt="Phoenix Cape"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Phoenix Cape<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/phoenix_cape.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/phoenix_cape.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_revelation.png"
+          width="96"
+          height="96"
+          alt="Revelation"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Revelation<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_revelation.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_revelation.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/knight_shield.png"
+          width="96"
+          height="96"
+          alt="Knight's Shield"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Knight's Shield<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/knight_shield.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/knight_shield.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_shadow_strike.png"
+          width="96"
+          height="96"
+          alt="Shadow Strike"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Shadow Strike<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_shadow_strike.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_shadow_strike.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/oracle_lens.png"
+          width="96"
+          height="96"
+          alt="Oracle's Lens"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Oracle's Lens<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/oracle_lens.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/oracle_lens.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_duality.png"
+          width="96"
+          height="96"
+          alt="Duality"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Duality<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_duality.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_duality.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/prophet_mantle.png"
+          width="96"
+          height="96"
+          alt="Prophet's Mantle"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Prophet's Mantle<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/prophet_mantle.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/prophet_mantle.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_blood_pact.png"
+          width="96"
+          height="96"
+          alt="Blood Pact"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Blood Pact<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_blood_pact.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_blood_pact.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/celestial_blade.png"
+          width="96"
+          height="96"
+          alt="Celestial Blade"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Celestial Blade<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/celestial_blade.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/celestial_blade.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_sacrifice.png"
+          width="96"
+          height="96"
+          alt="Sacrifice"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Sacrifice<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_sacrifice.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_sacrifice.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/legendary_boots.png"
+          width="96"
+          height="96"
+          alt="Legendary Boots"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Legendary Boots<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/legendary_boots.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/legendary_boots.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_omniscience.png"
+          width="96"
+          height="96"
+          alt="Omniscience"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Omniscience<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_omniscience.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_omniscience.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/seraph_blade.png"
+          width="96"
+          height="96"
+          alt="Seraph Blade"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Seraph Blade<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/seraph_blade.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/seraph_blade.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_cosmic_truth.png"
+          width="96"
+          height="96"
+          alt="Cosmic Truth"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Cosmic Truth<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_cosmic_truth.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_cosmic_truth.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/infinity_gem.png"
+          width="96"
+          height="96"
+          alt="Infinity Gem"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Infinity Gem<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/infinity_gem.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/infinity_gem.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_divine_grace.png"
+          width="96"
+          height="96"
+          alt="Divine Grace"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Divine Grace<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_divine_grace.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_divine_grace.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/sacred_scripture.png"
+          width="96"
+          height="96"
+          alt="Sacred Scripture"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Sacred Scripture<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/sacred_scripture.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img
+          src="../public/rpg/v2/equipment/sacred_scripture.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_apotheosis.png"
+          width="96"
+          height="96"
+          alt="Apotheosis"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Apotheosis<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_apotheosis.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_apotheosis.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/warlord_armor.png"
+          width="96"
+          height="96"
+          alt="Warlord Armor"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Warlord Armor<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/warlord_armor.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/warlord_armor.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_eclipse.png"
+          width="96"
+          height="96"
+          alt="Eclipse"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Eclipse<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_eclipse.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_eclipse.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/divine_crown.png"
+          width="96"
+          height="96"
+          alt="Divine Crown"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Divine Crown<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/divine_crown.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/divine_crown.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_void_walk.png"
+          width="96"
+          height="96"
+          alt="Void Walk"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Void Walk<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_void_walk.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_void_walk.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/archangel_wings.png"
+          width="96"
+          height="96"
+          alt="Archangel Wings"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Archangel Wings<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/archangel_wings.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/archangel_wings.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_crimson_tide.png"
+          width="96"
+          height="96"
+          alt="Crimson Tide"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Crimson Tide<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_crimson_tide.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_crimson_tide.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/timeless_relic.png"
+          width="96"
+          height="96"
+          alt="Timeless Relic"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Timeless Relic<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/timeless_relic.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/timeless_relic.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_dominion.png"
+          width="96"
+          height="96"
+          alt="Dominion"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Dominion<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_dominion.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_dominion.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/genesis_blade.png"
+          width="96"
+          height="96"
+          alt="Genesis Blade"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Genesis Blade<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/genesis_blade.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/genesis_blade.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_transcendence.png"
+          width="96"
+          height="96"
+          alt="Transcendence"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Transcendence<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_transcendence.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_transcendence.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/eternity_ring.png"
+          width="96"
+          height="96"
+          alt="Ring of Eternity"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Ring of Eternity<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/eternity_ring.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/eternity_ring.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_infinite_mind.png"
+          width="96"
+          height="96"
+          alt="Infinite Mind"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Infinite Mind<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_infinite_mind.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_infinite_mind.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/omega_robe.png"
+          width="96"
+          height="96"
+          alt="Omega Robe"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Omega Robe<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/omega_robe.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/omega_robe.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_divine_light.png"
+          width="96"
+          height="96"
+          alt="Divine Light"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Divine Light<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_divine_light.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_divine_light.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/shadow_cloak.png"
+          width="96"
+          height="96"
+          alt="Shadow Cloak"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Shadow Cloak<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/shadow_cloak.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/shadow_cloak.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_salvation.png"
+          width="96"
+          height="96"
+          alt="Salvation"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Salvation<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_salvation.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_salvation.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/void_crown.png"
+          width="96"
+          height="96"
+          alt="Void Crown"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Void Crown<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/void_crown.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/void_crown.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_void_stride.png"
+          width="96"
+          height="96"
+          alt="Void Stride"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Void Stride<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_void_stride.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_void_stride.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/blood_chalice.png"
+          width="96"
+          height="96"
+          alt="Blood Chalice"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Blood Chalice<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/blood_chalice.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/blood_chalice.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_nihility.png"
+          width="96"
+          height="96"
+          alt="Nihility"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Nihility<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_nihility.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_nihility.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/crimson_crown.png"
+          width="96"
+          height="96"
+          alt="Crimson Crown"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Crimson Crown<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/crimson_crown.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/crimson_crown.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_blood_crown.png"
+          width="96"
+          height="96"
+          alt="Blood Crown"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Blood Crown<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_blood_crown.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_blood_crown.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/cosmic_orb.png"
+          width="96"
+          height="96"
+          alt="Cosmic Orb"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Cosmic Orb<small>Item</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/equipment/cosmic_orb.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/equipment/cosmic_orb.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_reign.png"
+          width="96"
+          height="96"
+          alt="Reign"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Reign<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_reign.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_reign.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/infinite_scroll.png"
+          width="96"
+          height="96"
+          alt="Infinite Scroll"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Infinite Scroll<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/infinite_scroll.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/infinite_scroll.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_cosmic_unity.png"
+          width="96"
+          height="96"
+          alt="Cosmic Unity"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Cosmic Unity<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_cosmic_unity.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_cosmic_unity.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/divine_circlet.png"
+          width="96"
+          height="96"
+          alt="Divine Circlet"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Divine Circlet<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/divine_circlet.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/equipment/divine_circlet.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_universal_law.png"
+          width="96"
+          height="96"
+          alt="Universal Law"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Universal Law<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_universal_law.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_universal_law.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="equipment">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/equipment/sovereign_scepter.png"
+          width="96"
+          height="96"
+          alt="Sovereign Scepter"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Sovereign Scepter<small>Item</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/equipment/sovereign_scepter.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img
+          src="../public/rpg/v2/equipment/sovereign_scepter.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_absolute_faith.png"
+          width="96"
+          height="96"
+          alt="Absolute Faith"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Absolute Faith<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img
+          src="../public/rpg/v2/skills/sk_absolute_faith.png"
+          width="24"
+          height="24"
+          alt=""
+        /><img src="../public/rpg/v2/skills/sk_absolute_faith.png" width="40" height="40" alt="" />
+      </div>
+    </figure>
+    <figure data-family="skills">
+      <div class="art">
+        <img
+          src="../public/rpg/v2/skills/sk_divine_ascent.png"
+          width="96"
+          height="96"
+          alt="Divine Ascent"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>Divine Ascent<small>Skill</small></figcaption>
+      <div class="size-check">
+        <img src="../public/rpg/v2/skills/sk_divine_ascent.png" width="24" height="24" alt="" /><img
+          src="../public/rpg/v2/skills/sk_divine_ascent.png"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </div>
+    </figure>
+  </main>
+  <script>
+    const grid = document.querySelector("main");
+    const filters = document.querySelectorAll(".filters button");
+    for (const button of filters)
+      button.addEventListener("click", () => {
+        grid.dataset.filter = button.dataset.filter;
+        for (const sibling of filters)
+          sibling.setAttribute("aria-pressed", String(sibling === button));
+      });
+    document.querySelector("#theme").addEventListener("click", (event) => {
+      const dark = document.body.classList.toggle("dark");
+      event.currentTarget.setAttribute("aria-pressed", String(dark));
+      event.currentTarget.textContent = dark ? "Light background" : "Dark background";
+    });
+  </script>
+</html>

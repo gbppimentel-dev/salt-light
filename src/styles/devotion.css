@@ -1,0 +1,406 @@
+.devotion-rhythm {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 10px 0 26px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.17);
+}
+.devotion-flame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 180px;
+  color: hsl(var(--accent));
+}
+.devotion-flame > strong {
+  font: 500 47px/1 var(--font-editorial);
+  color: hsl(var(--foreground));
+}
+.devotion-flame strong > span {
+  display: block;
+  margin-top: 8px;
+  font: 500 9px var(--font-body);
+  color: hsl(var(--muted-foreground));
+}
+.devotion-flame > i {
+  position: absolute;
+  z-index: -1;
+  left: -6px;
+  top: -12px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(hsl(var(--accent) / 0.14), transparent 70%);
+  animation: devotion-breathe 4s ease-in-out infinite alternate;
+}
+.devotion-rhythm > dl {
+  display: flex;
+  gap: 30px;
+}
+.devotion-rhythm dt {
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+}
+.devotion-rhythm dd {
+  font: 500 29px var(--font-editorial);
+  margin-top: 6px;
+}
+.devotion-rhythm dd small {
+  display: block;
+  font: 400 8px var(--font-body);
+  color: hsl(var(--muted-foreground));
+  margin-top: 4px;
+}
+.devotion-protection {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  max-width: 310px;
+  margin-left: auto;
+  padding-left: 24px;
+  border-left: 1px solid hsl(var(--primary) / 0.2);
+  color: hsl(var(--muted-foreground));
+}
+.devotion-protection > svg {
+  flex-shrink: 0;
+}
+.devotion-protection[data-active="true"] {
+  color: hsl(var(--primary));
+}
+.devotion-protection strong {
+  font-size: 11px;
+  font-weight: 650;
+}
+.devotion-protection p {
+  font-size: 9px;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+  margin-top: 5px;
+}
+.devotion-protection span {
+  display: block;
+  font-size: 9px;
+  margin-top: 5px;
+}
+.devotion-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 32px;
+}
+.devotion-writing {
+  min-width: 0;
+}
+.devotion-index {
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--workspace-header-height, 94px) + 16px);
+}
+.journal-index-list {
+  max-height: 345px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary) / 0.25) transparent;
+}
+@media (max-width: 1050px), (max-height: 800px) {
+  .devotion-index {
+    position: static;
+  }
+}
+.journal-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  scroll-margin-top: 112px;
+  margin-bottom: 20px;
+}
+.journal-page-heading > div {
+  margin-right: auto;
+}
+.journal-page-heading .atelier-eyebrow {
+  font-size: 7px;
+  margin-bottom: 7px;
+  display: block;
+}
+.journal-page-heading h2 {
+  font: 450 26px var(--font-editorial);
+}
+.journal-page-heading .atelier-button {
+  min-height: 32px;
+  font-size: 9px;
+}
+.journal-reward-line {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+  border-block: 1px solid hsl(var(--primary) / 0.15);
+  padding: 13px 0;
+  margin-bottom: 22px;
+}
+.journal-reward-line > div:first-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: hsl(var(--primary));
+  font-size: 9px;
+}
+.journal-reward-line small {
+  flex-basis: 100%;
+  color: hsl(var(--muted-foreground));
+  font-size: 8px;
+}
+.journal-reward-line .resource-pair {
+  flex-wrap: wrap;
+  gap: 11px;
+}
+.journal-reward-line .resource-pair strong {
+  font-size: 18px;
+}
+.journal-reward-line .resource-pair > span {
+  font-size: 9px;
+}
+.journal-receipt-link {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 8px !important;
+  border-bottom: 1px solid hsl(var(--primary) / 0.2);
+  padding-bottom: 2px;
+}
+.journal-receipt {
+  display: grid;
+  gap: 10px;
+  padding: 0 0 20px;
+  animation: atelier-arrive 0.3s both;
+}
+.journal-receipt > p {
+  font-size: 9px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.6;
+}
+.devotion-index {
+  min-width: 0;
+  border-left: 1px solid hsl(var(--primary) / 0.17);
+  padding-left: 25px;
+}
+.journal-month-section {
+  padding: 5px 0 24px;
+}
+.journal-month-section .folio-heading {
+  margin-bottom: 20px;
+}
+.journal-month-section .folio-heading > svg {
+  margin-left: auto;
+}
+.journal-calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 15px;
+}
+.journal-calendar-legend > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--accent));
+}
+.journal-calendar-legend > small {
+  margin-left: auto;
+  font-size: 8px;
+}
+.journal-index-section {
+  border-top: 2px solid hsl(var(--primary) / 0.2);
+  padding-top: 23px;
+}
+.journal-index-section .folio-heading {
+  margin-bottom: 13px;
+}
+.journal-index-section .folio-search input {
+  font-size: 10px;
+}
+.journal-index-list > button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  width: 100%;
+  padding: 15px 0;
+  border-bottom: 1px solid hsl(var(--primary) / 0.1);
+  transition: background-color 0.2s;
+}
+.journal-index-list > button:hover,
+.journal-index-list > button[data-selected="true"] {
+  background: hsl(var(--primary) / 0.04);
+}
+.journal-index-list time {
+  flex: 0 0 31px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: hsl(var(--primary));
+}
+.journal-index-list time > strong {
+  font: 450 25px var(--font-editorial);
+}
+.journal-index-list time > span {
+  font-size: 8px;
+}
+.journal-index-list > button > div {
+  flex: 1;
+  min-width: 0;
+}
+.journal-index-list > button > div > strong {
+  font-size: 10px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+.journal-index-list > button > div > p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 6px;
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+  line-height: 1.7;
+}
+.journal-index-list > button > span {
+  color: hsl(var(--primary));
+}
+.journal-index-empty {
+  font-size: 10px;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+  padding: 20px 0;
+}
+.saved-reflection {
+  position: relative;
+  padding: 32px 30px;
+  border: 1px solid hsl(var(--primary) / 0.16);
+  border-radius: 9px 35px 9px 9px;
+  border-top: 3px solid hsl(var(--primary) / 0.45);
+  background:
+    linear-gradient(130deg, hsl(var(--primary) / 0.035), transparent), hsl(var(--card) / 0.7);
+}
+.saved-reflection-mark {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: hsl(var(--primary));
+  margin-bottom: 24px;
+}
+.saved-reflection-mark > span {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+}
+.saved-reflection > h2 {
+  font: 450 34px var(--font-editorial);
+  letter-spacing: -0.6px;
+}
+.saved-reflection > p {
+  font-size: 14px;
+  line-height: 2.05;
+  margin-top: 25px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.saved-reflection > footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+  border-top: 1px solid hsl(var(--primary) / 0.17);
+  padding-top: 20px;
+}
+.saved-reflection > footer > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--primary));
+  font-size: 10px;
+}
+.saved-reflection > footer small {
+  color: hsl(var(--muted-foreground));
+  font-size: 9px;
+}
+@keyframes devotion-breathe {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (max-width: 1350px) {
+  .devotion-layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 24px;
+  }
+  .devotion-index {
+    padding-left: 19px;
+  }
+}
+@media (max-width: 760px) {
+  .devotion-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .devotion-rhythm {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .devotion-flame {
+    min-width: 130px;
+    gap: 10px;
+  }
+  .devotion-flame > strong {
+    font-size: 39px;
+  }
+  .devotion-rhythm > dl {
+    gap: 23px;
+    margin-left: auto;
+  }
+  .devotion-rhythm dd {
+    font-size: 26px;
+  }
+  .devotion-protection {
+    margin: 0;
+    padding-left: 0;
+    border-left: 0;
+    flex-basis: 100%;
+    max-width: none;
+    border-top: 1px solid hsl(var(--primary) / 0.12);
+    padding-top: 15px;
+  }
+  .devotion-index {
+    padding-left: 0;
+    border-left: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journal-month-section {
+    max-width: 350px;
+    width: 100%;
+    justify-self: center;
+  }
+  .journal-reward-line {
+    flex-wrap: wrap;
+  }
+  .journal-reward-line .resource-pair {
+    margin-left: auto;
+  }
+  .saved-reflection {
+    padding: 24px 20px;
+  }
+  .saved-reflection > h2 {
+    font-size: 29px;
+  }
+  .saved-reflection > p {
+    font-size: 13px;
+  }
+  .journal-page-heading h2 {
+    font-size: 25px;
+  }
+}

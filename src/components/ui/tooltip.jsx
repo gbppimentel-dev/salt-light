@@ -1,28 +1,93 @@
-"use client"
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { getTooltipPosition } from "@/lib/tooltip-position";
+import "@/styles/tooltip.css";
 
-import * as React from "react"
-import * as TooltipPrimitive from "@radix-ui/react-tooltip"
+export default function Tooltip({ content, children, className = "" }) {
+  const id = useId();
+  const anchor = useRef(null);
+  const bubble = useRef(null);
+  const timer = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState(null);
 
-import { cn } from "@/lib/utils"
+  function close() {
+    window.clearTimeout(timer.current);
+    setOpen(false);
+    setPosition(null);
+  }
 
-const TooltipProvider = TooltipPrimitive.Provider
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-const Tooltip = TooltipPrimitive.Root
+  useLayoutEffect(() => {
+    if (!open) return;
+    const trigger = anchor.current.querySelector("button, a, input, [tabindex]") || anchor.current;
+    const previous = trigger.getAttribute("aria-describedby");
+    trigger.setAttribute("aria-describedby", [previous, id].filter(Boolean).join(" "));
+    const rect = anchor.current.getBoundingClientRect();
+    const tooltip = bubble.current.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const height = window.innerHeight;
+    setPosition(getTooltipPosition(rect, tooltip, { width, height }));
+    const dismiss = () => {
+      setOpen(false);
+      setPosition(null);
+    };
+    window.addEventListener("scroll", dismiss, { passive: true, capture: true });
+    window.addEventListener("resize", dismiss);
+    const escape = (event) => {
+      if (event.key === "Escape") dismiss();
+    };
+    document.addEventListener("keydown", escape);
+    return () => {
+      const descriptions = (trigger.getAttribute("aria-describedby") || "")
+        .split(/\s+/)
+        .filter((description) => description && description !== id)
+        .join(" ");
+      if (descriptions) trigger.setAttribute("aria-describedby", descriptions);
+      else trigger.removeAttribute("aria-describedby");
+      window.removeEventListener("scroll", dismiss, true);
+      window.removeEventListener("resize", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open, id, content]);
 
-const TooltipTrigger = TooltipPrimitive.Trigger
-
-const TooltipContent = React.forwardRef(({ className, sideOffset = 4, ...props }, ref) => (
-  <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content
-      ref={ref}
-      sideOffset={sideOffset}
-      className={cn(
-        "z-50 overflow-hidden rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-        className
-      )}
-      {...props} />
-  </TooltipPrimitive.Portal>
-))
-TooltipContent.displayName = TooltipPrimitive.Content.displayName
-
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+  return (
+    <span
+      ref={anchor}
+      className={`tooltip-anchor ${className}`.trim()}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "touch") return;
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setOpen(true), 300);
+      }}
+      onPointerLeave={() => {
+        if (!anchor.current.contains(document.activeElement)) close();
+      }}
+      onFocusCapture={() => {
+        window.clearTimeout(timer.current);
+        setOpen(true);
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
+      {children}
+      {open &&
+        createPortal(
+          <span
+            ref={bubble}
+            id={id}
+            role="tooltip"
+            className="app-tooltip"
+            data-positioned={Boolean(position)}
+            data-side={position?.above ? "top" : "bottom"}
+            style={{ left: position?.left ?? 0, top: position?.top ?? 0 }}
+          >
+            {content}
+          </span>,
+          document.body,
+        )}
+    </span>
+  );
+}

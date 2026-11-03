@@ -1,17 +1,20 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  ArrowRight,
-  BookOpen,
-  Heart,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import Brand from "@/components/layout/Brand";
+import LoadingScreen from "@/components/layout/LoadingScreen";
+import LandingScene from "@/components/landing/LandingScene";
+import LandingInteractions from "@/components/landing/LandingInteractions";
+import DailyMessage from "@/components/landing/DailyMessage";
+import useDailyMessage from "@/hooks/useDailyMessage";
 import { useAuth } from "@/lib/AuthContext";
+import { afterNextPaint, waitForLandingAssets } from "@/lib/landing-startup";
+import { useReducedMotion } from "framer-motion";
+import { LoaderCircle, ShieldCheck } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "@/styles/landing.css";
 
 function GoogleIcon() {
   return (
-    <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+    <svg className="google-glyph" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="#4285F4"
         d="M21.35 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h5.23a4.47 4.47 0 0 1-1.94 2.94v2.78h3.15c1.84-1.69 2.91-4.18 2.91-7.75Z"
@@ -35,132 +38,192 @@ function GoogleIcon() {
 export default function LoginPage() {
   const { signInWithGoogle, user, loading } = useAuth();
   const navigate = useNavigate();
-
+  const reducedMotion = useReducedMotion();
+  const loaderRef = useRef(null);
+  const [assetsReady, setAssetsReady] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
+  const [entered, setEntered] = useState(false);
   const [error, setError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const finishEntrance = useCallback(() => setEntered(true), []);
+  const ready = assetsReady && !loading && !user;
+  const { today, message } = useDailyMessage();
+  const dateLabel = today.toLocaleDateString("en", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
 
   useEffect(() => {
-    if (!loading && user) {
-      navigate("/", { replace: true });
-    }
+    document.title = "Salt & Light · Rooted in faith. Made to shine.";
+    if (!loading && user) navigate("/", { replace: true });
   }, [loading, user, navigate]);
 
-  async function handleGoogleSignIn() {
+  useLayoutEffect(() => {
+    document.documentElement.classList.add("login-viewport");
+    return () => {
+      document.documentElement.classList.remove("login-viewport");
+    };
+  }, []);
+
+  useEffect(() => {
+    return waitForLandingAssets({
+      fonts: document.fonts,
+      image: loaderRef.current?.querySelector("img"),
+      view: window,
+      minimumDuration: reducedMotion ? 0 : 650,
+      onReady: () => setAssetsReady(true),
+    });
+  }, [reducedMotion]);
+
+  useLayoutEffect(() => {
+    if (!ready) return;
+    return afterNextPaint(window, () => setShowLoader(false));
+  }, [ready]);
+
+  async function signIn() {
+    if (submitting || loading) return;
+    setSubmitting(true);
     setError("");
-    setIsSubmitting(true);
-
     try {
-      const { error: googleError } = await signInWithGoogle();
-
-      if (googleError) {
-        throw googleError;
-      }
-    } catch (err) {
-      setError(err?.message || "Google sign-in failed. Please try again.");
-      setIsSubmitting(false);
+      const { error } = await signInWithGoogle();
+      if (error) throw error;
+    } catch (error) {
+      setError(error.message || "We couldn’t open Google. Please try again.");
+      setSubmitting(false);
     }
   }
 
   return (
-    <div className="min-h-screen bg-background px-4 py-8 flex items-center justify-center">
-      <main className="w-full max-w-4xl overflow-hidden rounded-3xl border bg-card shadow-xl">
-        <div className="grid md:grid-cols-2">
-          <section className="relative overflow-hidden bg-primary p-8 text-primary-foreground sm:p-10">
-            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-white/10" />
-            <div className="absolute -bottom-24 -left-16 h-52 w-52 rounded-full bg-white/10" />
-
-            <div className="relative">
-              <div className="mb-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-medium">
-                <Sparkles className="h-4 w-4" />
-                Salt &amp; Light
-              </div>
-
-              <h1 className="max-w-sm text-3xl font-bold tracking-tight sm:text-4xl">
-                Grow faithfully, one day at a time.
-              </h1>
-
-              <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/80 sm:text-base">
-                Build intentional habits, reflect on God&apos;s Word, and make
-                meaningful progress in your Christian life.
-              </p>
-
-              <div className="mt-10 space-y-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-                    <BookOpen className="h-4 w-4" />
-                  </span>
-                  <span className="text-sm">Keep your devotions in one place</span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-                    <Heart className="h-4 w-4" />
-                  </span>
-                  <span className="text-sm">
-                    Turn daily faith into meaningful progress
-                  </span>
-                </div>
-              </div>
+    <>
+      {!entered && (
+        <LoadingScreen containerRef={loaderRef} exiting={!showLoader} onExited={finishEntrance} />
+      )}
+      <main
+        className="landing-page"
+        data-ready={ready}
+        aria-busy={!entered}
+        aria-hidden={!entered || undefined}
+        inert={entered ? undefined : ""}
+      >
+        <div className="landing-main">
+          <section className="landing-story" aria-labelledby="landing-heading">
+            <div className="landing-header-light" aria-hidden="true" />
+            <div className="landing-brand landing-reveal">
+              <Brand light />
             </div>
+            <div className="landing-headline landing-reveal">
+              <p className="landing-kicker">
+                <span /> A LITTLE MORE FAITH, EVERY DAY
+              </p>
+              <h1 id="landing-heading">
+                <span>Rooted in faith.</span>
+                <em>
+                  Made to shine.
+                  <span className="landing-title-stroke" aria-hidden="true">
+                    <svg viewBox="0 0 400 24" preserveAspectRatio="none" focusable="false">
+                      <path d="M3 15C116 5 265 4 397 13c-135-4-278-1-394 6Z" fill="currentColor" />
+                    </svg>
+                  </span>
+                </em>
+              </h1>
+            </div>
+            <LandingScene />
           </section>
-
-          <section className="flex flex-col justify-center p-8 sm:p-10">
-            <div className="mx-auto w-full max-w-sm">
-              <p className="text-sm font-medium text-muted-foreground">
-                Welcome to Salt &amp; Light
-              </p>
-
-              <h2 className="mt-2 text-2xl font-bold tracking-tight">
-                Continue your journey
+          <section className="landing-welcome" aria-labelledby="welcome-heading">
+            <div className="landing-welcome-header landing-reveal">
+              <time className="landing-welcome-date" dateTime={today.toISOString()}>
+                {dateLabel}
+              </time>
+              <DailyMessage message={message} reducedMotion={reducedMotion} />
+            </div>
+            <div className="landing-contours" aria-hidden="true" />
+            <div className="landing-card landing-reveal" data-has-error={Boolean(error)}>
+              <p className="landing-kicker">A NEW DAY. A NEW BEGINNING.</p>
+              <h2 id="welcome-heading">
+                Welcome to
+                <br />
+                <em>your daily walk.</em>
               </h2>
-
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Sign in securely with Google to access your personal faith
-                journey.
-              </p>
-
-              <button
-                type="button"
-                onClick={handleGoogleSignIn}
-                disabled={isSubmitting}
-                className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl border bg-background px-4 py-3 font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <GoogleIcon />
-                <span>
-                  {isSubmitting ? "Opening Google..." : "Continue with Google"}
-                </span>
-                {!isSubmitting && <ArrowRight className="ml-auto h-4 w-4" />}
-              </button>
-
+              <p className="landing-card-note">Come as you are. Grow from here.</p>
+              <DailyMessage
+                message={message}
+                reducedMotion={reducedMotion}
+                className="landing-daily-quote-mobile"
+              />
               {error && (
-                <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+                <p className="landing-error" role="alert">
                   {error}
                 </p>
               )}
-
-              <div className="my-7 h-px bg-border" />
-
-              <div className="rounded-xl bg-muted/60 p-4">
-                <div className="flex gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
-
-                  <div>
-                    <p className="text-sm font-medium">No password needed</p>
-                    <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                      New here? Your Salt &amp; Light account is created
-                      automatically the first time you continue with Google.
-                    </p>
-                  </div>
-                </div>
+              <p className="landing-signin-note">
+                <ShieldCheck size={13} />
+                <span>Secure Sign In.</span>
+              </p>
+              <div className="landing-card-action">
+                <button
+                  type="button"
+                  onClick={signIn}
+                  disabled={submitting || loading || !ready}
+                  className="landing-google"
+                  aria-busy={submitting || loading}
+                >
+                  <span className="landing-google-circle" aria-hidden="true" />
+                  <span className="landing-google-icon" aria-hidden="true">
+                    {submitting || loading ? (
+                      <LoaderCircle className="landing-button-spinner" size={19} />
+                    ) : (
+                      <GoogleIcon />
+                    )}
+                  </span>
+                  <span className="landing-google-label">
+                    {submitting
+                      ? "Opening Google…"
+                      : loading
+                        ? "Getting ready…"
+                        : "Continue with Google"}
+                  </span>
+                </button>
               </div>
-
-              {/* <p className="mt-6 text-center text-xs leading-5 text-muted-foreground">
-                by continuing, you agree to use Salt &amp; Light 
-              </p> */}
             </div>
           </section>
         </div>
+        <footer className="landing-footer">
+          <svg
+            className="landing-footer-waves"
+            viewBox="0 0 1440 100"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M0 61C180 6 296 95 520 61S810 9 995 41s320 25 445-3v62H0Z"
+              fill="#3c654f"
+              opacity=".24"
+            />
+            <path
+              d="M0 82c230-38 330-10 520-16 235-8 320-41 517-17 165 20 267 25 403 6v45H0Z"
+              fill="#234c3b"
+              opacity=".55"
+            />
+            <path
+              d="M0 30c190-35 324 45 550 15s359-20 515-3 277 20 375-16"
+              stroke="#dec18b"
+              strokeOpacity=".12"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <p className="landing-credit landing-reveal">
+            © {new Date().getFullYear()} LifeCity Church of Christ <span>·</span> Salt & Light
+          </p>
+          <blockquote className="landing-reveal">
+            <p>“So whether you eat or drink or whatever you do, do it all for the glory of God.”</p>
+            <cite>1 CORINTHIANS 10:31</cite>
+          </blockquote>
+        </footer>
       </main>
-    </div>
+      {entered && <LandingInteractions reducedMotion={Boolean(reducedMotion)} />}
+    </>
   );
 }

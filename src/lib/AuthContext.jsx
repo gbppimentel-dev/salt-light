@@ -1,113 +1,92 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { supabase } from "./supabase";
+import { DEMO_USER, isDemo } from "./demo";
+import { queryClientInstance } from "./query-client";
+import { isSupabaseConfigured, supabase } from "./supabase";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(() => (isDemo() ? DEMO_USER : null));
+  const [loading, setLoading] = useState(!isDemo() && isSupabaseConfigured);
+  const previousUser = useRef(null);
   const [authEvent, setAuthEvent] = useState(null);
 
   useEffect(() => {
-    let isMounted = true;
-
-    async function loadSession() {
-      const { data, error } = await supabase.auth.getSession();
-
-      if (!isMounted) return;
-
-      if (error) {
-        console.error("Error loading session:", error);
-      }
-
-      setUser(data.session?.user ?? null);
-      setLoading(false);
-    }
-
-    loadSession();
-
+    if (isDemo() || !isSupabaseConfigured) return;
+    let active = true;
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
-      setAuthEvent(event ?? null);
+      if (!active || isDemo()) return;
+      if (previousUser.current !== (session?.user?.id || null)) queryClientInstance.clear();
+      previousUser.current = session?.user?.id || null;
+      setAuthEvent(event);
       setUser(session?.user ?? null);
       setLoading(false);
     });
-
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (active && !isDemo()) {
+          setUser(data.session?.user ?? null);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (active) setLoading(false);
+      });
     return () => {
-      isMounted = false;
+      active = false;
       subscription.unsubscribe();
     };
   }, []);
 
-  const value = useMemo(() => {
-    const isAuthenticated = !!user;
-    const isPasswordRecovery = authEvent === "PASSWORD_RECOVERY";
-
-    return {
+  const value = useMemo(
+    () => ({
       user,
       loading,
       authEvent,
-      isPasswordRecovery,
-
-      // Compatibility with existing app code
-      isLoadingAuth: loading,
-      isLoadingPublicSettings: false,
-      authChecked: !loading,
-      authError: null,
-      isAuthenticated,
-      checkUserAuth: async () => {},
-
-      navigateToLogin: () => {
-        window.location.href = "/login";
+      isPasswordRecovery: authEvent === "PASSWORD_RECOVERY",
+      isAuthenticated: Boolean(user),
+      startPreview() {
+        queryClientInstance.clear();
+        localStorage.setItem("salt-light-mode", "preview");
+        setUser(DEMO_USER);
+        setLoading(false);
       },
-
-      signIn: (email, password) =>
-        supabase.auth.signInWithPassword({
-          email,
-          password,
-        }),
-
-      signUp: (email, password) =>
-        supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/login`,
-          },
-        }),
-
-      signInWithGoogle: () =>
-        supabase.auth.signInWithOAuth({
+      async signOut() {
+        if (!isDemo()) {
+          const { error } = await supabase.auth.signOut();
+          if (error) throw error;
+        }
+        localStorage.removeItem("salt-light-mode");
+        queryClientInstance.clear();
+        setUser(null);
+      },
+      async finishAccountDeletion() {
+        await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+        for (const key of Object.keys(localStorage))
+          if (key.startsWith("salt-light-") && key.includes(user?.id)) localStorage.removeItem(key);
+        queryClientInstance.clear();
+        setUser(null);
+      },
+      signInWithGoogle: () => {
+        if (!isSupabaseConfigured)
+          return Promise.resolve({
+            error: new Error("Sign-in is not configured yet. Please try again later."),
+          });
+        return supabase.auth.signInWithOAuth({
           provider: "google",
-          options: {
-            redirectTo: `${window.location.origin}/login`,
-          },
-        }),
-
-      sendPasswordReset: (email) =>
-        supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/login?mode=recovery`,
-        }),
-
-      updatePassword: (password) =>
-        supabase.auth.updateUser({
-          password,
-        }),
-
-      signOut: () => supabase.auth.signOut(),
-    };
-  }, [user, loading, authEvent]);
-
+          options: { redirectTo: `${window.location.origin}/login` },
+        });
+      },
+    }),
+    [user, loading, authEvent],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
-
 export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
-  }
-
-  return context;
+  const value = useContext(AuthContext);
+  if (!value) throw new Error("useAuth must be used within AuthProvider");
+  return value;
 }

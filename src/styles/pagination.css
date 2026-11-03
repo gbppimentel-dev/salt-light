@@ -1,0 +1,91 @@
+.folio-pagination {
+  container: folio-pages / inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  padding: 16px 0 4px;
+}
+.folio-pagination > div,
+.folio-pagination > div > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.folio-pagination button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 31px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid hsl(var(--primary) / 0.13);
+  border-radius: 9px;
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.035);
+  font: 800 11px var(--font-display);
+  transition:
+    background-color 160ms,
+    scale 180ms;
+}
+.folio-pagination button:hover:not(:disabled) {
+  background: hsl(var(--primary) / 0.12);
+  scale: 1.08;
+}
+.folio-pagination button:active:not(:disabled) {
+  scale: 0.94;
+}
+.folio-pagination button:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.folio-pagination button[aria-current="page"] {
+  background: var(--game-gold);
+  border-color: #ba8b38;
+  color: #283d2d;
+  box-shadow: 0 3px 0 #73521b25;
+}
+.folio-pagination button:disabled {
+  opacity: 0.3;
+  box-shadow: none;
+}
+.folio-pagination i {
+  padding: 0 2px;
+  font-style: normal;
+  color: hsl(var(--muted-foreground));
+}
+.folio-page-total {
+  display: none;
+  font: 600 9px var(--font-body);
+  opacity: 0.75;
+}
+@container folio-pages (max-width: 360px) {
+  .folio-pagination button[aria-current="page"] {
+    display: flex;
+    gap: 4px;
+  }
+  .folio-page-total {
+    display: inline;
+  }
+  .folio-pagination > div > span:not([data-distance="0"]):not([data-distance="1"]),
+  .folio-pagination i {
+    display: none;
+  }
+}
+@container folio-pages (max-width: 280px) {
+  .folio-pagination > div > span:not([data-distance="0"]) {
+    display: none;
+  }
+  .folio-pagination button {
+    min-width: 29px;
+    padding: 0 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-pagination button {
+    transition: none;
+  }
+}
