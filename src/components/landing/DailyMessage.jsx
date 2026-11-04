@@ -9,6 +9,7 @@ export default function DailyMessage({ message, reducedMotion, className = "" })
       <motion.blockquote
         key={message.id}
         className={`landing-daily-quote ${className}`.trim()}
+        data-scripture={message.work === "World English Bible" || undefined}
         initial={{ opacity: 0, y: 3 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -3 }}

@@ -1,0 +1,139 @@
+html.login-viewport[data-cover-screen="true"],
+html.login-viewport[data-cover-screen="true"] body {
+  min-height: 100%;
+  height: auto;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+}
+html[data-cover-screen="true"] .landing-page {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  grid-template-rows: auto auto;
+}
+html[data-cover-screen="true"] .landing-main {
+  display: flex;
+  flex-direction: column;
+}
+html[data-cover-screen="true"] .landing-main::after,
+html[data-cover-screen="true"] .landing-header-light,
+html[data-cover-screen="true"] .landing-story .landing-scene,
+html[data-cover-screen="true"] .landing-welcome-header,
+html[data-cover-screen="true"] .landing-contours,
+html[data-cover-screen="true"] .landing-card > .landing-kicker,
+html[data-cover-screen="true"] .landing-card-note,
+html[data-cover-screen="true"] .landing-daily-quote-mobile,
+html[data-cover-screen="true"] .landing-footer blockquote {
+  display: none;
+}
+html[data-cover-screen="true"] .landing-story {
+  flex: none;
+  height: auto;
+  min-height: 142px;
+  padding: max(12px, env(safe-area-inset-top)) 20px 18px;
+}
+html[data-cover-screen="true"] .landing-brand {
+  position: static;
+  padding: 0;
+}
+html[data-cover-screen="true"] .landing-brand .brand {
+  gap: 8px;
+  font-size: 23px;
+}
+html[data-cover-screen="true"] .landing-brand .brand-mark {
+  width: 34px;
+  height: 34px;
+}
+html[data-cover-screen="true"] .landing-headline {
+  position: static;
+  width: auto;
+  padding: 0;
+  margin-top: 13px;
+}
+html[data-cover-screen="true"] .landing-headline > .landing-kicker {
+  display: none;
+}
+html[data-cover-screen="true"] .landing-headline h1 {
+  width: 100%;
+  max-width: 100%;
+  font-size: 28px;
+  line-height: 1.12;
+  white-space: normal;
+}
+html[data-cover-screen="true"] .landing-headline h1 > span,
+html[data-cover-screen="true"] .landing-headline h1 > em {
+  display: block;
+  white-space: normal;
+}
+html[data-cover-screen="true"] .landing-headline h1 > span {
+  margin-right: 0;
+}
+html[data-cover-screen="true"] .landing-title-stroke {
+  bottom: -8px;
+}
+html[data-cover-screen="true"] .landing-welcome {
+  display: block;
+  min-height: 0;
+  padding: 15px 20px 30px;
+}
+html[data-cover-screen="true"] .landing-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-cover-screen="true"] .landing-card::before {
+  display: none;
+}
+html[data-cover-screen="true"] .landing-card h2 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.15;
+}
+html[data-cover-screen="true"] .landing-card h2 > br {
+  display: none;
+}
+html[data-cover-screen="true"] .landing-signin-note {
+  margin: 9px 0 12px;
+  font-size: 11px;
+}
+html[data-cover-screen="true"] .landing-signin-note svg {
+  width: 13px;
+}
+html[data-cover-screen="true"] .landing-card-action {
+  position: static;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  transform: none;
+  margin: 0;
+}
+html[data-cover-screen="true"] .landing-google {
+  --google-button-height: 48px;
+  width: 100%;
+  max-width: 280px;
+  min-height: 48px;
+}
+html[data-cover-screen="true"] .landing-google-label {
+  font-size: 13px;
+}
+html[data-cover-screen="true"] .landing-footer {
+  min-height: 0;
+  padding: 12px 24px max(20px, env(safe-area-inset-bottom));
+  gap: 0;
+  display: block;
+}
+html[data-cover-screen="true"] .landing-credit {
+  max-width: none;
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.5;
+}
+html[data-cover-screen="true"] .landing-error {
+  font-size: 12px;
+  margin-block: 10px;
+}

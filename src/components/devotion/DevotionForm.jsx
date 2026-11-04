@@ -9,6 +9,7 @@ import {
   PenLine,
   RefreshCw,
   ArrowUpRight,
+  SlidersHorizontal,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import db from "@/api/db";
@@ -28,6 +29,8 @@ export default function DevotionForm({
   initialNotes = "",
   draftKey,
   scheduled,
+  coverView,
+  readOnly = false,
 }) {
   const draft = useRef(null);
   if (draft.current === null) {
@@ -64,6 +67,7 @@ export default function DevotionForm({
     [readerError, setReaderError] = useState(""),
     [error, setError] = useState("");
   const [readerAttempt, setReaderAttempt] = useState(0);
+  const [readingOptions, setReadingOptions] = useState(false);
   const [bible, setBible] = useState({
     id: import.meta.env.VITE_NLT_BIBLE_ID || "",
     abbreviation: "NLT",
@@ -161,10 +165,19 @@ export default function DevotionForm({
     <form
       noValidate
       className="reflection-composer"
-      aria-label={isEditing ? "Edit reflection" : "Write your reflection"}
+      data-cover-view={coverView || undefined}
+      data-cover-options={readingOptions || undefined}
+      aria-label={
+        readOnly
+          ? "Saved Scripture passage"
+          : isEditing
+            ? "Edit reflection"
+            : "Write your reflection"
+      }
       onSubmit={async (event) => {
         event.preventDefault();
-        if (lock.current || isSubmitting || !notes.trim() || !parsePassage(reference)) return;
+        if (readOnly || lock.current || isSubmitting || !notes.trim() || !parsePassage(reference))
+          return;
         lock.current = true;
         setError("");
         try {
@@ -179,6 +192,25 @@ export default function DevotionForm({
       }}
     >
       <div className="reading-leaf">
+        {coverView && (
+          <div className="cover-reading-title">
+            <h2>
+              {book}{" "}
+              <em>
+                {chapter}:{start}
+                {end > start ? `–${end}` : ""}
+              </em>
+            </h2>
+            <button
+              type="button"
+              aria-label="Reading options"
+              aria-expanded={readingOptions}
+              onClick={() => setReadingOptions(!readingOptions)}
+            >
+              <SlidersHorizontal size={18} />
+            </button>
+          </div>
+        )}
         <div className="reading-leaf-heading">
           <BookOpen size={19} />
           <span>{locked ? "Church Reading" : "Your Reading"}</span>
@@ -203,19 +235,21 @@ export default function DevotionForm({
               {end > start ? `–${end}` : ""}
             </em>
           </h2>
-          <button
-            type="button"
-            className="reading-change"
-            aria-expanded={choose}
-            onClick={() => {
-              if (locked) setCustomPassage(true);
-              setChoose(!choose);
-            }}
-            disabled={isSubmitting}
-          >
-            {locked ? <UnlockKeyhole size={13} /> : <ChevronDown size={13} />}
-            {locked ? "Choose My Own" : "Choose a Passage"}
-          </button>
+          {!readOnly && (
+            <button
+              type="button"
+              className="reading-change"
+              aria-expanded={choose}
+              onClick={() => {
+                if (locked) setCustomPassage(true);
+                setChoose(!choose);
+              }}
+              disabled={isSubmitting}
+            >
+              {locked ? <UnlockKeyhole size={13} /> : <ChevronDown size={13} />}
+              {locked ? "Choose My Own" : "Choose a Passage"}
+            </button>
+          )}
         </div>
         {scheduled && customPassage && !isEditing && (
           <button
@@ -335,34 +369,39 @@ export default function DevotionForm({
         </div>
         {copyright && <p className="passage-copyright">{copyright.replace(/<[^>]*>/g, "")}</p>}
       </div>
-      <div className="writing-leaf">
+      <div className="writing-leaf" hidden={readOnly}>
         <div className="writing-leaf-heading">
           <PenLine size={17} />
           <h3>{isEditing ? "Return to Your Words" : "Make Room to Reflect"}</h3>
           <span>{words} words</span>
         </div>
-        <div className="reflection-prompts">
-          {["What stood out?", "How will I live this?", "A prayer to carry."].map((prompt) => (
-            <button
-              key={prompt}
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => {
-                setNotes((value) => `${value}${value ? "\n\n" : ""}${prompt}\n`);
-                requestAnimationFrame(() => {
-                  const field = notesInput.current;
-                  if (!field) return;
-                  field.focus({ preventScroll: true });
-                  field.setSelectionRange(field.value.length, field.value.length);
-                  field.scrollTop = field.scrollHeight;
-                  moveViewport(field, { nearest: true });
-                });
-              }}
-            >
-              {prompt}
-            </button>
-          ))}
-        </div>
+        <details className="reflection-prompt-disclosure" open={!coverView || undefined}>
+          <summary>
+            Reflection Prompts <ChevronDown size={15} />
+          </summary>
+          <div className="reflection-prompts">
+            {["What stood out?", "How will I live this?", "A prayer to carry."].map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => {
+                  setNotes((value) => `${value}${value ? "\n\n" : ""}${prompt}\n`);
+                  requestAnimationFrame(() => {
+                    const field = notesInput.current;
+                    if (!field) return;
+                    field.focus({ preventScroll: true });
+                    field.setSelectionRange(field.value.length, field.value.length);
+                    field.scrollTop = field.scrollHeight;
+                    moveViewport(field, { nearest: true });
+                  });
+                }}
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+        </details>
         <label className="sr-only" htmlFor="reflection-notes">
           Your reflection
         </label>

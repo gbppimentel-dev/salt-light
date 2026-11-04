@@ -12,7 +12,7 @@
 The approved landing page is the reference for the app's appearance and feel. Its implementation lives in `src/pages/LoginPage.jsx`, `src/styles/landing.css`, and `src/components/landing/`.
 
 - Use deep forest green, warm cream, soft sage, and gold, teal, sky, coral, and lilac game accents. Keep contrast clear and the atmosphere welcoming. The latest user direction prioritizes an expressive, playful RPG for young people over a quiet editorial or note-taking feel.
-- Use Fraunces for expressive headings and selective italic emphasis. Use DM Sans and Manrope for readable interface text. Keep small supporting text quiet and simple.
+- Use Fraunces for expressive headings, Scripture references, and the italic brand ampersand. Actual Scripture words use DM Sans in normal roman type, including passage readers, daily verses, and footer quotes. Use DM Sans and Manrope for readable interface text. Keep small supporting text quiet and simple.
 - Build connected compositions with distinct themes, overlapping surfaces, meaningful counters that can extend beyond their containers, and restrained borders. Avoid repeating the same isolated rounded card for every piece of information. Keep controls compact and readable.
 - Use layered backgrounds, gentle light, and subtle landscape shapes to give empty areas purpose. Decorative elements should feel connected to their surroundings.
 - Keep screens uncluttered. Add content and controls when they serve the current task, rather than filling space with explanatory text, feature lists, or standalone illustrations.
@@ -28,10 +28,19 @@ The approved landing page is the reference for the app's appearance and feel. It
 - The headline is “Rooted in faith. Made to shine.” with an animated, tapered underline. The kicker is “A little more faith, every day.”
 - Daily readings change by local date and retain attribution. Keep every reading readable, with balanced wrapping and no isolated closing word or quotation mark.
 - Preserve the welcome card, nearby “Secure Sign In.” assurance, and compact Google pill straddling the card's bottom edge. The pill remains visible at rest; its green fill expands from the Google circle smoothly.
-- Preserve the distinct forest footer, subtle waves, quiet italic verse, and credits. Spell the church name “LifeCity Church of Christ.”
+- Preserve the distinct forest footer, subtle waves, readable verse, and credits. Spell the church name “LifeCity Church of Christ.”
 - Keep the moving landscape, separated sun and headline, birds, particles, and anchored plants with gentle sway.
 - The signed-in footer retains the iconic 1 Corinthians 10:31 verse in a compact strip beneath the content, with quiet credits. Keep its sizing separate from the landing footer; short pages fill the workspace without a large empty gap, and phone navigation clearance belongs to the workspace.
 - Do not restore preview-journey links, feature lists, a motion toggle, the book illustration, the rotating diamond, or the S/L monogram.
+
+## Cover screen experience
+
+- The owner primarily uses the installed PWA on the Samsung Galaxy Z Flip6 cover screen. Treat short, near-square viewports as a dedicated experience, separate from the standard phone and desktop layouts. Keep cover-specific components and styles in their own files.
+- Use the shared useCoverScreen detector. Preserve the active layout while typing; opening the keyboard on a regular phone must not switch it into cover mode. Unfolding restores the regular layout.
+- Cover navigation stays at the top with Today, Goals, Devotion, and Menu. Keep all other routes accessible through Menu. Respect safe areas, use 44px touch targets, fit dialogs to the visual viewport, and allow natural page scrolling.
+- Prioritize real daily progress and tasks over decorative banners. Scripture opens from the compact daily reading. The journal separates Read, Reflect, and Past Pages while preserving the same draft across views.
+- Devotion downloads use a clear Scripture/date panel and readable reflection body. Omit personal author attribution and slogans. Footer contains only the Salt & Light wordmark and LifeCity Church of Christ, with page numbers when needed. Match the brand’s italic Fraunces ampersand.
+- Verify near-square 360 × 374, 320 × 340, and 384 × 400 CSS viewports, a shortened keyboard viewport, and regular mobile/desktop layouts. Browser emulation supplements, and does not replace, checking the actual installed phone app.
 
 ## Motion and loading
 

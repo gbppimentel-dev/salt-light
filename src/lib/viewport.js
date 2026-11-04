@@ -1,6 +1,10 @@
 export function moveViewport(element, { nearest = false, extra = 18, signal } = {}) {
   if (!element || signal?.aborted) return Promise.resolve();
-  const header = document.querySelector(".workspace-header")?.getBoundingClientRect().bottom || 80;
+  const header =
+    Math.max(
+      document.querySelector(".workspace-header")?.getBoundingClientRect().bottom || 0,
+      document.querySelector(".cover-navigation")?.getBoundingClientRect().bottom || 0,
+    ) || 80;
   const navigation = document.querySelector(".mobile-navigation")?.getBoundingClientRect();
   const bottom =
     navigation?.height && navigation.top > header && navigation.top < window.innerHeight

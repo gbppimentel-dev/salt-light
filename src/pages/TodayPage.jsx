@@ -4,10 +4,12 @@ import ActivityLog from "@/components/dashboard/ActivityLog";
 import DayOverview from "@/components/dashboard/DayOverview";
 import JourneySnapshot from "@/components/dashboard/JourneySnapshot";
 import GoalAgenda from "@/components/dashboard/GoalAgenda";
+import CoverDayOverview from "@/components/cover/CoverDayOverview";
 import PullToRefresh from "@/components/layout/PullToRefresh";
 import { useCharacter } from "@/hooks/useCharacter";
 import { useGoals } from "@/hooks/useGoals";
 import useLocalTime from "@/hooks/useLocalTime";
+import useCoverScreen from "@/hooks/useCoverScreen";
 import { computeCurrentStreak } from "@/lib/achievements";
 import { getDashboardGoals, getDayAtmosphere } from "@/lib/dashboard";
 import { useQuery } from "@tanstack/react-query";
@@ -15,6 +17,7 @@ import { Compass } from "lucide-react";
 import "@/styles/today.css";
 
 export default function Dashboard() {
+  const cover = useCoverScreen();
   const { character, levelInfo, createCharacter, isLoading, error, refetch } = useCharacter();
   const {
     goals,
@@ -74,8 +77,20 @@ export default function Dashboard() {
           </h1>
         </div>
         <div className="today-composition">
-          <DayOverview atmosphere={atmosphere} groups={groups} date={now} />
-          <JourneySnapshot character={character} levelInfo={levelInfo} streak={streak} />
+          {cover ? (
+            <CoverDayOverview
+              groups={groups}
+              character={character}
+              levelInfo={levelInfo}
+              streak={streak}
+              date={now}
+            />
+          ) : (
+            <>
+              <DayOverview atmosphere={atmosphere} groups={groups} date={now} />
+              <JourneySnapshot character={character} levelInfo={levelInfo} streak={streak} />
+            </>
+          )}
           <GoalAgenda
             groups={groups}
             character={character}

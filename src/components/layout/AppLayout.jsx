@@ -1,6 +1,8 @@
 import "@/styles/atelier.css";
 import "@/styles/adventure.css";
 import "@/styles/playground.css";
+import "@/styles/cover-shell.css";
+import "@/styles/cover-pages.css";
 import AdventureCelebrations from "@/components/ui/AdventureCelebrations";
 import TutorialModal from "./TutorialModal";
 import Brand from "@/components/layout/Brand";
@@ -9,6 +11,7 @@ import ThemeSwitch from "@/components/layout/ThemeSwitch";
 import WeekRhythm from "@/components/layout/WeekRhythm";
 import WorkspaceBackdrop from "@/components/layout/WorkspaceBackdrop";
 import WorkspaceSidebar from "@/components/layout/WorkspaceSidebar";
+import CoverNavigation from "@/components/layout/CoverNavigation";
 import {
   Dialog,
   DialogContent,
@@ -19,6 +22,7 @@ import {
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { useCharacter } from "@/hooks/useCharacter";
 import useLocalDate from "@/hooks/useLocalDate";
+import useCoverScreen from "@/hooks/useCoverScreen";
 import { format } from "date-fns";
 import { useAuth } from "@/lib/AuthContext";
 import { isDemo } from "@/lib/demo";
@@ -38,7 +42,7 @@ import {
   Target,
   Trophy,
 } from "lucide-react";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -63,6 +67,7 @@ export default function AppLayout() {
   const location = useLocation();
   const dark = useDarkMode();
   const today = useLocalDate();
+  const cover = useCoverScreen();
   const [guide, setGuide] = useState(false);
   const [more, setMore] = useState(false);
   const main = useRef(null);
@@ -92,19 +97,28 @@ export default function AppLayout() {
     return () => cancelAnimationFrame(moreFocusFrame.current);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const shell = document.querySelector(".app-shell"),
       header = document.querySelector(".workspace-header");
-    const measure = () =>
-      shell?.style.setProperty(
-        "--workspace-header-height",
-        `${header?.getBoundingClientRect().height || 94}px`,
-      );
+    const measure = () => {
+      const height = `${header?.getBoundingClientRect().height || 94}px`;
+      shell?.style.setProperty("--workspace-header-height", height);
+      if (cover) {
+        shell?.style.setProperty("--cover-chrome-height", height);
+        document.documentElement.style.setProperty("--cover-chrome-height", height);
+      } else {
+        shell?.style.removeProperty("--cover-chrome-height");
+        document.documentElement.style.removeProperty("--cover-chrome-height");
+      }
+    };
     measure();
     const observer = new ResizeObserver(measure);
     if (header) observer.observe(header);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--cover-chrome-height");
+    };
+  }, [cover]);
 
   useEffect(() => {
     document.title = `${current?.label || { "/archive": "Completed Goals", "/achievements": "Milestones", "/feedback": "Feedback", "/settings": "Settings", "/guide": "App Guide", "/built-with": "About" }[location.pathname] || "Salt & Light"} · Salt & Light`;
@@ -169,33 +183,49 @@ export default function AppLayout() {
   );
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${cover ? " cover-screen" : ""}`}>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <WorkspaceSidebar
-        navigation={navigation}
-        morePages={morePages}
-        pending={pending}
-        onGuide={() => setGuide(true)}
-      />
+      {!cover && (
+        <WorkspaceSidebar
+          navigation={navigation}
+          morePages={morePages}
+          pending={pending}
+          onGuide={() => setGuide(true)}
+        />
+      )}
       <div className="app-workspace">
-        <WorkspaceBackdrop />
-        <header className="workspace-header">
-          <WeekRhythm />
-          <div className="mobile-brand">
-            <Brand />
-            <time className="mobile-header-date" dateTime={format(today, "yyyy-MM-dd")}>
-              {format(today, "EEE, MMM d")}
-            </time>
-          </div>
-          <div className="header-actions">
-            {isDemo() && <span className="preview-badge">Preview Journey</span>}
-            <ThemeSwitch dark={dark} onChange={() => toggleTheme()} />
-            <AccountMenu name={profileName} onSignOut={signOut} preview={isDemo()} />
-          </div>
-        </header>
-        {isDemo() && (
+        {!cover && <WorkspaceBackdrop />}
+        {cover ? (
+          <CoverNavigation
+            navigation={navigation}
+            morePages={morePages}
+            pending={pending}
+            today={today}
+            dark={dark}
+            onThemeChange={() => toggleTheme()}
+            onGuide={() => setGuide(true)}
+            guideOpen={guide}
+            profileName={profileName}
+          />
+        ) : (
+          <header className="workspace-header">
+            <WeekRhythm />
+            <div className="mobile-brand">
+              <Brand />
+              <time className="mobile-header-date" dateTime={format(today, "yyyy-MM-dd")}>
+                {format(today, "EEE, MMM d")}
+              </time>
+            </div>
+            <div className="header-actions">
+              {isDemo() && <span className="preview-badge">Preview Journey</span>}
+              <ThemeSwitch dark={dark} onChange={() => toggleTheme()} />
+              <AccountMenu name={profileName} onSignOut={signOut} preview={isDemo()} />
+            </div>
+          </header>
+        )}
+        {isDemo() && !cover && (
           <div className="preview-notice">
             A little space to explore. Changes stay in this browser.{" "}
             <button onClick={() => signOut().catch((error) => toast.error(error.message))}>
@@ -203,27 +233,29 @@ export default function AppLayout() {
             </button>
           </div>
         )}
-        <nav className="mobile-navigation" aria-label="Mobile navigation">
-          {navigation.map((item) => nav(item, true))}
-          <button
-            ref={moreTrigger}
-            type="button"
-            className={`mobile-link ${more || moreActive ? "active" : ""}`}
-            onClick={() => {
-              restoreMoreFocus.current = true;
-              setMore(true);
-            }}
-            aria-label="More navigation"
-            aria-haspopup="dialog"
-            aria-expanded={more}
-            aria-controls={more ? "more-navigation-dialog" : undefined}
-          >
-            <span className="nav-icon" aria-hidden="true">
-              <MoreHorizontal size={19} />
-            </span>
-            <span>More</span>
-          </button>
-        </nav>
+        {!cover && (
+          <nav className="mobile-navigation" aria-label="Mobile navigation">
+            {navigation.map((item) => nav(item, true))}
+            <button
+              ref={moreTrigger}
+              type="button"
+              className={`mobile-link ${more || moreActive ? "active" : ""}`}
+              onClick={() => {
+                restoreMoreFocus.current = true;
+                setMore(true);
+              }}
+              aria-label="More navigation"
+              aria-haspopup="dialog"
+              aria-expanded={more}
+              aria-controls={more ? "more-navigation-dialog" : undefined}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                <MoreHorizontal size={19} />
+              </span>
+              <span>More</span>
+            </button>
+          </nav>
+        )}
         <main
           ref={main}
           id="main-content"
@@ -266,7 +298,7 @@ export default function AppLayout() {
       </div>
       <AdventureCelebrations />
       <TutorialModal open={guide} onOpenChange={setGuide} />
-      <Dialog open={more} onOpenChange={setMore}>
+      <Dialog open={more && !cover} onOpenChange={setMore}>
         <DialogContent
           ref={morePanel}
           id="more-navigation-dialog"

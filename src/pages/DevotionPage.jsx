@@ -1,5 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, Check, Feather, Flame, Pencil, Search, Sparkles, X, Zap } from "lucide-react";
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  Feather,
+  Flame,
+  Pencil,
+  Search,
+  Sparkles,
+  X,
+  Zap,
+} from "lucide-react";
 import { addDays, format } from "date-fns";
 import RpgIcon from "@/components/character/RpgIcon";
 import { EQUIPMENT, JOB_TREE, SKILLS } from "@/lib/game-data";
@@ -8,6 +19,7 @@ import db from "@/api/db";
 import { useCharacter } from "@/hooks/useCharacter";
 import useDevotions from "@/hooks/useDevotions";
 import useLocalDate from "@/hooks/useLocalDate";
+import useCoverScreen from "@/hooks/useCoverScreen";
 import { devotionStreak, previewDevotionReward, savedDevotionReward } from "@/lib/devotion";
 import { getDailyVerse } from "@/lib/daily-verses";
 import { getChurchReading } from "@/lib/devotion-schedule";
@@ -28,6 +40,8 @@ import Pagination from "@/components/ui/pagination";
 import "@/styles/devotion.css";
 
 export default function DevotionPage() {
+  const cover = useCoverScreen();
+  const [coverView, setCoverView] = useState("read");
   const {
     character,
     isLoading: characterLoading,
@@ -85,6 +99,7 @@ export default function DevotionPage() {
     setReceipt(false);
     setDownloadError("");
     setMessage("");
+    setCoverView(date === today ? "read" : "reflect");
     requestAnimationFrame(() => moveViewport(writing.current));
   }
   if (isLoading || characterLoading)
@@ -106,7 +121,7 @@ export default function DevotionPage() {
   if (!character) return <CharacterSetup onSetup={createCharacter} />;
   const draftKey = `salt-light-journal-${character.user_id}-${today}`;
   return (
-    <div className="atelier-page devotion-page">
+    <div className="atelier-page devotion-page" data-cover-view={cover ? coverView : undefined}>
       <ChapterIntro
         eyebrow="Your Daily Devotion"
         title="Devotion"
@@ -115,75 +130,105 @@ export default function DevotionPage() {
       >
         A passage, a reflection, and a little growth every day.
       </ChapterIntro>
-      <section className="devotion-rhythm">
-        <div className="devotion-flame">
-          <span className="devotion-flame-mark">
-            <Flame size={26} />
-          </span>
-          <strong>
-            {streak.current}
-            <span>Reflection Streak</span>
-          </strong>
-          <div className="devotion-streak-beads" aria-label="Your last seven reflection days">
-            {Array.from({ length: 7 }, (_, i) => {
-              const day = addDays(localDate, i - 6),
-                key = format(day, "yyyy-MM-dd"),
-                done = entries.some((entry) => entry.date === key);
-              return (
-                <span
-                  key={key}
-                  data-done={done}
-                  data-today={key === today}
-                  aria-label={`${format(day, "MMM d")}: ${done ? "Reflection Saved" : "No Reflection"}`}
-                >
-                  <small>{format(day, "EEEEE")}</small>
-                  <i>{done ? <Check size={11} /> : key === today ? <span /> : null}</i>
-                </span>
-              );
-            })}
-          </div>
-        </div>
-        <dl>
-          <div>
-            <dt>Longest Walk</dt>
-            <dd>
-              {streak.longest}
-              <small>entries</small>
-            </dd>
-          </div>
-          <div>
-            <dt>Pages Written</dt>
-            <dd>
-              {streak.entries}
-              <small>reflections</small>
-            </dd>
-          </div>
-        </dl>
-        <div className="devotion-protection" data-active={Boolean(streak.protection.length)}>
-          <RpgIcon
-            src={
-              [...EQUIPMENT, ...JOB_TREE, ...SKILLS].find(
-                (item) => item.name === streak.protection[0],
-              )?.icon || "/rpg/v2/equipment/truth_lantern.png"
-            }
-            size={44}
-          />
-          <div>
+      {cover && (
+        <nav className="cover-journal-tabs" aria-label="Journal views">
+          {[
+            { id: "read", label: "Read", icon: BookOpen },
+            { id: "reflect", label: "Reflect", icon: Pencil },
+            { id: "pages", label: "Past Pages", icon: Search },
+          ].map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={coverView === id}
+              onClick={() => setCoverView(id)}
+            >
+              <Icon size={15} />
+              {label}
+            </button>
+          ))}
+        </nav>
+      )}
+      <details
+        className="devotion-rhythm-details"
+        open={!cover || undefined}
+        hidden={cover && coverView !== "pages"}
+      >
+        <summary>
+          <Flame size={16} />
+          {streak.current} day streak · {streak.entries} reflections
+          <ChevronDown size={16} />
+        </summary>
+        <section className="devotion-rhythm">
+          <div className="devotion-flame">
+            <span className="devotion-flame-mark">
+              <Flame size={26} />
+            </span>
             <strong>
-              {streak.protection.length ? "Streak Guard Active" : "Keep Your Streak Growing"}
+              {streak.current}
+              <span>Reflection Streak</span>
             </strong>
-            <p>
-              {streak.protection.length
-                ? `${streak.protection.join(" · ")} bridges one missed day. Missed days earn no rewards.`
-                : "Reflections on consecutive days keep your streak growing."}
-            </p>
-            {streak.protectedGap && <span>Your current gap is protected.</span>}
+            <div className="devotion-streak-beads" aria-label="Your last seven reflection days">
+              {Array.from({ length: 7 }, (_, i) => {
+                const day = addDays(localDate, i - 6),
+                  key = format(day, "yyyy-MM-dd"),
+                  done = entries.some((entry) => entry.date === key);
+                return (
+                  <span
+                    key={key}
+                    data-done={done}
+                    data-today={key === today}
+                    aria-label={`${format(day, "MMM d")}: ${done ? "Reflection Saved" : "No Reflection"}`}
+                  >
+                    <small>{format(day, "EEEEE")}</small>
+                    <i>{done ? <Check size={11} /> : key === today ? <span /> : null}</i>
+                  </span>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+          <dl>
+            <div>
+              <dt>Longest Walk</dt>
+              <dd>
+                {streak.longest}
+                <small>entries</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Pages Written</dt>
+              <dd>
+                {streak.entries}
+                <small>reflections</small>
+              </dd>
+            </div>
+          </dl>
+          <div className="devotion-protection" data-active={Boolean(streak.protection.length)}>
+            <RpgIcon
+              src={
+                [...EQUIPMENT, ...JOB_TREE, ...SKILLS].find(
+                  (item) => item.name === streak.protection[0],
+                )?.icon || "/rpg/v2/equipment/truth_lantern.png"
+              }
+              size={44}
+            />
+            <div>
+              <strong>
+                {streak.protection.length ? "Streak Guard Active" : "Keep Your Streak Growing"}
+              </strong>
+              <p>
+                {streak.protection.length
+                  ? `${streak.protection.join(" · ")} bridges one missed day. Missed days earn no rewards.`
+                  : "Reflections on consecutive days keep your streak growing."}
+              </p>
+              {streak.protectedGap && <span>Your current gap is protected.</span>}
+            </div>
+          </div>
+        </section>
+      </details>
       <StatusNote onDismiss={() => setMessage("")}>{message}</StatusNote>
       <div className="devotion-layout">
-        <Reveal className="devotion-writing">
+        <Reveal className="devotion-writing" hidden={cover && coverView === "pages"}>
           <div ref={writing} className="journal-page-heading">
             <div>
               <span className="atelier-eyebrow">
@@ -192,15 +237,18 @@ export default function DevotionPage() {
               <h2>{format(new Date(selected + "T00:00:00"), "MMMM d, yyyy")}</h2>
             </div>
             {(selected !== today || (entry && !editing)) && (
-              <div className="journal-page-actions">
+              <div className="journal-page-actions" hidden={cover && coverView === "read"}>
                 {entry && !editing && (
                   <>
-                    <DevotionDownload
-                      entry={entry}
-                      author={character.name}
-                      onError={setDownloadError}
-                    />
-                    <ActionButton icon={Pencil} className="quiet" onClick={() => setEditing(true)}>
+                    <DevotionDownload entry={entry} onError={setDownloadError} />
+                    <ActionButton
+                      icon={Pencil}
+                      className="quiet"
+                      onClick={() => {
+                        setEditing(true);
+                        setCoverView("reflect");
+                      }}
+                    >
                       Edit Reflection
                     </ActionButton>
                   </>
@@ -220,7 +268,7 @@ export default function DevotionPage() {
           <StatusNote error onDismiss={() => setDownloadError("")}>
             {downloadError}
           </StatusNote>
-          {(reward || entry) && (
+          {(reward || entry) && (!cover || coverView === "reflect") && (
             <div className="journal-reward-line">
               <div>
                 <Check size={15} />
@@ -250,7 +298,7 @@ export default function DevotionPage() {
               </button>
             </div>
           )}
-          {receipt && reward && (
+          {receipt && reward && (!cover || coverView === "reflect") && (
             <div className="journal-receipt">
               <RewardEquation reward={reward.xp} />
               <RewardEquation reward={reward.faith} unit="Faith" />
@@ -265,20 +313,33 @@ export default function DevotionPage() {
             </div>
           )}
           {entry && !editing ? (
-            <article className="saved-reflection">
-              <div className="saved-reflection-mark">
-                <BookOpen size={28} strokeWidth={1} />
-                <span>Reflection {entry.streak_day || 1}</span>
-              </div>
-              <h2>{entry.bible_verse}</h2>
-              <p>{entry.notes}</p>
-              <footer>
-                <span>
-                  <Check size={13} />A Moment Kept
-                </span>
-                <small>Editing this entry never grants rewards again.</small>
-              </footer>
-            </article>
+            <>
+              {cover && (
+                <DevotionForm
+                  key={`saved-reading-${selected}`}
+                  initialVerse={entry.bible_verse}
+                  initialNotes={entry.notes}
+                  isEditing
+                  readOnly
+                  coverView={coverView}
+                  onSubmit={() => {}}
+                />
+              )}
+              <article className="saved-reflection" hidden={cover && coverView !== "reflect"}>
+                <div className="saved-reflection-mark">
+                  <BookOpen size={28} strokeWidth={1} />
+                  <span>Reflection {entry.streak_day || 1}</span>
+                </div>
+                <h2>{entry.bible_verse}</h2>
+                <p>{entry.notes}</p>
+                <footer>
+                  <span>
+                    <Check size={13} />A Moment Kept
+                  </span>
+                  <small>Editing this entry never grants rewards again.</small>
+                </footer>
+              </article>
+            </>
           ) : selected === today || entry ? (
             <DevotionForm
               key={`${selected}-${editing ? "edit" : "write"}`}
@@ -291,6 +352,7 @@ export default function DevotionPage() {
               initialNotes={entry?.notes || ""}
               draftKey={entry ? undefined : draftKey}
               isEditing={Boolean(entry)}
+              coverView={cover ? coverView : undefined}
               isSubmitting={save.isPending}
               onCancel={editing ? () => setEditing(false) : undefined}
               onSubmit={async (data) => {
@@ -310,7 +372,7 @@ export default function DevotionPage() {
             </EmptyChapter>
           )}
         </Reveal>
-        <aside className="devotion-index">
+        <aside className="devotion-index" hidden={cover && coverView !== "pages"}>
           <div className="journal-month-section">
             <div className="folio-heading">
               <h2>Your Rhythm</h2>

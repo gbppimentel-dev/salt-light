@@ -4,9 +4,8 @@ const MAX_HEIGHT = 4096;
 const LINE_HEIGHT = 44;
 const FOOTER_HEIGHT = 160;
 const FONTS = {
-  reference: '600 48px "Fraunces", Georgia, serif',
+  reference: '500 52px "Fraunces", Georgia, serif',
   body: '400 28px "DM Sans", Arial, sans-serif',
-  author: '500 22px "DM Sans", Arial, sans-serif',
 };
 const graphemes =
   typeof Intl.Segmenter === "function"
@@ -56,10 +55,18 @@ function devotionDate(value) {
   date.setHours(12, 0, 0, 0);
   if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day)
     throw new Error("This reflection needs a valid saved date before downloading.");
-  return new Intl.DateTimeFormat("en", { dateStyle: "full" }).format(date);
+  return {
+    label: new Intl.DateTimeFormat("en", { dateStyle: "full" }).format(date),
+    weekday: new Intl.DateTimeFormat("en", { weekday: "long" }).format(date),
+    date: new Intl.DateTimeFormat("en", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    }).format(date),
+  };
 }
 
-export function planDevotionExport(entry, { author = "", measure, maxHeight = MAX_HEIGHT } = {}) {
+export function planDevotionExport(entry, { measure, maxHeight = MAX_HEIGHT } = {}) {
   if (!entry || !String(entry.notes || "").trim())
     throw new Error("Choose a saved reflection to download.");
   if (typeof measure !== "function") throw new Error("Text measurement is unavailable.");
@@ -67,24 +74,17 @@ export function planDevotionExport(entry, { author = "", measure, maxHeight = MA
     throw new Error("The export has no room for a devotion image.");
   const contentWidth = WIDTH - PADDING * 2;
   const reference = String(entry.bible_verse || "").trim() || "Daily Devotion";
-  const authorName = String(author || "").trim();
   const referenceLines = wrapDevotionText(
     reference,
     (text) => measure(text, FONTS.reference),
-    contentWidth,
+    contentWidth - 296,
   );
-  const authorLines = authorName
-    ? wrapDevotionText(
-        `A reflection by ${authorName}`,
-        (text) => measure(text, FONTS.author),
-        contentWidth,
-      )
-    : [];
-  const dateLabel = devotionDate(entry.date);
-  const dateY = 235 + referenceLines.length * 58 + 8;
-  const authorY = dateY + 40;
-  const labelY = (authorLines.length ? authorY + authorLines.length * 32 : dateY + 18) + 45;
-  const bodyY = labelY + 42;
+  const date = devotionDate(entry.date);
+  const scriptureTop = 214;
+  const scriptureHeight = Math.max(172, referenceLines.length * 64 + 86);
+  const referenceY = scriptureTop + 102;
+  const labelY = scriptureTop + scriptureHeight + 58;
+  const bodyY = labelY + 54;
   const capacity = Math.floor((maxHeight - bodyY - FOOTER_HEIGHT) / LINE_HEIGHT);
   if (capacity < 1) throw new Error("The reference is too long to fit on a devotion image.");
   const lines = wrapDevotionText(entry.notes, (text) => measure(text, FONTS.body), contentWidth);
@@ -108,10 +108,12 @@ export function planDevotionExport(entry, { author = "", measure, maxHeight = MA
   return {
     width: WIDTH,
     referenceLines,
-    authorLines,
-    dateLabel,
-    dateY,
-    authorY,
+    dateLabel: date.label,
+    dateWeekday: date.weekday,
+    dateMain: date.date,
+    scriptureTop,
+    scriptureHeight,
+    referenceY,
     labelY,
     bodyY,
     pages,
@@ -199,13 +201,30 @@ async function loadMark() {
   });
 }
 
+function drawWordmark(ctx, x, y, size, color, gold) {
+  ctx.save();
+  ctx.font = `750 ${size}px "Manrope", Arial, sans-serif`;
+  if ("letterSpacing" in ctx) ctx.letterSpacing = `${(-0.9 * size) / 23}px`;
+  ctx.fillStyle = color;
+  ctx.fillText("salt", x, y);
+  x += ctx.measureText("salt").width + size * 0.22;
+  ctx.font = `italic 400 ${size * 1.1}px "Fraunces", Georgia, serif`;
+  ctx.fillStyle = gold;
+  ctx.fillText("&", x, y + size * 0.025);
+  x += ctx.measureText("&").width + size * 0.22;
+  ctx.font = `750 ${size}px "Manrope", Arial, sans-serif`;
+  ctx.fillStyle = color;
+  ctx.fillText("light", x, y);
+  ctx.restore();
+}
+
 function drawDevotionPage(canvas, plan, page, index, mark) {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Your browser could not create a devotion image.");
   const forest = "#214b3c",
     cream = "#f7f4e8",
     gold = "#dfc78d",
-    sage = "#b9cbb3";
+    sage = "#eaf0e4";
   ctx.fillStyle = forest;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = cream;
@@ -214,61 +233,83 @@ function drawDevotionPage(canvas, plan, page, index, mark) {
   ctx.fill();
   ctx.fillStyle = forest;
   ctx.beginPath();
-  ctx.roundRect(40, 40, canvas.width - 80, 145, 23);
+  ctx.roundRect(40, 40, canvas.width - 80, 138, 23);
   ctx.fill();
-  if (mark) ctx.drawImage(mark, 80, 72, 72, 72);
-  ctx.fillStyle = cream;
-  ctx.font = '800 36px "Manrope", Arial, sans-serif';
-  ctx.fillText("salt & light", mark ? 172 : PADDING, 119);
+  if (mark) ctx.drawImage(mark, 80, 76, 64, 64);
+  drawWordmark(ctx, mark ? 164 : PADDING, 118, 36, cream, gold);
   ctx.textAlign = "right";
   ctx.fillStyle = gold;
-  ctx.font = '700 17px "Manrope", Arial, sans-serif';
-  ctx.fillText("DEVOTION JOURNAL", canvas.width - PADDING, 105);
-  ctx.fillStyle = sage;
-  ctx.font = '400 16px "DM Sans", Arial, sans-serif';
-  ctx.fillText("A little more faith, every day.", canvas.width - PADDING, 136);
+  ctx.font = '750 17px "Manrope", Arial, sans-serif';
+  ctx.fillText("DEVOTION JOURNAL", canvas.width - PADDING, 116);
   ctx.textAlign = "left";
+  ctx.fillStyle = "#f0eddf";
+  ctx.beginPath();
+  ctx.roundRect(64, plan.scriptureTop, canvas.width - 128, plan.scriptureHeight, 20);
+  ctx.fill();
+  ctx.fillStyle = "#a48746";
+  ctx.fillRect(76, plan.scriptureTop + 28, 3, plan.scriptureHeight - 56);
+  ctx.fillStyle = "#7e693e";
+  ctx.font = '750 14px "Manrope", Arial, sans-serif';
+  ctx.fillText("SCRIPTURE", PADDING, plan.scriptureTop + 37);
   ctx.fillStyle = forest;
   ctx.font = FONTS.reference;
-  plan.referenceLines.forEach((line, row) => ctx.fillText(line, PADDING, 235 + row * 58));
+  plan.referenceLines.forEach((line, row) =>
+    ctx.fillText(line, PADDING, plan.referenceY + row * 64),
+  );
+  const dateX = canvas.width - PADDING - 248,
+    dateY = plan.scriptureTop + 24;
+  ctx.fillStyle = sage;
+  ctx.strokeStyle = "#214b3c25";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(dateX, dateY, 248, 120, 12);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#7e693e";
+  ctx.font = '750 12px "Manrope", Arial, sans-serif';
+  ctx.fillText("JOURNAL DATE", dateX + 19, dateY + 27);
   ctx.fillStyle = "#637364";
-  ctx.font = '500 24px "DM Sans", Arial, sans-serif';
-  ctx.fillText(plan.dateLabel, PADDING, plan.dateY);
+  ctx.font = '500 18px "DM Sans", Arial, sans-serif';
+  ctx.fillText(plan.dateWeekday, dateX + 19, dateY + 57);
   ctx.fillStyle = forest;
-  ctx.font = FONTS.author;
-  plan.authorLines.forEach((line, row) => ctx.fillText(line, PADDING, plan.authorY + row * 32));
-  ctx.fillStyle = "#94743d";
-  ctx.font = '800 16px "Manrope", Arial, sans-serif';
-  ctx.fillText(index ? "MY REFLECTION · CONTINUED" : "MY REFLECTION", PADDING, plan.labelY);
+  ctx.font = '650 22px "DM Sans", Arial, sans-serif';
+  ctx.fillText(plan.dateMain, dateX + 19, dateY + 90);
+  const reflectionLabel = index ? "Reflection · Continued" : "Reflection";
+  ctx.font = '750 24px "Manrope", Arial, sans-serif';
+  ctx.fillText(reflectionLabel, PADDING, plan.labelY);
+  ctx.strokeStyle = "#214b3c25";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(PADDING + ctx.measureText(reflectionLabel).width + 24, plan.labelY - 8);
+  ctx.lineTo(canvas.width - PADDING, plan.labelY - 8);
+  ctx.stroke();
   ctx.fillStyle = "#293e33";
   ctx.font = FONTS.body;
   page.lines.forEach((line, row) => ctx.fillText(line, PADDING, plan.bodyY + row * LINE_HEIGHT));
   ctx.strokeStyle = "#214b3c2b";
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(PADDING, canvas.height - 132);
-  ctx.lineTo(canvas.width - PADDING, canvas.height - 132);
+  ctx.moveTo(PADDING, canvas.height - 122);
+  ctx.lineTo(canvas.width - PADDING, canvas.height - 122);
   ctx.stroke();
-  ctx.fillStyle = forest;
-  ctx.font = 'italic 500 24px "Fraunces", Georgia, serif';
-  ctx.fillText("Rooted in faith. Made to shine.", PADDING, canvas.height - 86);
-  ctx.font = '600 13px "Manrope", Arial, sans-serif';
+  drawWordmark(ctx, PADDING, canvas.height - 81, 22, forest, "#a48746");
+  ctx.font = '500 15px "DM Sans", Arial, sans-serif';
   ctx.fillStyle = "#637364";
-  ctx.fillText("SALT & LIGHT · LIFECITY CHURCH OF CHRIST", PADDING, canvas.height - 55);
+  ctx.fillText("LifeCity Church of Christ", PADDING, canvas.height - 53);
   if (plan.pages.length > 1) {
     ctx.textAlign = "right";
+    ctx.font = '650 16px "Manrope", Arial, sans-serif';
     ctx.fillText(`${index + 1} / ${plan.pages.length}`, canvas.width - PADDING, canvas.height - 61);
     ctx.textAlign = "left";
   }
 }
 
-export async function buildDevotionExport(entry, { author = "" } = {}) {
+export async function buildDevotionExport(entry) {
   await document.fonts?.ready;
   const canvas = document.createElement("canvas"),
     ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Your browser could not create a devotion image.");
   const plan = planDevotionExport(entry, {
-    author,
     measure: (text, font) => {
       ctx.font = font;
       return ctx.measureText(text).width;

@@ -130,8 +130,11 @@
   max-width: 72ch;
   margin-inline: auto;
   color: hsl(var(--foreground));
-  font: 450 18px/1.9 var(--font-editorial);
+  font: 400 18px/1.9 var(--font-body);
   overflow-wrap: anywhere;
+}
+.reading-passage :is(em, i) {
+  font-style: normal;
 }
 .reading-passage p + p {
   margin-top: 14px;

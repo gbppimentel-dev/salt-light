@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   createStoredZip,
+  buildDevotionExport,
   planDevotionExport,
   wrapDevotionText,
 } from "../src/lib/devotion-export.js";
@@ -30,11 +31,13 @@ test("devotion wrapping preserves paragraphs, blank lines, and all long-token ch
   );
 });
 
-test("normal exports keep the saved date, scripture reference, author, and complete reflection", () => {
-  const plan = planDevotionExport(entry, { author: "A Traveller", measure });
+test("normal exports separate the saved date, scripture reference, and complete reflection", () => {
+  const plan = planDevotionExport(entry, { measure });
   assert.equal(plan.dateLabel, "Wednesday, November 4, 2026");
+  assert.equal(plan.dateWeekday, "Wednesday");
+  assert.equal(plan.dateMain, "November 4, 2026");
   assert.deepEqual(plan.referenceLines, [entry.bible_verse]);
-  assert.deepEqual(plan.authorLines, ["A reflection by A Traveller"]);
+  assert.ok(plan.bodyY > plan.scriptureTop + plan.scriptureHeight);
   assert.deepEqual(plan.pages[0].lines, entry.notes.split("\n"));
   assert.equal(plan.pages.length, 1);
   assert.equal(plan.filename, "devotion-2026-11-04-1_Peter_4_7-11");
@@ -48,7 +51,7 @@ test("large reflections paginate within safe canvas bounds without dropping thei
   const notes = Array.from({ length: 450 }, (_, index) => `Reflection line ${index + 1}`).join(
     "\n",
   );
-  const plan = planDevotionExport({ ...entry, notes }, { author: "A Traveller", measure });
+  const plan = planDevotionExport({ ...entry, notes }, { measure });
   assert.ok(plan.pages.length > 1);
   assert.deepEqual(
     plan.pages.flatMap((page) => page.lines),
@@ -57,6 +60,78 @@ test("large reflections paginate within safe canvas bounds without dropping thei
   assert.ok(plan.pages.every((page) => page.height <= 4096));
   assert.ok(plan.pages.every((page) => page.height >= plan.bodyY + page.lines.length * 44 + 160));
   assert.equal(plan.pages.at(-1).lines.at(-1), "Reflection line 450");
+});
+
+test("rendered exports use the true wordmark and a simple footer without attribution or slogans", async () => {
+  const originalDocument = globalThis.document,
+    originalImage = globalThis.Image;
+  const drawn = [],
+    states = [];
+  const ctx = {
+    font: "",
+    fillStyle: "",
+    textAlign: "left",
+    fillRect() {},
+    beginPath() {},
+    roundRect() {},
+    fill() {},
+    drawImage() {},
+    stroke() {},
+    moveTo() {},
+    lineTo() {},
+    save() {
+      states.push({ font: this.font, fillStyle: this.fillStyle });
+    },
+    restore() {
+      Object.assign(this, states.pop());
+    },
+    measureText(text) {
+      return { width: measure(text) };
+    },
+    fillText(text, x, y) {
+      drawn.push({ text, x, y, font: this.font });
+    },
+  };
+  globalThis.document = {
+    fonts: { ready: Promise.resolve() },
+    createElement: () => ({
+      getContext: () => ctx,
+      toBlob: (callback) =>
+        callback(new Blob([new Uint8Array([137, 80, 78, 71])], { type: "image/png" })),
+    }),
+  };
+  globalThis.Image = class {
+    set src(value) {
+      queueMicrotask(() => this.onload());
+    }
+  };
+  try {
+    const file = await buildDevotionExport(entry);
+    assert.equal(file.blob.type, "image/png");
+    assert.equal(file.pageCount, 1);
+    assert.ok(drawn.some((item) => item.text === "LifeCity Church of Christ"));
+    assert.ok(drawn.some((item) => item.text === entry.bible_verse && /Fraunces/.test(item.font)));
+    assert.ok(
+      drawn.some((item) => item.text === "A moment of faith." && /DM Sans/.test(item.font)),
+    );
+    assert.ok(
+      drawn.filter((item) => item.text === "&").every((item) => /italic.*Fraunces/.test(item.font)),
+    );
+    assert.ok(
+      drawn
+        .filter((item) => item.text === "salt" || item.text === "light")
+        .every((item) => /750.*Manrope/.test(item.font)),
+    );
+    assert.doesNotMatch(
+      drawn.map((item) => item.text).join(" "),
+      /A reflection by|Rooted in faith|A little more/,
+    );
+  } finally {
+    if (originalDocument === undefined) delete globalThis.document;
+    else globalThis.document = originalDocument;
+    if (originalImage === undefined) delete globalThis.Image;
+    else globalThis.Image = originalImage;
+  }
 });
 
 test("the PNG archive has valid ZIP offsets, checksums, directory entries, and preserved bytes", async () => {

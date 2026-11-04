@@ -389,9 +389,9 @@
 }
 .sidebar-verse p {
   color: #e0e6d0;
-  font-family: var(--font-editorial);
+  font-family: var(--font-body);
   font-size: 19px;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.3;
 }
 .sidebar-verse > span {

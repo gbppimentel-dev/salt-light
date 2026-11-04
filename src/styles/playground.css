@@ -1985,7 +1985,7 @@
 }
 .app-footer-verse > p {
   max-width: 660px;
-  font: italic 450 12px/1.6 var(--font-editorial);
+  font: 400 12px/1.6 var(--font-body);
   color: hsl(var(--foreground) / 0.75);
   text-wrap: pretty;
 }

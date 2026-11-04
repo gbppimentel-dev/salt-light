@@ -1,0 +1,1194 @@
+/* The near-square cover layout is deliberately separate from regular phone and desktop pages. */
+.cover-screen .atelier-page,
+.cover-screen .today-page {
+  gap: 14px;
+}
+.cover-screen .chapter-intro {
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 10px;
+  gap: 10px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.cover-screen .chapter-intro::before,
+.cover-screen .chapter-intro::after,
+.cover-screen .chapter-description,
+.cover-screen .chapter-copy > .atelier-eyebrow,
+.cover-screen .chapter-badge {
+  display: none;
+}
+.cover-screen .chapter-intro h1 {
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.6px;
+}
+.cover-screen .chapter-actions {
+  margin: 0 0 0 auto;
+  gap: 6px;
+}
+.cover-screen .chapter-actions .atelier-button {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.cover-screen .today-greeting {
+  padding: 0;
+  margin: 0;
+}
+.cover-screen .today-greeting h1 {
+  font-size: 23px;
+  line-height: 1.2;
+}
+.cover-screen .today-composition {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cover-screen .today-composition > * {
+  width: 100%;
+  min-width: 0;
+}
+.cover-day-overview {
+  display: grid;
+  gap: 8px;
+}
+.cover-day-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px 22px 16px 5px;
+  background: #203f33;
+  color: #f7f2e3;
+}
+.cover-day-progress,
+.cover-day-character {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+}
+.cover-day-status a > span:last-child {
+  min-width: 0;
+}
+.cover-day-status b {
+  display: block;
+  font: 750 12px/1.4 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.cover-day-status small {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  color: #d1d9c5;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.cover-progress-dial {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: conic-gradient(#e8c77c var(--progress), #ffffff24 0);
+}
+.cover-progress-dial strong {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding-top: 8px;
+  border-radius: 50%;
+  background: #203f33;
+  font: 800 16px/1.2 var(--font-display);
+}
+.cover-progress-dial strong small {
+  margin: 0;
+}
+.cover-day-character {
+  justify-content: flex-end;
+  border-left: 1px solid #ffffff24;
+  padding-left: 7px;
+}
+.cover-day-resources {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+}
+.cover-day-resources > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.cover-daily-reading {
+  overflow: hidden;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: 12px;
+  background: hsl(var(--card));
+}
+.cover-daily-reading > summary,
+.cover-screen .devotion-rhythm-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.cover-daily-reading > summary::-webkit-details-marker,
+.cover-screen .devotion-rhythm-details > summary::-webkit-details-marker {
+  display: none;
+}
+.cover-daily-reading > summary > svg:last-child,
+.cover-screen .devotion-rhythm-details > summary > svg:last-child {
+  margin-left: auto;
+  transition: rotate 180ms;
+}
+.cover-daily-reading[open] > summary > svg:last-child,
+.cover-screen .devotion-rhythm-details[open] > summary > svg:last-child {
+  rotate: 180deg;
+}
+.cover-screen .cover-daily-reading .daily-verse-card {
+  height: auto;
+  min-height: 150px;
+  margin: 0;
+  padding: 0 12px 14px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+  grid-template-rows: auto auto;
+}
+.cover-screen .cover-daily-reading .daily-verse-heading > .eyebrow {
+  display: none;
+}
+.cover-screen .cover-daily-reading .daily-verse-reference {
+  width: 100%;
+  justify-content: space-between;
+}
+.cover-screen .cover-daily-reading .daily-verse-reference cite {
+  text-align: left;
+  font-size: 13px;
+}
+.cover-screen .cover-daily-reading .daily-verse-copy,
+.cover-screen .cover-daily-reading blockquote,
+.cover-screen .cover-daily-reading blockquote p {
+  height: auto;
+}
+.cover-screen .cover-daily-reading blockquote p {
+  --verse-font-max: 16;
+  min-height: 72px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.cover-screen .agenda-card {
+  grid-area: auto;
+  animation: none;
+}
+.cover-screen .intention-heading {
+  gap: 9px;
+  padding: 0 0 10px;
+}
+.cover-screen .intention-heading h2 {
+  font-size: 23px;
+  letter-spacing: -0.4px;
+}
+.cover-screen .intention-heading-copy > p {
+  font-size: 11px;
+}
+.cover-screen .intention-tally {
+  flex-basis: 40px;
+  width: 40px;
+  height: 44px;
+  margin: 0;
+  border-radius: 12px 14px 12px 4px;
+}
+.cover-screen .intention-tally strong {
+  font-size: 23px;
+}
+.cover-screen .intention-tally > span {
+  font-size: 6px;
+}
+.cover-screen .intention-add {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+}
+.cover-screen .intention-workspace {
+  padding: 8px 6px 0;
+  border-radius: 6px 18px 6px 6px;
+}
+.cover-screen .intention-toolbar {
+  padding: 0 0 7px;
+}
+.cover-screen .rubber-segment {
+  gap: 0;
+}
+.cover-screen .rubber-segment button {
+  min-height: 44px;
+}
+.cover-screen .animated-task-list {
+  max-height: none;
+  overflow: visible;
+}
+.cover-screen .intention-row .spring-check,
+.cover-screen .intention-row-actions button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.cover-screen .intention-copy h3 {
+  font-size: 14px;
+}
+.cover-screen .activity-log {
+  padding: 14px;
+}
+.cover-screen .activity-log h2 {
+  font-size: 22px;
+}
+.devotion-rhythm-details > summary {
+  display: none;
+}
+.cover-screen .cover-journal-tabs {
+  position: sticky;
+  top: var(--cover-chrome-height, 88px);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: -8px 0 0;
+  padding: 4px;
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 12px;
+  background: hsl(var(--background));
+}
+.cover-journal-tabs > button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  border-radius: 8px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 650;
+}
+.cover-journal-tabs > button[aria-pressed="true"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.cover-screen .devotion-rhythm-details {
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 12px;
+  background: hsl(var(--card));
+}
+.cover-screen .devotion-rhythm {
+  padding: 10px;
+  gap: 12px;
+  border: 0;
+}
+.cover-screen .devotion-layout {
+  display: block;
+}
+.cover-screen .devotion-layout [hidden] {
+  display: none !important;
+}
+.cover-screen .journal-page-heading {
+  margin: 0 0 12px;
+  gap: 8px;
+}
+.cover-screen .journal-page-heading h2 {
+  font-size: 20px;
+}
+.cover-screen .journal-page-heading .atelier-eyebrow {
+  font-size: 9px;
+  margin-bottom: 3px;
+}
+.cover-screen .journal-page-actions .atelier-button {
+  min-height: 44px;
+  font-size: 12px;
+}
+.cover-screen .journal-reward-line {
+  gap: 8px;
+  padding: 9px;
+  margin-bottom: 12px;
+}
+.cover-screen .journal-reward-line > div > small {
+  display: none;
+}
+.cover-screen .reflection-composer {
+  gap: 12px;
+}
+.cover-screen .reflection-composer[data-cover-view="read"] > .writing-leaf,
+.cover-screen .reflection-composer[data-cover-view="reflect"] > .reading-leaf {
+  display: none;
+}
+.cover-screen .reading-leaf,
+.cover-screen .writing-leaf {
+  padding: 13px;
+  border-radius: 14px;
+}
+.cover-screen .reading-leaf-heading {
+  font-size: 12px;
+}
+.cover-screen .reading-leaf-heading > a {
+  min-height: 44px;
+  display: grid;
+  align-items: center;
+  font-size: 12px;
+}
+.cover-screen .church-reading-plan {
+  margin-top: 5px;
+  gap: 4px;
+}
+.cover-screen .church-reading-plan > span {
+  font-size: 11px;
+}
+.cover-screen .church-reading-plan > a {
+  min-height: 44px;
+  align-items: center;
+  font-size: 11px;
+}
+.cover-screen .reading-reference-row {
+  margin: 8px 0 13px;
+  gap: 8px;
+}
+.cover-screen .reading-reference-row > h2 {
+  font-size: 27px;
+}
+.cover-screen .reading-change {
+  min-height: 44px;
+  font-size: 12px;
+}
+.cover-screen .reading-passage {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.cover-screen .passage-copyright {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.cover-screen .passage-picker {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
+  padding: 9px;
+}
+.cover-screen .passage-picker > .folio-fields {
+  grid-column: 1 / -1;
+}
+.cover-screen .passage-picker .folio-field {
+  font-size: 12px;
+}
+.cover-screen .passage-picker .choice-select-trigger {
+  font-size: 16px;
+}
+.cover-screen .writing-leaf-heading {
+  gap: 7px;
+}
+.cover-screen .writing-leaf-heading h3 {
+  font-size: 16px;
+}
+.cover-screen .writing-leaf-heading > span {
+  font-size: 11px;
+}
+.cover-screen .reflection-prompts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-block: 10px;
+}
+.cover-screen .reflection-prompts button {
+  text-align: left;
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: 12px;
+}
+.cover-screen .writing-leaf textarea {
+  min-height: 160px;
+  padding: 12px;
+  font: 400 16px/1.6 var(--font-body);
+}
+.cover-screen .reflection-composer-footer {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+}
+.cover-screen .reflection-composer-footer > span {
+  flex-basis: 100%;
+  font-size: 11px;
+}
+.cover-screen .reflection-composer-footer .atelier-button {
+  flex: 1;
+  min-height: 44px;
+  font-size: 12px;
+}
+.cover-screen .saved-reflection {
+  padding: 16px 13px;
+}
+.cover-screen .saved-reflection > p {
+  font: 400 16px/1.7 var(--font-body);
+}
+.cover-screen .saved-reflection h2 {
+  font-size: 26px;
+}
+.cover-screen .saved-reflection footer {
+  flex-wrap: wrap;
+}
+.cover-screen .devotion-index {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cover-screen .journal-index-section {
+  order: -1;
+}
+.cover-screen .journal-month-section,
+.cover-screen .journal-index-section {
+  padding: 14px;
+  border-radius: 16px;
+}
+.cover-screen .journal-index-list > button {
+  min-height: 68px;
+  padding-block: 12px;
+}
+.cover-screen .journal-index-list > button > div > strong {
+  font-size: 13px;
+}
+.cover-screen .journal-index-list > button > div > p {
+  font-size: 12px;
+}
+.cover-screen .journal-index-list {
+  gap: 0;
+}
+.cover-screen .folio-heading h2 {
+  font-size: 22px;
+}
+.cover-screen .quest-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cover-screen .quest-stat {
+  flex: 1 1 95px;
+  min-height: 66px;
+  padding: 9px;
+  border-radius: 12px;
+}
+.cover-screen .quest-stat-art,
+.cover-screen .quest-stat-copy > p {
+  display: none;
+}
+.cover-screen .quest-stat-copy > span {
+  font-size: 10px;
+}
+.cover-screen .quest-stat-copy > strong {
+  font-size: 24px;
+}
+.cover-screen .planner-layout,
+.cover-screen .planner-calendar-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.cover-screen .planner-controls {
+  padding: 0 0 8px;
+}
+.cover-screen .planner-controls .folio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.cover-screen .planner-controls .folio-tabs > button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 7px 9px;
+  font-size: 12px;
+}
+.cover-screen .planner-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+}
+.cover-screen .planner-tools .folio-search {
+  grid-column: 1 / -1;
+}
+.cover-screen .planner-tools > .choice-select-trigger {
+  grid-column: 1;
+  min-height: 44px;
+  font-size: 16px;
+}
+.cover-screen .planner-view {
+  grid-column: 2;
+  grid-row: 2;
+}
+.cover-screen .planner-select-toggle {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 44px;
+}
+.cover-screen .planner-page > .chapter-intro {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.cover-screen .planner-page > .chapter-intro .chapter-copy {
+  flex: 1;
+  min-width: 0;
+}
+.cover-screen .planner-page > .chapter-intro .chapter-actions {
+  width: auto;
+  flex: none;
+}
+.cover-screen .planner-view > button {
+  width: 44px;
+  height: 44px;
+}
+.app-shell.cover-screen
+  :is(.goal-composer, .intention-editor)
+  :is(input, textarea, .choice-select-trigger) {
+  font-size: 16px;
+  min-height: 44px;
+}
+.cover-screen .goal-composer {
+  scroll-margin-top: calc(var(--workspace-header-height, 94px) + 12px);
+}
+.cover-screen .composer-scopes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cover-screen .composer-scopes button {
+  min-height: 44px;
+  font-size: 12px;
+}
+.cover-screen .composer-bottom {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cover-screen .composer-footer .atelier-button {
+  min-height: 44px;
+  font-size: 12px;
+}
+.cover-screen .planner-task-main {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  padding: 9px;
+  gap: 6px;
+}
+.cover-screen .planner-task-main > .spring-check {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.cover-screen .planner-task-copy h3 {
+  font-size: 14px;
+}
+.cover-screen .planner-task-kind {
+  font-size: 10px;
+}
+.cover-screen .planner-task-actions > button {
+  width: 44px;
+  height: 44px;
+}
+.cover-screen .planner-task-reward {
+  min-height: 44px;
+}
+.cover-screen .planner-bulk {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+}
+.cover-screen .planner-new,
+.cover-screen .goal-composer {
+  padding: 13px;
+}
+.cover-screen .preset-list {
+  gap: 7px;
+}
+.cover-screen .devotion-writing {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.cover-screen .devotion-page[data-cover-view="read"] .journal-page-heading {
+  display: block;
+  margin-bottom: 8px;
+}
+.cover-screen .devotion-page[data-cover-view="read"] .journal-page-heading .atelier-eyebrow {
+  display: none;
+}
+.cover-screen .devotion-page[data-cover-view="read"] .journal-page-heading h2 {
+  font: 500 12px/1.4 var(--font-body);
+  color: hsl(var(--muted-foreground));
+}
+.cover-reading-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid hsl(var(--primary) / 0.12);
+}
+.cover-reading-title h2 {
+  font: 600 26px/1.25 var(--font-editorial);
+  letter-spacing: -0.6px;
+}
+.cover-reading-title h2 em {
+  color: hsl(var(--accent));
+  font-style: normal;
+  white-space: nowrap;
+}
+.cover-reading-title > button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid hsl(var(--primary) / 0.16);
+  border-radius: 10px;
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.04);
+}
+.cover-screen .reflection-composer:not([data-cover-options]) .reading-leaf-heading,
+.cover-screen .reflection-composer:not([data-cover-options]) .church-reading-plan,
+.cover-screen .reflection-composer:not([data-cover-options]) .reading-reference-row,
+.cover-screen .reflection-composer:not([data-cover-options]) .reading-relock,
+.cover-screen .reflection-composer:not([data-cover-options]) .passage-picker,
+.cover-screen .reflection-composer .reading-reference-row > h2 {
+  display: none;
+}
+.cover-screen .intention-workspace .animated-task-list {
+  max-height: none;
+  overflow: visible;
+}
+.cover-screen .intention-row__body {
+  gap: 6px;
+  padding: 9px 6px;
+}
+.cover-screen .intention-copy h3 {
+  font-size: 14px;
+}
+.cover-screen .intention-copy > p {
+  font-size: 12px;
+}
+.cover-screen .intention-kind,
+.cover-screen .intention-due {
+  font-size: 10px;
+}
+.cover-screen .intention-source-preview {
+  display: none;
+}
+.cover-screen .intention-actions-toggle {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
+.cover-screen .intention-reward-button {
+  min-height: 44px;
+  font-size: 11px;
+}
+.cover-screen .intention-row .spring-check {
+  flex: 0 0 44px;
+  margin: 0;
+}
+.cover-screen .rubber-segment__item,
+.cover-screen .rubber-segment__copy {
+  height: 44px;
+  padding-inline: 3px;
+  gap: 3px;
+  font-size: 11px;
+}
+.cover-screen .intention-toolbar .rubber-segment svg,
+.cover-screen .intention-toolbar .rubber-segment b {
+  display: none;
+}
+.cover-screen .devotion-page > .chapter-intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.cover-screen .cover-journal-tabs {
+  margin: 0;
+}
+.cover-screen .devotion-writing {
+  display: flex;
+  flex-direction: column;
+}
+.cover-screen .journal-reward-line {
+  order: 3;
+  margin-top: 12px;
+}
+.cover-screen .journal-receipt {
+  order: 4;
+}
+.cover-screen .journal-page-heading .atelier-eyebrow {
+  display: none;
+}
+.cover-screen .journal-page-heading h2 {
+  font: 500 12px/1.4 var(--font-body);
+  color: hsl(var(--muted-foreground));
+}
+.reflection-prompt-disclosure > summary {
+  display: none;
+}
+.cover-screen .reflection-prompt-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 7px 0;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  list-style: none;
+}
+.cover-screen .reflection-prompt-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+html[data-cover-keyboard="true"] .cover-screen .cover-brand-row {
+  display: none;
+}
+html[data-cover-keyboard="true"] .cover-screen .cover-journal-tabs {
+  position: static;
+}
+html[data-cover-keyboard="true"] .cover-screen .writing-leaf textarea {
+  scroll-margin-block: 64px 16px;
+}
+.cover-screen .journey-page .journey-identity {
+  min-height: 0;
+  padding: 16px 13px;
+  gap: 12px;
+  border-radius: 18px;
+}
+.cover-screen .profile-portrait {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0 5px 10px 0;
+  outline-offset: 4px;
+}
+.cover-screen .profile-portrait > .rpg-icon {
+  width: 48px !important;
+  height: 48px !important;
+}
+.cover-screen .profile-level {
+  width: 38px;
+  height: 42px;
+  right: -8px;
+  bottom: -10px;
+  border-radius: 10px;
+}
+.cover-screen .profile-level > strong {
+  font-size: 18px;
+}
+.cover-screen .journey-page .profile-identity-copy {
+  flex: 1 1 125px;
+  min-width: 0;
+}
+.cover-screen .profile-identity-copy h2 {
+  font-size: 28px;
+}
+.cover-screen .profile-identity-copy h3 {
+  font-size: 22px;
+}
+.cover-screen .profile-identity-copy > p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cover-screen .profile-public-id {
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.cover-screen .journey-page .profile-featured {
+  flex: 1 1 100%;
+  width: 100%;
+  gap: 6px;
+  padding: 7px;
+}
+.cover-screen .profile-featured > .profile-trophies-link {
+  font-size: 11px;
+}
+.cover-screen .profile-featured .tooltip-anchor > a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.cover-screen .journey-progression {
+  padding: 13px;
+  gap: 12px;
+}
+.cover-screen .journey-stat-ledger {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.cover-screen .journey-stat-ledger dt {
+  font-size: 10px;
+}
+.cover-screen .journey-stat-ledger dd {
+  font-size: 24px;
+}
+.cover-screen .journey-section-links {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0;
+  padding: 4px;
+}
+.cover-screen .journey-section-links > a {
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px 2px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+}
+.cover-screen .journey-loadout,
+.cover-screen .vocation-studio,
+.cover-screen .equipment-cabinet,
+.cover-screen .journey-companions {
+  padding: 13px;
+}
+.cover-screen .journey-loadout > .folio-heading,
+.cover-screen .equipment-cabinet > .folio-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cover-screen .loadout-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.cover-screen .loadout-slot {
+  min-width: 0;
+  min-height: 112px;
+  width: auto;
+  padding: 12px 5px 8px;
+}
+.cover-screen .loadout-slot strong {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.cover-screen .job-studio-overview,
+.cover-screen .vocation-skills,
+.cover-screen .cabinet-grid,
+.cover-screen .journey-effects,
+.cover-screen .community-workspace--compact {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cover-screen .job-path-map {
+  height: 190px;
+  max-height: 190px;
+  overscroll-behavior: contain;
+}
+.cover-screen .job-path-map button {
+  width: 144px;
+  min-width: 144px;
+}
+.cover-screen .job-path-map button strong {
+  font-size: 11px;
+}
+.cover-screen .job-path-map button small {
+  font-size: 9px;
+}
+.cover-screen .job-summary {
+  min-height: 0;
+  padding: 12px;
+}
+.cover-screen .vocation-skill p,
+.cover-screen .cabinet-item-main p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.cover-screen .cabinet-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.cover-screen .cabinet-toolbar :is(.choice-select-trigger, .folio-search) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.cover-screen .profile-pin-picker > div:not(.profile-pin-slots) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cover-screen .profile-pin-picker button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cover-screen .settings-hub,
+.cover-screen .settings-account {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.cover-screen .settings-bible {
+  padding: 13px;
+  gap: 10px;
+}
+.cover-screen .settings-reading-copy h2 {
+  font-size: 20px;
+}
+.cover-screen .settings-reading-copy p {
+  font-size: 12px;
+}
+.cover-screen .settings-passport,
+.cover-screen .feedback-studio {
+  padding: 15px;
+}
+.cover-screen .settings-reading-control {
+  flex-basis: 100%;
+}
+.cover-screen .settings-reading-control .choice-select-trigger {
+  width: 100%;
+}
+.cover-screen .feedback-categories {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cover-screen .medal-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cover-screen .medal-record {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 10px;
+  padding: 13px;
+}
+.cover-screen .medal-art {
+  width: 60px;
+  height: 68px;
+  margin: 0;
+  align-self: start;
+}
+.cover-screen .milestones-page .medal-art > .rpg-icon {
+  width: 60px !important;
+  height: 60px !important;
+}
+.cover-screen .medal-copy > div {
+  flex-wrap: wrap;
+  font-size: 9px;
+}
+.cover-screen .medal-copy h3 {
+  font-size: 16px;
+}
+.cover-screen .medal-copy p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cover-screen .medal-record > footer {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 4px;
+}
+.cover-screen .milestone-cabinet {
+  padding: 14px;
+}
+.cover-screen .milestone-thread {
+  padding: 0;
+}
+.cover-screen .milestone-thread > header {
+  flex-wrap: wrap;
+  padding: 10px;
+}
+.cover-screen .milestone-thread > header .atelier-eyebrow {
+  display: none;
+}
+.cover-screen .milestone-thread > header h2 {
+  font-size: 21px;
+}
+.cover-screen .milestone-toolbar,
+.cover-screen .medal-preview-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.cover-screen .milestone-toolbar > .choice-select-trigger,
+.cover-screen .medal-preview-controls > :is(.choice-select-trigger, .atelier-button) {
+  width: 100%;
+  margin: 0;
+}
+.cover-screen .milestone-toolbar .folio-search {
+  max-width: none;
+}
+.cover-screen .party-camp,
+.cover-screen .connection-desk {
+  padding: 15px;
+}
+.cover-screen .party-camp h2 {
+  font-size: 25px;
+}
+.cover-screen .party-lineup {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cover-screen .connection-id {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cover-screen .connection-id h2 {
+  font-size: 23px;
+}
+.cover-screen .connection-id > div:last-child {
+  max-width: 100%;
+  padding: 8px;
+}
+.cover-screen .connection-search {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 6px;
+}
+.cover-screen .connection-search > .atelier-button {
+  grid-column: 1 / -1;
+}
+.cover-screen .traveller-card {
+  padding: 12px;
+  gap: 10px;
+}
+.cover-screen .traveller-actions {
+  flex-basis: 100%;
+  max-width: none;
+  margin-top: 0;
+}
+.cover-screen .connections-compact-heading {
+  flex-wrap: wrap;
+}
+.cover-screen .archive-ledger {
+  padding: 12px;
+}
+.cover-screen .archive-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cover-screen .archive-tools > :is(.folio-search, .atelier-button) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.cover-screen .archive-tools > .choice-select-trigger {
+  width: 100%;
+  max-width: none;
+}
+.cover-screen .archive-entry {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.cover-screen .archive-date-stamp {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+}
+.cover-screen .archive-date-stamp[data-repeat="true"] {
+  display: none;
+}
+.cover-screen .archive-date-stamp > strong {
+  padding: 4px 7px;
+  font-size: 17px;
+}
+.cover-screen .archive-date-stamp > span {
+  font-size: 11px;
+}
+.cover-screen .archive-entry .planner-task-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cover-screen .archive-entry .planner-task-copy {
+  flex: 1 1 calc(100% - 52px);
+}
+.cover-screen .archive-entry .planner-task-actions {
+  margin-left: auto;
+}
+.app-shell.cover-screen
+  :is(.journey-page, .milestones-page, .settings-page, .community-page, .archive-page)
+  :is(button, .atelier-button, .choice-select-trigger) {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.cover-screen
+  :is(.journey-page, .milestones-page, .settings-page, .community-page, .archive-page)
+  :is(input, textarea) {
+  min-height: 44px;
+  font-size: 16px;
+}
+.cover-screen
+  :is(
+    .profile-trophies-link,
+    .journey-companions .folio-heading > a,
+    .connections-compact-heading > a,
+    .milestone-signoff > a
+  ) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.cover-screen .folio-tabs {
+  flex-wrap: wrap;
+}
+.cover-screen .folio-tabs button {
+  min-height: 44px;
+  font-size: 12px;
+}
+.cover-screen .folio-search input {
+  font-size: 16px;
+  min-height: 44px;
+}
+.cover-screen .folio-field {
+  font-size: 12px;
+}
+.cover-screen .folio-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cover-screen .passage-picker > .folio-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cover-screen .folio-pagination {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-inline: 0;
+  gap: 4px;
+}
+.cover-screen .folio-pagination > div {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-content: center;
+}
+.cover-screen .folio-pagination > button {
+  grid-row: 2;
+}
+.cover-screen .folio-pagination button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.cover-screen :is(.folio, .profile-customizer) {
+  padding: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-daily-reading > summary > svg:last-child,
+  .cover-screen .devotion-rhythm-details > summary > svg:last-child {
+    transition: none;
+  }
+}

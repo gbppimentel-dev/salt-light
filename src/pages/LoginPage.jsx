@@ -4,6 +4,7 @@ import LandingScene from "@/components/landing/LandingScene";
 import LandingInteractions from "@/components/landing/LandingInteractions";
 import DailyMessage from "@/components/landing/DailyMessage";
 import useDailyMessage from "@/hooks/useDailyMessage";
+import useCoverScreen from "@/hooks/useCoverScreen";
 import { useAuth } from "@/lib/AuthContext";
 import { afterNextPaint, waitForLandingAssets } from "@/lib/landing-startup";
 import { useReducedMotion } from "framer-motion";
@@ -11,6 +12,7 @@ import { LoaderCircle, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "@/styles/landing.css";
+import "@/styles/cover-login.css";
 
 function GoogleIcon() {
   return (
@@ -36,6 +38,7 @@ function GoogleIcon() {
 }
 
 export default function LoginPage() {
+  useCoverScreen();
   const { signInWithGoogle, user, loading } = useAuth();
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
@@ -141,8 +144,7 @@ export default function LoginPage() {
             <div className="landing-card landing-reveal" data-has-error={Boolean(error)}>
               <p className="landing-kicker">A NEW DAY. A NEW BEGINNING.</p>
               <h2 id="welcome-heading">
-                Welcome to
-                <br />
+                Welcome to <br />
                 <em>your daily walk.</em>
               </h2>
               <p className="landing-card-note">Come as you are. Grow from here.</p>
