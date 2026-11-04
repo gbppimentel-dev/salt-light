@@ -6,7 +6,7 @@ A little more, every day. Salt & Light is a daily companion for Christian growth
 
 - **Today:** date-specific goals, a time-aware landscape, saved Scripture selections, and expandable activity history. Earlier, weekly, and undated goals stay separate from today’s progress.
 - **Goals:** daily, weekly, long-term, and boss quests, with an inline composer, custom calendar, editable quick-add presets, bulk actions, and duplicate-aware copying.
-- **Devotion:** passage selection, reflection prompts, local drafts, searchable entries, and a calendar with working streak protection.
+- **Devotion:** passage selection, reflection prompts, local drafts, searchable entries, downloadable reflection images, and a calendar with working streak protection.
 - **Journey:** a customizable profile, branching job and skill paths, six equipment slots, an equipment cabinet, and a directly downloaded profile card with showcased medals.
 - **Community:** Public ID friend invitations, incoming requests, and your circle of companions.
 - **Milestones:** 320 persistent milestones, including 236 Bible-story achievements with late-game challenges and distinct medals.

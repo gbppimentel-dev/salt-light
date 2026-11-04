@@ -177,6 +177,7 @@ export default function SettingsPage() {
             <button
               className="open-account-delete"
               aria-expanded={expanded}
+              aria-controls="account-safety-details"
               onClick={() => {
                 setExpanded(!expanded);
                 setConfirmation("");
@@ -192,7 +193,7 @@ export default function SettingsPage() {
               <ChevronDown size={15} />
             </button>
             {expanded && (
-              <div className="account-delete-confirm">
+              <div className="account-delete-confirm" id="account-safety-details">
                 <p>
                   Deletion permanently removes your account, goals, reflections, character,
                   activity, and connections. Download a copy first if you want to keep your story.

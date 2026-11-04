@@ -39,6 +39,10 @@
 .nav-link:hover {
   color: #f6f3df;
 }
+.app-sidebar :is(a, button):focus-visible {
+  outline-color: #e6ca94;
+  outline-offset: 2px;
+}
 .nav-icon {
   position: relative;
   display: grid;
@@ -213,6 +217,17 @@
     top: 19px;
     right: 15px;
   }
+  .more-navigation .more-navigation-guide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+  }
+  .more-navigation-guide > svg:last-child {
+    position: static;
+    margin-left: auto;
+  }
 }
 @keyframes mobile-nav-in {
   from {
@@ -220,6 +235,12 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .nav-link:hover .nav-icon svg,
+  .nav-link:hover .nav-link-label,
+  .mobile-link:active .nav-icon,
+  .more-navigation > *:is(:hover, :focus-visible) {
+    transform: none;
+  }
   .mobile-link .nav-icon svg {
     animation: none !important;
     transition: none !important;

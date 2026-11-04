@@ -502,7 +502,7 @@
   z-index: 80;
   bottom: 24px;
   right: 24px;
-  width: min(520px, calc(100vw - 32px));
+  width: min(520px, calc(100% - 32px));
   --play-gold: #dfbd7e;
   --play-sky: #8dc5cc;
 }
@@ -541,6 +541,8 @@
 .game-notice > div {
   display: grid;
   gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .game-notice small {
   font-size: 8px;
@@ -556,8 +558,25 @@
 }
 .game-notice > button {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  display: grid;
+  place-items: center;
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.game-notice > button:is(:hover, :focus-visible) {
+  background: #25433312;
+}
+@media (pointer: coarse) {
+  .game-notice {
+    padding-right: 50px;
+  }
+  .game-notice > button {
+    width: 44px;
+    height: 44px;
+  }
 }
 /* A medal reveal is its own little game scene. Portals have their own palette. */
 .milestone-award-dialog {
@@ -2304,7 +2323,7 @@
     top: 78px;
   }
   .adventure-notification {
-    bottom: 90px;
+    bottom: calc(78px + max(12px, env(safe-area-inset-bottom, 0px)));
     right: 16px;
   }
   .app-shell .milestone-next > div:last-child {

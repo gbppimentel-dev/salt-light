@@ -93,6 +93,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
 }
 .connection-id > div:last-child > span {
   flex-basis: 100%;
@@ -103,6 +104,8 @@
   color: hsl(var(--primary));
   font-size: 14px;
   letter-spacing: 1.2px;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .connection-id > div:last-child > button {
   display: grid;
@@ -124,6 +127,7 @@
 }
 .atelier-page .connection-search > input {
   flex: 1;
+  min-width: 0;
   border: 0;
   background: none;
   padding-left: 0;
@@ -216,6 +220,8 @@
   font-size: 8px;
   color: hsl(var(--muted-foreground));
   margin-left: 4px;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .traveller-actions {
   display: flex;

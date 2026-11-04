@@ -199,6 +199,12 @@
   color: hsl(var(--muted-foreground));
   margin-bottom: 11px;
 }
+.journey-page .profile-pin-picker > .profile-medal-empty {
+  padding: 12px 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
 .profile-pin-picker > div {
   display: flex;
   flex-wrap: wrap;
@@ -658,6 +664,7 @@
 }
 .vocation-skill > div {
   flex: 1;
+  min-width: 0;
 }
 .vocation-skill h4 {
   font-size: 12px;
@@ -762,6 +769,10 @@
   align-items: center;
   gap: 15px;
   margin-bottom: 14px;
+}
+.cabinet-item-main > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .cabinet-art {
   flex: 0 0 80px;
@@ -1131,5 +1142,13 @@
 @media (prefers-reduced-motion: reduce) {
   .journey-progress-track > span {
     animation: none;
+  }
+  .journey-page .profile-portrait:hover > .rpg-icon,
+  .journey-page .profile-featured > a:hover,
+  .journey-page .journey-section-links > a:hover,
+  .journey-page .loadout-slot:hover,
+  .journey-page .cabinet-item:hover,
+  .journey-page .cabinet-item:hover .cabinet-art .rpg-icon {
+    transform: none !important;
   }
 }

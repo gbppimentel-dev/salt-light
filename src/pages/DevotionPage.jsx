@@ -14,6 +14,7 @@ import { getChurchReading } from "@/lib/devotion-schedule";
 import { moveViewport } from "@/lib/viewport";
 import CharacterSetup from "@/components/character/CharacterSetup";
 import DevotionForm from "@/components/devotion/DevotionForm";
+import DevotionDownload from "@/components/devotion/DevotionDownload";
 import MonthlyGrid from "@/components/devotion/MonthlyGrid";
 import RewardEquation from "@/components/dashboard/RewardEquation";
 import {
@@ -48,6 +49,7 @@ export default function DevotionPage() {
     [search, setSearch] = useState(""),
     [page, setPage] = useState(0),
     [receipt, setReceipt] = useState(false),
+    [downloadError, setDownloadError] = useState(""),
     [message, setMessage] = useState("");
   const writing = useRef(null);
   useEffect(() => {
@@ -81,6 +83,7 @@ export default function DevotionPage() {
     setSelected(date);
     setEditing(false);
     setReceipt(false);
+    setDownloadError("");
     setMessage("");
     requestAnimationFrame(() => moveViewport(writing.current));
   }
@@ -188,17 +191,35 @@ export default function DevotionPage() {
               </span>
               <h2>{format(new Date(selected + "T00:00:00"), "MMMM d, yyyy")}</h2>
             </div>
-            {selected !== today && (
-              <ActionButton icon={X} className="quiet" onClick={() => select(today)}>
-                Back to Today
-              </ActionButton>
-            )}
-            {entry && !editing && (
-              <ActionButton icon={Pencil} className="quiet" onClick={() => setEditing(true)}>
-                Edit Reflection
-              </ActionButton>
+            {(selected !== today || (entry && !editing)) && (
+              <div className="journal-page-actions">
+                {entry && !editing && (
+                  <>
+                    <DevotionDownload
+                      entry={entry}
+                      author={character.name}
+                      onError={setDownloadError}
+                    />
+                    <ActionButton icon={Pencil} className="quiet" onClick={() => setEditing(true)}>
+                      Edit Reflection
+                    </ActionButton>
+                  </>
+                )}
+                {selected !== today && (
+                  <ActionButton
+                    icon={X}
+                    className="quiet journal-today-action"
+                    onClick={() => select(today)}
+                  >
+                    Back to Today
+                  </ActionButton>
+                )}
+              </div>
             )}
           </div>
+          <StatusNote error onDismiss={() => setDownloadError("")}>
+            {downloadError}
+          </StatusNote>
           {(reward || entry) && (
             <div className="journal-reward-line">
               <div>
@@ -319,9 +340,10 @@ export default function DevotionPage() {
                 <button
                   key={item.id}
                   data-selected={selected === item.date}
+                  aria-pressed={selected === item.date}
                   onClick={() => select(item.date)}
                 >
-                  <time>
+                  <time dateTime={item.date}>
                     <strong>{format(new Date(item.date + "T00:00:00"), "dd")}</strong>
                     <span>{format(new Date(item.date + "T00:00:00"), "MMM")}</span>
                   </time>

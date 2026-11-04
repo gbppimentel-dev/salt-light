@@ -1,13 +1,17 @@
 export function moveViewport(element, { nearest = false, extra = 18, signal } = {}) {
   if (!element || signal?.aborted) return Promise.resolve();
   const header = document.querySelector(".workspace-header")?.getBoundingClientRect().bottom || 80;
+  const navigation = document.querySelector(".mobile-navigation")?.getBoundingClientRect();
+  const bottom =
+    navigation?.height && navigation.top > header && navigation.top < window.innerHeight
+      ? navigation.top - 12
+      : window.innerHeight - 20;
   const rect = element.getBoundingClientRect();
-  if (nearest && rect.top >= header + extra && rect.bottom < window.innerHeight - 20)
-    return Promise.resolve();
-  const available = window.innerHeight - header - extra - 20;
+  if (nearest && rect.top >= header + extra && rect.bottom <= bottom) return Promise.resolve();
+  const available = bottom - header - extra;
   const destination =
     nearest && rect.height <= available && rect.top >= header + extra
-      ? window.scrollY + rect.bottom - window.innerHeight + 20
+      ? window.scrollY + rect.bottom - bottom
       : window.scrollY + rect.top - header - extra;
   const target = Math.max(
     0,

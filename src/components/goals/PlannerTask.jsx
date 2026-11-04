@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   CalendarDays,
   CalendarRange,
@@ -19,6 +19,7 @@ import GoalComposer from "./GoalComposer";
 import RewardEquation from "@/components/dashboard/RewardEquation";
 import { goalRewardHistory, previewGoalReward } from "@/lib/goal-rewards";
 import { copyDates, GOAL_SCOPES } from "@/lib/planner";
+import { moveViewport } from "@/lib/viewport";
 import "@/styles/planner-task.css";
 
 export default function PlannerTask({
@@ -39,6 +40,28 @@ export default function PlannerTask({
     [pending, setPending] = useState(false),
     [error, setError] = useState("");
   const [customDate, setCustomDate] = useState("");
+  const paneId = useId();
+  const trigger = useRef(null),
+    restoreFocus = useRef(false);
+  useEffect(() => {
+    if (pane || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    const frame = requestAnimationFrame(() => {
+      if (!trigger.current?.isConnected) return;
+      trigger.current.focus({ preventScroll: true });
+      moveViewport(trigger.current.closest(".planner-task-main"), { nearest: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pane]);
+  function closePane() {
+    restoreFocus.current = true;
+    setPane(null);
+  }
+  function togglePane(next, event) {
+    if (pane === next) return closePane();
+    trigger.current = event.currentTarget;
+    setPane(next);
+  }
   const done = goal.status === "completed";
   const history = goalRewardHistory(goal, logs);
   const reward = done || history.collected ? history.reward : previewGoalReward(goal, character);
@@ -48,7 +71,7 @@ export default function PlannerTask({
     setError("");
     try {
       const result = await action();
-      if (close) setPane(null);
+      if (close && pane) closePane();
       return result;
     } catch (failure) {
       setError(failure.message || "Could not save that change.");
@@ -69,6 +92,12 @@ export default function PlannerTask({
       data-selected={selected}
       data-goal-id={goal.id}
       style={{ "--task-order": Math.min(index, 7) }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || event.defaultPrevented || !pane || pending || busy) return;
+        event.preventDefault();
+        event.stopPropagation();
+        closePane();
+      }}
     >
       <div className="planner-task-main">
         <SpringCheck
@@ -101,7 +130,8 @@ export default function PlannerTask({
           className="planner-task-reward"
           aria-label={`Rewards for ${goal.title}`}
           aria-expanded={pane === "reward"}
-          onClick={() => setPane(pane === "reward" ? null : "reward")}
+          aria-controls={`${paneId}-reward`}
+          onClick={(event) => togglePane("reward", event)}
         >
           <span>
             <Zap size={12} />
@@ -122,23 +152,29 @@ export default function PlannerTask({
           ) : (
             <button
               aria-label={`Edit ${goal.title}`}
+              aria-expanded={pane === "edit"}
+              aria-controls={`${paneId}-edit`}
               disabled={pending || busy}
-              onClick={() => setPane(pane === "edit" ? null : "edit")}
+              onClick={(event) => togglePane("edit", event)}
             >
               <Pencil size={15} />
             </button>
           )}
           <button
             aria-label={`Copy ${goal.title}`}
+            aria-expanded={pane === "copy"}
+            aria-controls={`${paneId}-copy`}
             disabled={pending || busy}
-            onClick={() => setPane(pane === "copy" ? null : "copy")}
+            onClick={(event) => togglePane("copy", event)}
           >
             <Copy size={15} />
           </button>
           <button
             aria-label={`Delete ${goal.title}`}
+            aria-expanded={pane === "delete"}
+            aria-controls={`${paneId}-delete`}
             disabled={pending || busy}
-            onClick={() => setPane(pane === "delete" ? null : "delete")}
+            onClick={(event) => togglePane("delete", event)}
           >
             <Trash2 size={15} />
           </button>
@@ -146,14 +182,15 @@ export default function PlannerTask({
       </div>
       {pane === "edit" && (
         <GoalComposer
+          id={`${paneId}-edit`}
           goal={goal}
           character={character}
-          onCancel={() => setPane(null)}
+          onCancel={closePane}
           onSave={(data) => run(() => onEdit(goal.id, data))}
         />
       )}
       {pane === "reward" && (
-        <div className="planner-receipt">
+        <div id={`${paneId}-reward`} className="planner-receipt">
           {reward ? (
             <>
               <RewardEquation reward={reward.xp} />
@@ -167,7 +204,7 @@ export default function PlannerTask({
         </div>
       )}
       {pane === "copy" && (
-        <div className="planner-copy-drawer">
+        <div id={`${paneId}-copy`} className="planner-copy-drawer">
           <div>
             <Copy size={15} />
             <strong>Carry It Forward</strong>
@@ -200,10 +237,10 @@ export default function PlannerTask({
         </div>
       )}
       {pane === "delete" && (
-        <div className="planner-delete">
+        <div id={`${paneId}-delete`} className="planner-delete">
           <Trash2 size={15} />
           <p>Delete “{goal.title}”? Earned progression is kept.</p>
-          <ActionButton className="quiet" onClick={() => setPane(null)} disabled={pending}>
+          <ActionButton className="quiet" onClick={closePane} disabled={pending}>
             Keep It
           </ActionButton>
           <ActionButton

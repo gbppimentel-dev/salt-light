@@ -16,6 +16,7 @@ import { BIBLE_BOOKS } from "@/lib/bible-data";
 import { cleanPassage, parsePassage, passageId } from "@/lib/bible-reader";
 import { ActionButton, StatusNote } from "@/components/ui/Atelier";
 import { initialDevotionReading } from "@/lib/devotion-schedule";
+import { moveViewport } from "@/lib/viewport";
 import "@/styles/devotion-reader.css";
 
 export default function DevotionForm({
@@ -68,6 +69,7 @@ export default function DevotionForm({
     abbreviation: "NLT",
   });
   const lock = useRef(false);
+  const notesInput = useRef(null);
   const locked = Boolean(scheduled && !customPassage && !isEditing);
   const reference = `${book} ${chapter}:${start}${end > start ? `-${end}` : ""}`;
   const data = BIBLE_BOOKS.find((item) => item.name === book),
@@ -345,7 +347,17 @@ export default function DevotionForm({
               key={prompt}
               type="button"
               disabled={isSubmitting}
-              onClick={() => setNotes((value) => `${value}${value ? "\n\n" : ""}${prompt}\n`)}
+              onClick={() => {
+                setNotes((value) => `${value}${value ? "\n\n" : ""}${prompt}\n`);
+                requestAnimationFrame(() => {
+                  const field = notesInput.current;
+                  if (!field) return;
+                  field.focus({ preventScroll: true });
+                  field.setSelectionRange(field.value.length, field.value.length);
+                  field.scrollTop = field.scrollHeight;
+                  moveViewport(field, { nearest: true });
+                });
+              }}
             >
               {prompt}
             </button>
@@ -355,6 +367,7 @@ export default function DevotionForm({
           Your reflection
         </label>
         <textarea
+          ref={notesInput}
           id="reflection-notes"
           aria-label="Your reflection"
           value={notes}

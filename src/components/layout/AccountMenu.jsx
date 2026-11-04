@@ -1,5 +1,5 @@
 import { ChevronDown, Compass, Settings2 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "@/styles/account-menu.css";
 
@@ -11,7 +11,7 @@ export default function AccountMenu({ name }) {
   const pinned = useRef(false);
   const focusIndex = useRef(null);
   const [open, setOpen] = useState(false);
-  const menuId = "account-menu-options";
+  const menuId = useId();
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
   useLayoutEffect(() => {
@@ -33,7 +33,7 @@ export default function AccountMenu({ name }) {
       event.preventDefault();
       pinned.current = false;
       setOpen(false);
-      trigger.current.focus();
+      if (root.current.contains(document.activeElement)) trigger.current.focus();
     };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
@@ -106,7 +106,10 @@ export default function AccountMenu({ name }) {
             return;
           }
           pinned.current = true;
-          if (event.detail === 0) focusIndex.current = 0;
+          if (event.detail === 0) {
+            if (open) panel.current.querySelector('[role="menuitem"]')?.focus();
+            else focusIndex.current = 0;
+          }
           setOpen(true);
         }}
       >
@@ -132,6 +135,7 @@ export default function AccountMenu({ name }) {
           onClick={() => {
             pinned.current = false;
             setOpen(false);
+            trigger.current.focus();
           }}
         >
           <span className="account-option-icon">
@@ -146,6 +150,7 @@ export default function AccountMenu({ name }) {
           onClick={() => {
             pinned.current = false;
             setOpen(false);
+            trigger.current.focus();
           }}
         >
           <span className="account-option-icon">

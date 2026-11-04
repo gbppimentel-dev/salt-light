@@ -224,7 +224,10 @@ export default function ArchivePage() {
           <ChoiceSelect
             aria-label="Sort completed goals"
             value={sort}
-            onChange={(event) => setSort(event.target.value)}
+            onChange={(event) => {
+              setSort(event.target.value);
+              setPage(0);
+            }}
           >
             <option value="recent">Newest First</option>
             <option value="oldest">Oldest First</option>

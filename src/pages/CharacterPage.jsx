@@ -85,13 +85,27 @@ export default function CharacterPage() {
     [badgeLimit, setBadgeLimit] = useState(24),
     [cardPending, setCardPending] = useState(false),
     [effects, setEffects] = useState(false);
-  const customizer = useRef(null);
+  const customizer = useRef(null),
+    customizeTrigger = useRef(null),
+    nameInput = useRef(null),
+    badgeSearchInput = useRef(null);
   useEffect(() => {
     if (customizing) {
       setName(character?.name || "");
-      requestAnimationFrame(() => moveViewport(customizer.current, { nearest: true }));
+      const frame = requestAnimationFrame(() => {
+        nameInput.current?.focus({ preventScroll: true });
+        moveViewport(customizer.current, { nearest: true });
+      });
+      return () => cancelAnimationFrame(frame);
     }
   }, [customizing, character?.name]);
+  function closeCustomization() {
+    setCustomizing(false);
+    requestAnimationFrame(() => {
+      customizeTrigger.current?.focus({ preventScroll: true });
+      moveViewport(customizeTrigger.current, { nearest: true });
+    });
+  }
   if (isLoading)
     return (
       <div className="empty-state" role="status">
@@ -114,6 +128,9 @@ export default function CharacterPage() {
   const gear = EQUIPMENT.filter((item) => character.equipped_items?.includes(item.id));
   const learned = SKILLS.filter((item) => character.unlocked_skills?.includes(item.id));
   const earned = achievementState.evaluated.filter((item) => item.unlocked);
+  const matchingEarned = earned.filter((item) =>
+    `${item.name} ${item.description}`.toLowerCase().includes(badgeSearch.toLowerCase()),
+  );
   const favourites = (profile.featured || [])
     .map((id) => earned.find((item) => item.id === id))
     .filter(Boolean);
@@ -144,9 +161,10 @@ export default function CharacterPage() {
 
       setCustomizing(false);
       await client.invalidateQueries({ queryKey: ["character"] });
-      requestAnimationFrame(() =>
-        moveViewport(document.querySelector(".journey-identity"), { nearest: true }),
-      );
+      requestAnimationFrame(() => {
+        customizeTrigger.current?.focus({ preventScroll: true });
+        moveViewport(document.querySelector(".journey-identity"), { nearest: true });
+      });
       celebrate({
         kind: "profile",
         title: "Ready to Shine!",
@@ -197,7 +215,11 @@ export default function CharacterPage() {
             <ActionButton
               icon={Pencil}
               className="quiet"
-              onClick={() => {
+              disabled={pending}
+              aria-expanded={customizing}
+              aria-controls="journey-profile-customizer"
+              onClick={(event) => {
+                customizeTrigger.current = event.currentTarget;
                 if (!customizing) {
                   setBio(profile.bio || "");
                   setPalette(profile.palette || "forest");
@@ -290,14 +312,25 @@ export default function CharacterPage() {
         </div>
       </Reveal>
       {customizing && (
-        <form ref={customizer} className="profile-customizer folio" onSubmit={saveProfile}>
+        <form
+          ref={customizer}
+          id="journey-profile-customizer"
+          className="profile-customizer folio"
+          onSubmit={saveProfile}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && !event.defaultPrevented && !pending) {
+              event.preventDefault();
+              closeCustomization();
+            }
+          }}
+        >
           <div className="folio-heading">
             <h2>A Little More You</h2>
             <button
               type="button"
               aria-label="Close profile customization"
               disabled={pending}
-              onClick={() => setCustomizing(false)}
+              onClick={closeCustomization}
             >
               <X size={17} />
             </button>
@@ -306,6 +339,7 @@ export default function CharacterPage() {
             <label className="folio-field">
               Your Name
               <input
+                ref={nameInput}
                 aria-label="Character name"
                 value={name}
                 maxLength={40}
@@ -365,11 +399,18 @@ export default function CharacterPage() {
                     type="button"
                     key={i}
                     aria-label={
-                      medal ? `Remove ${medal.name} from display` : `Empty showcase slot ${i + 1}`
+                      medal
+                        ? `Remove ${medal.name} from display`
+                        : `Choose a medal for showcase slot ${i + 1}`
                     }
-                    onClick={() =>
-                      medal && setFeatured((old) => old.filter((id) => id !== medal.id))
-                    }
+                    disabled={pending}
+                    onClick={() => {
+                      if (medal) setFeatured((old) => old.filter((id) => id !== medal.id));
+                      else {
+                        badgeSearchInput.current?.focus({ preventScroll: true });
+                        moveViewport(badgeSearchInput.current, { nearest: true });
+                      }
+                    }}
                   >
                     {medal ? (
                       <>
@@ -390,6 +431,7 @@ export default function CharacterPage() {
             <label className="folio-search">
               <Trophy size={14} />
               <input
+                ref={badgeSearchInput}
                 aria-label="Find an earned milestone"
                 placeholder="Find your favourite medal…"
                 value={badgeSearch}
@@ -400,42 +442,40 @@ export default function CharacterPage() {
               />
             </label>
             <div>
-              {earned
-                .filter((item) =>
-                  `${item.name} ${item.description}`
-                    .toLowerCase()
-                    .includes(badgeSearch.toLowerCase()),
-                )
-                .slice(0, badgeLimit)
-                .map((item) => (
-                  <button
-                    type="button"
-                    key={item.id}
-                    aria-label={`Feature ${item.name}`}
-                    disabled={pending || (featured.length >= 3 && !featured.includes(item.id))}
-                    aria-pressed={featured.includes(item.id)}
-                    onClick={() =>
-                      setFeatured((old) =>
-                        old.includes(item.id)
-                          ? old.filter((id) => id !== item.id)
-                          : old.length < 3
-                            ? [...old, item.id]
-                            : old,
-                      )
-                    }
-                  >
-                    <RpgIcon src={item.icon} size={37} />
-                    <span>
-                      {item.name}
-                      <small>{item.reference || item.rarity}</small>
-                    </span>
-                    <i>{featured.includes(item.id) ? <Check size={12} /> : <Plus size={12} />}</i>
-                  </button>
-                ))}
+              {matchingEarned.slice(0, badgeLimit).map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  aria-label={`Feature ${item.name}`}
+                  disabled={pending || (featured.length >= 3 && !featured.includes(item.id))}
+                  aria-pressed={featured.includes(item.id)}
+                  onClick={() =>
+                    setFeatured((old) =>
+                      old.includes(item.id)
+                        ? old.filter((id) => id !== item.id)
+                        : old.length < 3
+                          ? [...old, item.id]
+                          : old,
+                    )
+                  }
+                >
+                  <RpgIcon src={item.icon} size={37} />
+                  <span>
+                    {item.name}
+                    <small>{item.reference || item.rarity}</small>
+                  </span>
+                  <i>{featured.includes(item.id) ? <Check size={12} /> : <Plus size={12} />}</i>
+                </button>
+              ))}
             </div>
-            {earned.filter((item) =>
-              `${item.name} ${item.description}`.toLowerCase().includes(badgeSearch.toLowerCase()),
-            ).length > badgeLimit && (
+            {!matchingEarned.length && (
+              <p className="profile-medal-empty" role="status">
+                {earned.length
+                  ? "No earned medals match that search. Try another name."
+                  : "Your earned milestones will appear here, ready for your trophy shelf."}
+              </p>
+            )}
+            {matchingEarned.length > badgeLimit && (
               <button
                 type="button"
                 className="text-link"
@@ -446,11 +486,7 @@ export default function CharacterPage() {
             )}
           </div>
           <div className="profile-customizer-footer">
-            <ActionButton
-              className="quiet"
-              onClick={() => setCustomizing(false)}
-              disabled={pending}
-            >
+            <ActionButton className="quiet" onClick={closeCustomization} disabled={pending}>
               Cancel
             </ActionButton>
             <ActionButton type="submit" icon={Check} pending={pending}>

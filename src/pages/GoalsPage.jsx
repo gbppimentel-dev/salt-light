@@ -285,7 +285,10 @@ export default function GoalsPage() {
             <ChoiceSelect
               aria-label="Sort goals"
               value={sort}
-              onChange={(event) => setSort(event.target.value)}
+              onChange={(event) => {
+                setSort(event.target.value);
+                setPage(0);
+              }}
             >
               <option value="due">Due Date</option>
               <option value="title">A–Z</option>

@@ -404,10 +404,10 @@
     font-size: 8px;
   }
   .day-progress-link {
-    min-height: 27px;
-    padding: 4px 9px;
-    bottom: -12px;
-    font-size: 8px;
+    min-height: 36px;
+    padding: 6px 11px;
+    bottom: -16px;
+    font-size: 10px;
     gap: 5px;
   }
 }
@@ -909,6 +909,15 @@
   .today-page *::after {
     animation: none !important;
     transition: none !important;
+  }
+  .day-scene-card:hover .day-scene-copy,
+  .day-scene-card:hover::before,
+  .day-progress-card:hover,
+  .day-progress-card:hover .day-ring-orbit,
+  .day-progress-link:hover,
+  .journey-level-token:is(:hover, :focus-visible),
+  .snapshot-heading h2 a:is(:hover, :focus-visible) > svg {
+    transform: none;
   }
 }
 @media (max-width: 360px) {

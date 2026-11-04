@@ -41,6 +41,8 @@ const categoryIcons = {
 function Medal({ achievement, next = false }) {
   return (
     <article
+      id={`milestone-${achievement.id}`}
+      tabIndex={-1}
       className="medal-record"
       data-earned={achievement.unlocked}
       data-next={next}
@@ -132,6 +134,17 @@ export default function AchievementsPage() {
         .filter((series) => series.visible.length),
     [achievementState.evaluated, category, status, search],
   );
+  function showMilestone(achievement) {
+    setCategory("all");
+    setSearch("");
+    setStatus("all");
+    setExpanded((old) => new Set([...old, achievement.seriesId]));
+    requestAnimationFrame(async () => {
+      const medal = document.getElementById(`milestone-${achievement.id}`);
+      await moveViewport(medal, { nearest: true });
+      medal?.focus({ preventScroll: true });
+    });
+  }
   if (isLoading)
     return (
       <div className="empty-state" role="status">
@@ -231,7 +244,11 @@ export default function AchievementsPage() {
                   </>
                 }
               >
-                <button type="button" aria-label={`${item.name}: ${item.description}`}>
+                <button
+                  type="button"
+                  aria-label={`View ${item.name}: ${item.description}`}
+                  onClick={() => showMilestone(item)}
+                >
                   <RpgIcon src={item.icon} size={47} />
                   <span>
                     <strong>{item.name}</strong>

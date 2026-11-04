@@ -26,9 +26,17 @@ export default function AnimatedNumber({ value, delay = 0, className = "" }) {
   }, [value, visible, reducedMotion, number, delay]);
 
   return (
-    <span ref={element} className={className}>
+    <span
+      ref={element}
+      className={`animated-number relative inline-grid tabular-nums ${className}`}
+    >
       <span className="sr-only">{value.toLocaleString()}</span>
-      <motion.span aria-hidden="true">{formatted}</motion.span>
+      <span aria-hidden="true" className="invisible select-none">
+        {value.toLocaleString()}
+      </span>
+      <motion.span aria-hidden="true" className="absolute inset-0 text-right">
+        {formatted}
+      </motion.span>
     </span>
   );
 }

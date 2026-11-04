@@ -430,6 +430,8 @@
 }
 .preset-add > div {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .preset-add strong {
   font-size: 11px;
@@ -443,6 +445,7 @@
   font-size: 8px;
 }
 .preset-add > svg {
+  flex: none;
   color: hsl(var(--primary));
   transition: transform 0.3s;
 }
@@ -458,10 +461,18 @@
 }
 .preset-tools button {
   color: hsl(var(--muted-foreground));
-  padding: 3px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
 }
 .preset-tools button:hover {
   color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+}
+.planner-page .preset-list .preset-item {
+  padding-bottom: 39px;
 }
 .preset-editor {
   display: grid;
@@ -559,5 +570,13 @@
   }
   .planner-bulk {
     top: 74px;
+  }
+  .planner-page .preset-list .preset-item {
+    padding-block: 10px;
+  }
+  .planner-page .preset-tools {
+    bottom: auto;
+    flex-direction: column;
+    gap: 4px;
   }
 }

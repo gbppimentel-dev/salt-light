@@ -14,6 +14,7 @@ const names = {
 };
 
 export default function GoalComposer({
+  id = undefined,
   goal,
   character,
   onSave,
@@ -50,6 +51,7 @@ export default function GoalComposer({
   const reward = previewGoalReward({ timeframe, xp_reward: base, due_date: date }, character);
   return (
     <form
+      id={id}
       noValidate
       ref={root}
       className="goal-composer"

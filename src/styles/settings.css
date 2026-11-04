@@ -85,6 +85,13 @@
   overflow-wrap: anywhere;
   letter-spacing: -0.6px;
 }
+.settings-player > div:last-child {
+  min-width: 0;
+}
+.settings-passport-id {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 .settings-player > div:last-child > span {
   display: block;
   margin-top: 5px;
@@ -455,7 +462,7 @@
   transform: translateY(-2px);
   box-shadow: 0 6px 0 #163e2d55;
 }
-.feedback-send-button:hover > svg {
+.feedback-send-button:hover:not(:disabled) > svg {
   animation: feedback-flight 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .feedback-send-button:active:not(:disabled) {
@@ -609,6 +616,11 @@
   .account-delete-confirm,
   .feedback-delivered {
     animation: none !important;
+  }
+  .settings-page .feedback-categories > button:hover,
+  .settings-page .feedback-send-button:hover:not(:disabled),
+  .settings-page .feedback-send-button:active:not(:disabled) {
+    transform: none;
   }
 }
 .hold-delete-button {

@@ -88,4 +88,8 @@
   .folio-pagination button {
     transition: none;
   }
+  .folio-pagination button:hover:not(:disabled),
+  .folio-pagination button:active:not(:disabled) {
+    scale: none;
+  }
 }

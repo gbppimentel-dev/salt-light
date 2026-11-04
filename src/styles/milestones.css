@@ -231,6 +231,10 @@
   transform: translateY(-5px);
   box-shadow: 0 17px 26px -26px hsl(var(--primary));
 }
+.milestones-page .medal-record:focus {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 4px;
+}
 .medal-record[data-next="true"] {
   border-color: hsl(var(--accent) / 0.45);
 }
@@ -514,5 +518,10 @@
   .milestone-completion-line > i,
   .medal-progress > span {
     animation: none;
+  }
+  .milestones-page .milestone-next button:hover,
+  .milestones-page .medal-record:hover,
+  .milestones-page .medal-record:hover .medal-art > .rpg-icon {
+    transform: none !important;
   }
 }

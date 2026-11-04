@@ -38,7 +38,7 @@ import {
   Target,
   Trophy,
 } from "lucide-react";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -65,6 +65,12 @@ export default function AppLayout() {
   const today = useLocalDate();
   const [guide, setGuide] = useState(false);
   const [more, setMore] = useState(false);
+  const main = useRef(null);
+  const previousPath = useRef(location.pathname);
+  const moreTrigger = useRef(null);
+  const morePanel = useRef(null);
+  const restoreMoreFocus = useRef(true);
+  const moreFocusFrame = useRef(null);
   const { data: connections = [] } = useQuery({
     queryKey: ["friendships", user?.id],
     enabled: Boolean(user),
@@ -75,11 +81,16 @@ export default function AppLayout() {
     (row) => row.status === "pending" && row.addressee_id === user?.id,
   ).length;
   const current = navigation.find((item) => item.path === location.pathname);
+  const moreActive = morePages.some((item) => item.path === location.pathname);
   const profileName = (
     user?.user_metadata?.full_name ||
     user?.email?.split("@")[0] ||
     "Profile"
   ).split(" ")[0];
+
+  useEffect(() => {
+    return () => cancelAnimationFrame(moreFocusFrame.current);
+  }, []);
 
   useEffect(() => {
     const shell = document.querySelector(".app-shell"),
@@ -98,6 +109,8 @@ export default function AppLayout() {
   useEffect(() => {
     document.title = `${current?.label || { "/archive": "Completed Goals", "/achievements": "Milestones", "/feedback": "Feedback", "/settings": "Settings", "/guide": "App Guide", "/built-with": "About" }[location.pathname] || "Salt & Light"} · Salt & Light`;
     window.scrollTo(0, 0);
+    if (previousPath.current !== location.pathname) main.current?.focus({ preventScroll: true });
+    previousPath.current = location.pathname;
   }, [location.pathname, current?.label]);
 
   useEffect(() => {
@@ -139,7 +152,7 @@ export default function AppLayout() {
         `${mobile ? "mobile-link" : "nav-link"} ${isActive ? "active" : ""}`
       }
     >
-      <span className="nav-icon">
+      <span className="nav-icon" aria-hidden="true">
         <item.icon size={19} strokeWidth={1.65} />
       </span>
       <span>
@@ -147,7 +160,11 @@ export default function AppLayout() {
           ? { "My Goals": "Goals", "My Journey": "Journey" }[item.label] || item.label
           : item.label}
       </span>
-      {item.path === "/mail" && pending > 0 && <b className="nav-count">{pending}</b>}
+      {item.path === "/mail" && pending > 0 && (
+        <b className="nav-count" aria-label={`${pending} pending invitations`}>
+          {pending}
+        </b>
+      )}
     </NavLink>
   );
 
@@ -189,18 +206,31 @@ export default function AppLayout() {
         <nav className="mobile-navigation" aria-label="Mobile navigation">
           {navigation.map((item) => nav(item, true))}
           <button
-            className={`mobile-link ${more ? "active" : ""}`}
-            onClick={() => setMore(true)}
+            ref={moreTrigger}
+            type="button"
+            className={`mobile-link ${more || moreActive ? "active" : ""}`}
+            onClick={() => {
+              restoreMoreFocus.current = true;
+              setMore(true);
+            }}
             aria-label="More navigation"
             aria-haspopup="dialog"
+            aria-expanded={more}
+            aria-controls={more ? "more-navigation-dialog" : undefined}
           >
-            <span className="nav-icon">
+            <span className="nav-icon" aria-hidden="true">
               <MoreHorizontal size={19} />
             </span>
             <span>More</span>
           </button>
         </nav>
-        <main id="main-content" className="app-content" key={location.pathname}>
+        <main
+          ref={main}
+          id="main-content"
+          className="app-content"
+          tabIndex={-1}
+          key={location.pathname}
+        >
           <Suspense
             fallback={
               <div className="route-placeholder" role="status">
@@ -237,21 +267,57 @@ export default function AppLayout() {
       <AdventureCelebrations />
       <TutorialModal open={guide} onOpenChange={setGuide} />
       <Dialog open={more} onOpenChange={setMore}>
-        <DialogContent className="navigation-dialog">
+        <DialogContent
+          ref={morePanel}
+          id="more-navigation-dialog"
+          className="navigation-dialog"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            cancelAnimationFrame(moreFocusFrame.current);
+            morePanel.current?.querySelector(".more-navigation a[href]")?.focus();
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            if (guide) return;
+            const path = location.pathname;
+            const returnToTrigger = restoreMoreFocus.current;
+            cancelAnimationFrame(moreFocusFrame.current);
+            moreFocusFrame.current = requestAnimationFrame(() => {
+              if (
+                window.location.pathname !== path ||
+                document.querySelector('[role="dialog"][data-state="open"]')
+              )
+                return;
+              const target = returnToTrigger ? moreTrigger.current : main.current;
+              target?.focus({ preventScroll: true });
+            });
+          }}
+        >
           <DialogHeader>
             <DialogTitle>More</DialogTitle>
             <DialogDescription>Your collections, settings, and help.</DialogDescription>
           </DialogHeader>
           <nav aria-label="Additional navigation" className="more-navigation">
             {morePages.map((item) => (
-              <Link key={item.path} to={item.path} onClick={() => setMore(false)}>
-                <item.icon size={18} />
+              <Link
+                key={item.path}
+                to={item.path}
+                aria-current={location.pathname === item.path ? "page" : undefined}
+                onClick={() => {
+                  restoreMoreFocus.current = false;
+                  setMore(false);
+                }}
+              >
+                <item.icon size={18} aria-hidden="true" />
                 <span>{item.label}</span>
-                <ArrowUpRight size={14} />
+                <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             ))}
             <button
+              type="button"
+              className="more-navigation-guide"
               onClick={() => {
+                restoreMoreFocus.current = false;
                 setMore(false);
                 setGuide(true);
               }}
