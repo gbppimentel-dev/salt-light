@@ -2,6 +2,15 @@
 
 A little more, every day. Salt & Light is a daily companion for Christian growth: meaningful goals, Scripture reflection, and an RPG-inspired journey that makes small steps visible.
 
+## Screenshots & Previews
+
+Actual local app captures using the existing Preview Journey mode. Alex, goals, journal history and progression are sample data. Click an image to view it at full size.
+
+<table>
+<tr><td valign="top"><a href="docs/images/today-preview.jpg"><img src="docs/images/today-preview.jpg" width="440" alt="Salt and Light Today dashboard with daily intentions and Scripture"></a><br><b>Today</b></td><td valign="top"><a href="docs/images/journey-preview.jpg"><img src="docs/images/journey-preview.jpg" width="440" alt="Salt and Light sample character profile and earned milestones"></a><br><b>My Journey</b></td></tr>
+<tr><td valign="top"><a href="docs/images/devotion-preview.jpg"><img src="docs/images/devotion-preview.jpg" width="440" alt="Salt and Light devotion journal, streak and reading calendar"></a><br><b>Devotion</b></td></tr>
+</table>
+
 ## Inside The App
 
 - **Today:** date-specific goals, a time-aware landscape, saved Scripture selections, and expandable activity history. Earlier, weekly, and undated goals stay separate from today’s progress.
