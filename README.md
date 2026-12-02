@@ -2,7 +2,7 @@
 
 A little more, every day. Salt & Light is a daily companion for Christian growth: meaningful goals, Scripture reflection, and an RPG-inspired journey that makes small steps visible.
 
-## Inside the app
+## Inside The App
 
 - **Today:** date-specific goals, a time-aware landscape, saved Scripture selections, and expandable activity history. Earlier, weekly, and undated goals stay separate from today’s progress.
 - **Goals:** daily, weekly, long-term, and boss quests, with an inline composer, custom calendar, editable quick-add presets, bulk actions, and duplicate-aware copying.
@@ -17,7 +17,7 @@ The welcome page offers a different attributed reading each day, drawn from clas
 
 Today’s Scripture card changes daily by default. Shuffling saves the chosen verse per account in this browser for the rest of the local day, including after signing out. The next day starts with its daily verse.
 
-## Run locally
+## Run Locally
 
 Requires Node.js 22.12+ and npm.
 
@@ -40,7 +40,7 @@ npm run format:check   # Check formatting
 npm run preview        # Serve the production build
 ```
 
-## Build and deploy
+## Build And Deploy
 
 Vite builds to `dist/`. Vercel uses `npm run build`; `vercel.json` handles direct links to app routes. Configure the environment variables in the deployment and allow its login redirect in Supabase. The generated service worker supports installation as a PWA.
 
@@ -52,7 +52,7 @@ npx cap sync android   # Android Studio
 npx cap sync ios       # Xcode on macOS
 ```
 
-## Project structure
+## Project Structure
 
 The signed-in experience uses an RPG interface layer: colored quest types, illustrated progress counters, a character sheet and inventory, party connections, a trophy cabinet, and reward celebrations tied to actual earned values. Settings combines a compact Bible preference, feedback, and account controls. Dropdowns use Radix-backed custom controls with keyboard navigation and scrolling.
 
@@ -76,8 +76,8 @@ Church devotion plans live in `src/lib/devotion-schedule.js`, with one entry per
 
 For the next month, send Codex the new poster, add its month and daily references to the schedule file, and retain older months. `npm test` checks that every published month covers all its days with valid chapter and verse bounds. Posters are maintained through Codex; automatic image-upload/OCR publishing is not implemented.
 
-## Repository description
+## Source And License
 
-A daily companion for Christian growth, with meaningful goals, devotion journaling, and RPG-inspired progress. Built with React, Supabase, and Capacitor.
+Original project source is available under the [MIT license](LICENSE). See the [backend setup notes](supabase/README.md) for database requirements and the separately prepared server changes; publishing this repository does not apply those changes.
 
 MIT License. Created for LifeCity Church of Christ.
